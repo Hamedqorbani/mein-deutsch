@@ -1,5 +1,5 @@
 /* Zuno service worker — v125: refresh stale app assets instead of serving old JS forever. */
-const CACHE='zuno-v125';
+const CACHE='zuno-v126';
 const FILES=[
   './','./index.html','./manifest.json','./icon.svg',
   './assets/zuno-logo.png','./assets/zuno-logo.png?v=123','./assets/zuno-logo.svg?v=123',
