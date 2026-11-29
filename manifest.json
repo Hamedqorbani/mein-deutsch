@@ -11,13 +11,13 @@
   "description": "یادگیری زبان آلمانی؛ نسخه نخست با محتوای سطح A1",
   "icons": [
     {
-      "src": "./assets/zuno-logo.png",
+      "src": "./assets/zuno-logo.png?v=123",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./assets/zuno-logo.svg",
+      "src": "./assets/zuno-logo.svg?v=123",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
