@@ -3814,6 +3814,7 @@ globalInput?.addEventListener('keydown',e=>{if(e.key==='Escape'){globalSuggestio
 globalSuggestions?.addEventListener('click',e=>{const btn=e.target.closest('[data-global-index]');if(!btn)return;const w=globalSuggestions._matches?.[Number(btn.dataset.globalIndex)];if(w)runGlobalSearchNow(w[0]);});
 globalButton?.addEventListener('click',()=>runGlobalSearchNow(globalInput?.value));
 globalForm?.addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();runGlobalSearchNow(globalInput?.value);});
+window.__zunoMainHandlersReady=true;
 $('dictSearch').oninput=searchDict;$('translateSentence').onclick=runSentenceTranslation;$('translateImage').onclick=runImageTranslation;$('languageSelect').onchange=e=>{lang=e.target.value;prefs.lang=lang;save();searchDict();renderCard();$('settingsLanguage').value=lang};
 $('dictResults').addEventListener('click',e=>{let s=e.target.closest('[data-speak]');if(s)say(s.dataset.speak);let a=e.target.closest('[data-add]');if(a){idx=Number(a.dataset.add);page('cards');renderCard()}});
 $('dictResults').addEventListener('click',e=>{
@@ -4224,4 +4225,5 @@ try{localStorage.removeItem('zuno_section_notes_v1');}catch(_){}
 <script src="./zuno-ui-refinements.js"></script>
 <script src="./zuno-dictionary-relations.js"></script>
 <script src="./zuno-weekday-sentence.js"></script>
+<script src="./zuno-recovery.js"></script>
 </body></html>
