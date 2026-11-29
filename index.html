@@ -1633,7 +1633,19 @@ base.push(
 ['langsam','آهسته','slowly','لانگزام','—','صفت‌ها','A1','Bitte sprich langsam.','لطفاً آهسته صحبت کن.'],
 ['schnell','سریع','fast','شنِل','—','صفت‌ها','A1','Der Zug ist schnell.','قطار سریع است.']
 );
-const extra=JSON.parse(localStorage.getItem('md_custom')||'[]');
+// Defensive storage reader: malformed/old browser data must never stop the app's main script.
+function safeLocalJSON(key,fallback){
+ try{
+  const raw=localStorage.getItem(key);
+  if(raw===null||raw==='')return fallback;
+  const value=JSON.parse(raw);
+  return value===null?fallback:value;
+ }catch(error){
+  try{localStorage.removeItem(key);}catch(_){}
+  return fallback;
+ }
+}
+const extra=safeLocalJSON('md_custom',[]);
 // Keep one canonical card per German headword; avoid duplicate flashcards and inflated lists.
 const uniqueCards=list=>{const map=new Map();for(const w of list.filter(w=>Array.isArray(w)&&w.length>=9)){const lemma=String(w[0]).trim().replace(/^(der|die|das)\s+/,'');const key=lemma+'|'+(w[4]||'—');const old=map.get(key);if(!old||w.length>old.length)map.set(key,w)}return [...map.values()]};
 
@@ -1648,9 +1660,9 @@ base.push(...zunoTriLexData);
 base.push(...zunoExpandedVocabulary);
 
 let words=uniqueCards([...base,...extra]);
-let known=new Set(JSON.parse(localStorage.getItem('md_known')||'[]'));let idx=0,filtered=[];
+let known=new Set(safeLocalJSON('md_known',[]));let idx=0,filtered=[];
 const $=id=>document.getElementById(id),fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
-let prefs=JSON.parse(localStorage.getItem('md_prefs')||'{}');let lang=prefs.lang||'fa';const detectedUiLanguage=(()=>{const n=(navigator.language||'').toLowerCase();return n.startsWith('fa')?'fa':n.startsWith('de')?'de':n.startsWith('en')?'en':'de'})();let uiLang=prefs.uiLang||(localStorage.getItem('md_ui_language_chosen')?'fa':detectedUiLanguage);
+let prefs=safeLocalJSON('md_prefs',{});let lang=prefs.lang||'fa';const detectedUiLanguage=(()=>{const n=(navigator.language||'').toLowerCase();return n.startsWith('fa')?'fa':n.startsWith('de')?'de':n.startsWith('en')?'en':'de'})();let uiLang=prefs.uiLang||(localStorage.getItem('md_ui_language_chosen')?'fa':detectedUiLanguage);
 const uiText={
   "آلمانی من · یادگیری ساده و پیوسته": [
     "Mein Deutsch · einfach und kontinuierlich lernen",
@@ -3934,7 +3946,7 @@ renderVerbLibrary();$('verbInput').addEventListener('keydown',e=>{if(e.key==='En
 const languageCodes={fa:'FA',de:'DE',en:'EN'};const languageSwitchLabels={fa:'تغییر زبان',de:'Sprache ändern',en:'Change language'};const languageMenuLabels={fa:'انتخاب زبان',de:'Sprache auswählen',en:'Choose language'};function syncTopLanguageCode(){const code=languageCodes[uiLang]||'FA';$('topLanguageCode').textContent=code;$('topLanguageTrigger').setAttribute('aria-label',languageSwitchLabels[uiLang]+' ('+code+')');$('topLanguageMenu').setAttribute('aria-label',languageMenuLabels[uiLang]);} $('interfaceLanguage').value=uiLang;$('interfaceLanguage').onchange=e=>{uiLang=e.target.value;prefs.uiLang=uiLang;save();try{localStorage.setItem('md_ui_language_chosen','1')}catch(_){}applyInterfaceLanguage();$('topInterfaceLanguage').value=uiLang;syncTopLanguageCode();document.querySelectorAll('.language-flag').forEach(b=>b.classList.toggle('active',b.dataset.uiLang===uiLang))};syncTopLanguageCode();$('topInterfaceLanguage').value=uiLang;$('topInterfaceLanguage').onchange=e=>{$('interfaceLanguage').value=e.target.value;$('interfaceLanguage').dispatchEvent(new Event('change'))};$('topLanguageTrigger').onclick=()=>{const menu=$('topLanguageMenu'),open=menu.classList.contains('hidden');menu.classList.toggle('hidden',!open);$('topLanguageTrigger').setAttribute('aria-expanded',String(open))};document.querySelectorAll('.language-flag').forEach(b=>{b.onclick=()=>{$('topInterfaceLanguage').value=b.dataset.uiLang;$('topInterfaceLanguage').dispatchEvent(new Event('change'));$('topLanguageMenu').classList.add('hidden');$('topLanguageTrigger').setAttribute('aria-expanded','false')}});document.addEventListener('click',e=>{if(!$('topLanguageWrap').contains(e.target)){$('topLanguageMenu').classList.add('hidden');$('topLanguageTrigger').setAttribute('aria-expanded','false')}});document.querySelectorAll('.language-flag').forEach(b=>b.classList.toggle('active',b.dataset.uiLang===uiLang));$('topBackBtn').onclick=()=>page(previousPage);$('settingsLanguage').onchange=e=>{$('languageSelect').value=e.target.value;$('languageSelect').dispatchEvent(new Event('change'))};$('resetProgress').onclick=()=>{if(confirm('پیشرفت و تنظیمات ذخیره‌شده این دستگاه پاک شود؟')){localStorage.removeItem('md_known');known.clear();counts();alert('پیشرفت پاک شد.')}};
 $('settingsLevel').onchange=e=>{$('chatLevel').value=e.target.value};
 function makeBackup(){
- const payload={app:'Mein Deutsch',schema:1,createdAt:new Date().toISOString(),customCards:JSON.parse(localStorage.getItem('md_custom')||'[]'),knownWords:[...known],preferences:prefs,sessions:Number(localStorage.getItem('md_sessions')||0)};
+ const payload={app:'Mein Deutsch',schema:1,createdAt:new Date().toISOString(),customCards:safeLocalJSON('md_custom',[]),knownWords:[...known],preferences:prefs,sessions:Number(localStorage.getItem('md_sessions')||0)};
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mein-deutsch-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
  $('backupStatus').textContent='نسخه پشتیبان آماده شد. فایل را در جای امن نگه دار.';
@@ -3946,7 +3958,7 @@ function restoreBackup(file){
    const data=JSON.parse(String(reader.result||''));
    if(!data||data.app!=='Mein Deutsch'||!Array.isArray(data.customCards)||!Array.isArray(data.knownWords))throw new Error('invalid');
    const valid=data.customCards.filter(w=>Array.isArray(w)&&w.length===9&&String(w[0]||'').trim()&&String(w[1]||'').trim());
-   const merged=[...JSON.parse(localStorage.getItem('md_custom')||'[]'),...valid];
+   const merged=[...safeLocalJSON('md_custom',[]),...valid];
    const unique=[...new Map(merged.map(w=>[normalizeWord(w[0]),w])).values()];
    localStorage.setItem('md_custom',JSON.stringify(unique));
    data.knownWords.forEach(w=>known.add(String(w)));save();
@@ -4084,7 +4096,7 @@ function finishMixedChallenge(){
  if(mixedClock){clearInterval(mixedClock);mixedClock=null}
  const score=mixedCorrect*10,best=Math.max(score,Number(localStorage.getItem('md_mixed_best')||0));
  localStorage.setItem('md_mixed_best',String(best));
- const history=JSON.parse(localStorage.getItem('md_mixed_history')||'[]');history.unshift({date:new Date().toISOString(),score,wrong:mixedWrong});localStorage.setItem('md_mixed_history',JSON.stringify(history.slice(0,30)));
+ const history=safeLocalJSON('md_mixed_history',[]);history.unshift({date:new Date().toISOString(),score,wrong:mixedWrong});localStorage.setItem('md_mixed_history',JSON.stringify(history.slice(0,30)));
  $('mixedQuestionArea').innerHTML='<h3>آزمون تمام شد</h3><div class="word">'+fa(score)+' / ۱۰۰</div><p class="muted">پاسخ درست: '+fa(mixedCorrect)+' از ۱۰ · اشتباه: '+fa(mixedWrong.length)+'</p><button class="btn primary" id="retryMixed">آزمون دوباره با سؤال‌های تازه</button>';
  $('retryMixed').onclick=startMixedChallenge;
  $('mixedResult').classList.remove('hidden');
@@ -4148,7 +4160,7 @@ if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.ad
   var detected=(navigator.language||'').toLowerCase();
   var initial=detected.startsWith('fa')?'fa':detected.startsWith('en')?'en':'de';
   var prefs={};
-  try{prefs=JSON.parse(localStorage.getItem('md_prefs')||'{}')||{};}catch(e){prefs={};}
+  try{prefs=safeLocalJSON('md_prefs',{})||{};}catch(e){prefs={};}
   var chosen=false,hasSavedLanguage=!!prefs.uiLang;
   try{chosen=localStorage.getItem('md_ui_language_chosen')==='1';}catch(e){}
   var selected=prefs.uiLang||initial;
@@ -4180,7 +4192,7 @@ if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.ad
   function finish(){
     if(finished)return;finished=true;
     if(autoTimer)clearTimeout(autoTimer);
-    try{var p={};try{p=JSON.parse(localStorage.getItem('md_prefs')||'{}')||{};}catch(e){}
+    try{var p={};try{p=safeLocalJSON('md_prefs',{})||{};}catch(e){}
       p.uiLang=selected;localStorage.setItem('md_prefs',JSON.stringify(p));
       localStorage.setItem('md_ui_language_chosen','1');
     }catch(e){}
