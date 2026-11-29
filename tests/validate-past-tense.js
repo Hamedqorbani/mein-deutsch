@@ -28,6 +28,7 @@ for (const auxiliary of ['haben', 'sein']) assert.equal(AUXILIARIES[auxiliary].l
 assert.equal(WORD_ORDER_TASKS.length, 8);
 for (const task of WORD_ORDER_TASKS) {
   assert.ok(task.id && task.translation && task.explanation && task.level && task.lesson);
+  assert.ok(task.answer[0][0] === task.answer[0][0].toLocaleUpperCase('de-DE'), task.id + ' sentence must start with an uppercase word');
   assert.ok(['A1', 'A2'].includes(task.level));
   assert.equal(task.tokens.length, task.answer.length);
   assert.equal(new Set(task.tokens).size, task.tokens.length, task.id + ' tokens must be unique');
