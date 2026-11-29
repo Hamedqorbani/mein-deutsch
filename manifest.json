@@ -1,12 +1,26 @@
 {
- "name":"Mein Deutsch — آلمانی من",
- "short_name":"Mein Deutsch",
- "lang":"fa",
- "dir":"rtl",
- "start_url":"./",
- "scope":"./",
- "display":"standalone",
- "background_color":"#171d27",
- "theme_color":"#171d27",
- "description":"یادگیری زبان آلمانی؛ نسخه نخست با محتوای سطح A1"
+  "name": "Zuno",
+  "short_name": "Zuno",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#171d27",
+  "theme_color": "#171d27",
+  "description": "یادگیری زبان آلمانی؛ نسخه نخست با محتوای سطح A1",
+  "icons": [
+    {
+      "src": "./assets/zuno-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/zuno-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }
