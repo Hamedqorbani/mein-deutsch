@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const { PRONOUNS, AUXILIARIES, VERBS, QUESTIONS, SENTENCE_RULES, evaluateChoice, evaluateSentence, getQuestionMetadata } = require(path.join(root, 'zuno-past-tense.js'));
+const { PRONOUNS, AUXILIARIES, VERBS, QUESTIONS, SENTENCE_RULES, WORD_ORDER_TASKS, evaluateChoice, evaluateSentence, evaluateWordOrder, getQuestionMetadata } = require(path.join(root, 'zuno-past-tense.js'));
 assert.equal(PRONOUNS.length, 6);
 assert.equal(VERBS.length, 60);
 assert.equal(QUESTIONS.length, 88);
@@ -25,6 +25,21 @@ for (const rule of SENTENCE_RULES) {
   assert.equal(evaluateSentence('Das ist ein falscher Satz.', rule.accepted), false);
 }
 for (const auxiliary of ['haben', 'sein']) assert.equal(AUXILIARIES[auxiliary].length, 6);
+assert.equal(WORD_ORDER_TASKS.length, 8);
+for (const task of WORD_ORDER_TASKS) {
+  assert.ok(task.id && task.translation && task.explanation && task.level && task.lesson);
+  assert.ok(['A1', 'A2'].includes(task.level));
+  assert.equal(task.tokens.length, task.answer.length);
+  assert.equal(new Set(task.tokens).size, task.tokens.length, task.id + ' tokens must be unique');
+  assert.notDeepEqual(task.tokens, task.answer, task.id + ' must start scrambled');
+  const correctIndexes = task.answer.map(word => task.tokens.indexOf(word));
+  assert.ok(correctIndexes.every(index => index >= 0));
+  assert.equal(new Set(correctIndexes).size, task.answer.length);
+  assert.equal(evaluateWordOrder(task, correctIndexes), true, task.id + ' correct order');
+  assert.equal(evaluateWordOrder(task, correctIndexes.slice(0, -1)), false, task.id + ' incomplete order');
+  assert.equal(evaluateWordOrder(task, correctIndexes.slice().reverse()), false, task.id + ' reversed order');
+  assert.equal(evaluateWordOrder(task, correctIndexes.map((index, i) => i === 1 ? correctIndexes[0] : index)), false, task.id + ' duplicate token');
+}
 const names = new Set();
 for (const item of VERBS) {
   assert.ok(item.verb && item.meaning && item.level && item.lesson && item.part);
@@ -116,10 +131,17 @@ for (const slug of ['erzaehlen','tanzen','reisen','telefonieren','antworten','fe
 assert.ok(pastSource.includes("addEventListener('input'"));
 assert.ok(pastSource.includes("addEventListener('change'"));
 assert.ok(pastSource.includes('aria-live'));
+assert.ok(pastSource.includes('data-zpt-tab="word-order"'));
+assert.ok(pastSource.includes('data-zpt-pane="word-order"'));
+assert.ok(pastSource.includes('zptWordOrderTasks'));
+assert.ok(pastSource.includes('data-zwo-token'));
+assert.ok(pastSource.includes('data-zwo-action="undo"'));
+assert.ok(pastSource.includes('renderWordOrderTasks'));
+assert.ok(pastSource.includes('evaluateWordOrder'));
 assert.ok(pastSource.includes('übergesetzt'));
 assert.ok(pastSource.includes('übersetzt'));
 assert.ok(pastSource.includes('grammis.ids-mannheim.de/kontrastive-grammatik/3769'));
 assert.ok(QUESTIONS.some(item => item.q.includes('übersetzen') && item.options.includes('übersetzt')));
 assert.ok(QUESTIONS.some(item => item.q.includes('über|setzen') && item.options.includes('übergesetzt')));
 assert.ok(!pastSource.includes('هشت جمله را بساز'));
-console.log('PASS: ' + VERBS.length + ' unique A1/A2 verbs, ' + QUESTIONS.length + ' validated questions, six pronoun forms, ' + SENTENCE_RULES.length + ' sentence builders, live feedback helpers, ' + inlineCount + ' inline script(s), and all external JavaScript files compile.');
+console.log('PASS: ' + VERBS.length + ' unique A1/A2 verbs, ' + QUESTIONS.length + ' validated questions, six pronoun forms, ' + SENTENCE_RULES.length + ' sentence builders, ' + WORD_ORDER_TASKS.length + ' interactive word-order tasks, live feedback helpers, ' + inlineCount + ' inline script(s), and all external JavaScript files compile.');

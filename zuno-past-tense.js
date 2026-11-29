@@ -268,6 +268,18 @@
     { id: 'zptSentence29', accepted: ['Ich musste gestern arbeiten.', 'Gestern musste ich arbeiten.'], expected: 'Ich musste gestern arbeiten.', level: 'A1', lesson: 'درس تکمیلی ۶ · Präteritum فعل مُدال' },
     { id: 'zptSentence30', accepted: ['Am Abend habe ich Musik gehört.', 'Ich habe am Abend Musik gehört.'], expected: 'Am Abend habe ich Musik gehört.', level: 'A1', lesson: 'درس تکمیلی ۶ · Perfekt در روایت' }
   );
+  var WORD_ORDER_TASKS = [
+    { id: 'perfekt-main-a1', level: 'A1', lesson: 'درس تکمیلی ۲ · ترتیب جمله خبری در Perfekt', translation: 'دیروز آلمانی یاد گرفتم.', tokens: ['gelernt.','Deutsch','habe','ich','Gestern'], answer: ['Gestern','habe','ich','Deutsch','gelernt.'], explanation: 'در جمله خبری، فعل کمکی صرف‌شده در جایگاه دوم و Partizip II در پایان جمله می‌آید.' },
+    { id: 'perfekt-sein-a1', level: 'A1', lesson: 'درس تکمیلی ۲ · haben / sein و جایگاه Partizip II', translation: 'ما به خانه رفتیم.', tokens: ['gegangen.','nach Hause','Wir','sind'], answer: ['Wir','sind','nach Hause','gegangen.'], explanation: 'برای حرکت به مقصد از sein استفاده شده؛ Partizip II در پایان جمله قرار می‌گیرد.' },
+    { id: 'perfekt-yes-no-a1', level: 'A1', lesson: 'درس تکمیلی ۲ · پرسش بله/خیر', translation: 'آیا دیروز کار کردی؟', tokens: ['gearbeitet?','gestern','du','Hast'], answer: ['Hast','du','gestern','gearbeitet?'], explanation: 'در پرسش بله/خیر، فعل کمکی به جایگاه اول می‌آید و Partizip II در پایان می‌ماند.' },
+    { id: 'perfekt-w-question-a2', level: 'A2', lesson: 'درس تکمیلی ۵ · پرسش با واژه پرسشی و فعل جداشدنی', translation: 'چه زمانی برگشتی؟', tokens: ['zurückgekommen?','du','bist','Wann'], answer: ['Wann','bist','du','zurückgekommen?'], explanation: 'واژه پرسشی در جایگاه اول، فعل کمکی در جایگاه دوم و Partizip II در پایان می‌آید.' },
+    { id: 'perfekt-separable-a1', level: 'A1', lesson: 'درس تکمیلی ۲ · فعل جداشدنی fernsehen', translation: 'ما عصر تلویزیون تماشا کردیم.', tokens: ['ferngesehen.','am Abend','haben','wir'], answer: ['wir','haben','am Abend','ferngesehen.'], explanation: 'Partizip II فعل جداشدنی fernsehen به شکل یک‌کلمه‌ای ferngesehen ساخته می‌شود و در پایان جمله می‌آید.' },
+    { id: 'praeteritum-sein-a1', level: 'A1', lesson: 'درس تکمیلی ۳ · Präteritum فعل sein', translation: 'دیروز خسته بودم.', tokens: ['müde.','war','Gestern','ich'], answer: ['Gestern','war','ich','müde.'], explanation: 'در جمله خبری آلمانی، فعل صرف‌شده war در جایگاه دوم قرار می‌گیرد.' },
+    { id: 'praeteritum-haben-a1', level: 'A1', lesson: 'درس تکمیلی ۳ · Präteritum فعل haben', translation: 'ما دوشنبه وقت نداشتیم.', tokens: ['keine Zeit.','wir','hatten','Am Montag'], answer: ['Am Montag','hatten','wir','keine Zeit.'], explanation: 'وقتی عبارت زمان در ابتدای جمله می‌آید، فعل صرف‌شده hatten همچنان در جایگاه دوم است.' },
+    { id: 'perfekt-aufstehen-a2', level: 'A2', lesson: 'درس تکمیلی ۵ · فعل جداشدنی aufstehen', translation: 'من زود از خواب بیدار شدم.', tokens: ['aufgestanden.','früh','bin','Ich'], answer: ['Ich','bin','früh','aufgestanden.'], explanation: 'برای معنی از خواب بلند شدن، فعل کمکی sein است و Partizip II یعنی aufgestanden در پایان جمله می‌آید.' }
+  ];
+  var WORD_ORDER_SELECTIONS = WORD_ORDER_TASKS.map(function () { return []; });
+
   function escapeHtml(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
@@ -306,6 +318,13 @@
       '.zpt-question label{display:block;font-weight:700;font-size:13px}' +
       '.zpt-question select{margin-top:7px}' +
       '.zpt-live-feedback{display:block;min-height:1.4em;margin-top:5px;font-size:12px;color:var(--muted)}' +
+      '.zpt-order-task{margin:10px 0}' +
+      '.zpt-order-bank{display:flex;flex-wrap:wrap;gap:7px;direction:ltr;justify-content:flex-start;margin:8px 0}' +
+      '.zpt-order-token{border:1px solid var(--line);border-radius:9px;padding:7px 10px;min-height:38px;background:var(--panel2);color:var(--text)}' +
+      '.zpt-order-token:disabled{opacity:.42;cursor:default}' +
+      '.zpt-order-answer{min-height:42px;padding:9px;border:1px dashed var(--accent);border-radius:10px;direction:ltr;text-align:left;background:var(--panel2);margin:8px 0;overflow-wrap:anywhere}' +
+      '.zpt-order-controls{display:flex;gap:7px;flex-wrap:wrap}' +
+      '.zpt-order-controls button{border:1px solid var(--line);border-radius:9px;padding:6px 10px;background:var(--panel2);color:var(--text)}' +
       '@media(max-width:420px){.zpt-tab{flex:1 1 42%;padding:8px 6px;font-size:12px}.zpt-panel .past-table{min-width:300px}}';
     document.head.appendChild(style);
   }
@@ -361,6 +380,48 @@
     }).join('');
   }
 
+  function updateWordOrderTask(taskIndex) {
+    var task = WORD_ORDER_TASKS[taskIndex], selected = WORD_ORDER_SELECTIONS[taskIndex] || [];
+    if (!task) return;
+    var answer = document.getElementById('zwoAnswer' + taskIndex), feedback = document.getElementById('zwoFeedback' + taskIndex);
+    if (answer) answer.textContent = selected.length ? selected.map(function (i) { return task.tokens[i]; }).join(' ') : 'جمله اینجا ساخته می‌شود.';
+    if (!feedback) return;
+    if (selected.length < task.answer.length) { feedback.textContent = selected.length ? 'ادامه بده؛ هنوز همه واژه‌ها انتخاب نشده‌اند.' : ''; feedback.style.color = 'var(--muted)'; return; }
+    var correct = evaluateWordOrder(task, selected);
+    feedback.textContent = correct ? '✓ درست است. ' + task.explanation : '✗ ترتیب جمله درست نیست. از «یک واژه عقب» استفاده کن یا دوباره شروع کن.';
+    feedback.style.color = correct ? 'var(--accent)' : 'var(--danger)';
+  }
+
+  function renderWordOrderTasks() {
+    var host = document.getElementById('zptWordOrderTasks'); if (!host) return;
+    host.innerHTML = WORD_ORDER_TASKS.map(function (task, taskIndex) {
+      return '<div class="zpt-question zpt-order-task"><div class="row between"><b>' + (taskIndex + 1) + '. ' + escapeHtml(task.translation) + '</b><span class="lesson-tag">' + escapeHtml(task.level + ' · ' + task.lesson) + '</span></div>' +
+        '<p class="muted tiny">واژه‌ها را به ترتیب درست انتخاب کن.</p><div class="zpt-order-bank" data-zwo-bank="' + taskIndex + '">' +
+        task.tokens.map(function (token, tokenIndex) { return '<button type="button" class="zpt-order-token" data-zwo-token="' + tokenIndex + '" aria-label="انتخاب ' + escapeHtml(token) + '">' + escapeHtml(token) + '</button>'; }).join('') +
+        '</div><div class="zpt-order-answer" id="zwoAnswer' + taskIndex + '" dir="ltr" aria-live="polite">جمله اینجا ساخته می‌شود.</div>' +
+        '<div class="zpt-order-controls"><button type="button" data-zwo-action="undo" data-zwo-task="' + taskIndex + '">یک واژه عقب</button><button type="button" data-zwo-action="reset" data-zwo-task="' + taskIndex + '">شروع دوباره</button></div>' +
+        '<small id="zwoFeedback' + taskIndex + '" class="zpt-live-feedback" aria-live="polite"></small></div>';
+    }).join('');
+    WORD_ORDER_TASKS.forEach(function (task, taskIndex) {
+      var bank = host.querySelector('[data-zwo-bank="' + taskIndex + '"]'); if (!bank) return;
+      bank.querySelectorAll('[data-zwo-token]').forEach(function (button) { button.addEventListener('click', function () {
+        var tokenIndex = Number(button.getAttribute('data-zwo-token')), selected = WORD_ORDER_SELECTIONS[taskIndex];
+        if (selected.indexOf(tokenIndex) !== -1 || selected.length >= task.answer.length) return;
+        selected.push(tokenIndex); button.disabled = true; updateWordOrderTask(taskIndex);
+      }); });
+      var undo = host.querySelector('[data-zwo-action="undo"][data-zwo-task="' + taskIndex + '"]');
+      var reset = host.querySelector('[data-zwo-action="reset"][data-zwo-task="' + taskIndex + '"]');
+      if (undo) undo.addEventListener('click', function () {
+        var selected = WORD_ORDER_SELECTIONS[taskIndex], tokenIndex = selected.pop();
+        if (typeof tokenIndex === 'number') { var button = bank.querySelector('[data-zwo-token="' + tokenIndex + '"]'); if (button) button.disabled = false; }
+        updateWordOrderTask(taskIndex);
+      });
+      if (reset) reset.addEventListener('click', function () {
+        WORD_ORDER_SELECTIONS[taskIndex] = []; bank.querySelectorAll('[data-zwo-token]').forEach(function (button) { button.disabled = false; });
+        updateWordOrderTask(taskIndex);
+      });
+    });
+  }
   function normalizeSentence(value) {
     return String(value || '').toLocaleLowerCase('de-DE').normalize('NFC')
       .replace(/[.!?،,]/g, '').replace(/\s+/g, ' ').trim();
@@ -378,6 +439,18 @@
     });
   }
 
+  function evaluateWordOrder(task, selectedIndexes) {
+    if (!task || !Array.isArray(task.tokens) || !Array.isArray(task.answer) ||
+        !Array.isArray(selectedIndexes) || selectedIndexes.length !== task.answer.length) return false;
+    var seen = [];
+    var words = [];
+    for (var i = 0; i < selectedIndexes.length; i += 1) {
+      var index = selectedIndexes[i];
+      if (!Number.isInteger(index) || index < 0 || index >= task.tokens.length || seen.indexOf(index) !== -1) return false;
+      seen.push(index); words.push(task.tokens[index]);
+    }
+    return words.every(function (word, wordIndex) { return word === task.answer[wordIndex]; });
+  }
   function updateQuestionFeedback(index, finalCheck) {
     var item = QUESTIONS[index];
     var select = document.getElementById('zptAnswer' + index);
@@ -479,6 +552,7 @@
       '<button type="button" class="zpt-tab" data-zpt-tab="partizip" aria-selected="false">Partizip II</button>',
       '<button type="button" class="zpt-tab" data-zpt-tab="partizip-lab" aria-selected="false">کارگاه Partizip II</button>',
       '<button type="button" class="zpt-tab" data-zpt-tab="tense-guide" aria-selected="false">انتخاب زمان</button>',
+      '<button type="button" class="zpt-tab" data-zpt-tab="word-order" aria-selected="false">ترتیب واژه‌ها</button>',
       '<button type="button" class="zpt-tab" data-zpt-tab="practice" aria-selected="false">تمرین</button>',
       '</div>',
       '<div class="zpt-pane" data-zpt-pane="overview">',
@@ -609,6 +683,11 @@
       '<button type="button" class="btn" id="zptPartizipReset">پاک کردن پاسخ‌های این کارگاه</button>',
       '<div class="zpt-sources"><a href="https://grammis.ids-mannheim.de/progr%40mm/5210" target="_blank" rel="noopener noreferrer">IDS grammis · قواعد ساخت Partizip II</a><a href="https://www.duden.de/konjugation/arbeiten" target="_blank" rel="noopener noreferrer">Duden · arbeiten</a><a href="https://www.duden.de/konjugation/sprechen" target="_blank" rel="noopener noreferrer">Duden · sprechen</a><a href="https://www.duden.de/konjugation/mitbringen" target="_blank" rel="noopener noreferrer">Duden · mitbringen</a><a href="https://www.duden.de/konjugation/besuchen" target="_blank" rel="noopener noreferrer">Duden · besuchen</a><a href="https://www.duden.de/konjugation/telefonieren" target="_blank" rel="noopener noreferrer">Duden · telefonieren</a><a href="https://www.duden.de/konjugation/verstehen" target="_blank" rel="noopener noreferrer">Duden · verstehen</a></div>',
       '</div>',
+      '<div class="zpt-pane" data-zpt-pane="word-order" hidden>',
+      '<span class="lesson-tag">A1–A2 · تمرین ترتیب جمله در گذشته</span>',
+      '<div class="zpt-callout"><b>جایگاه فعل‌ها را به خاطر بسپار</b><p>در جمله خبری، فعل صرف‌شده در جایگاه دوم و Partizip II در پایان می‌آید.</p><p dir="ltr">Gestern <b>habe</b> ich Deutsch <b>gelernt</b>.</p><p>در پرسش بله/خیر، فعل کمکی اول می‌آید؛ در پرسش با واژه پرسشی، واژه پرسشی اول و فعل کمکی دوم قرار می‌گیرد.</p><p dir="ltr"><b>Hast</b> du gestern gearbeitet? · Wann <b>bist</b> du zurückgekommen?</p><small>سطح: A1 · درس تکمیلی ۲؛ پرسش با فعل جداشدنی: A2 · درس تکمیلی ۵</small></div>',
+      '<div id="zptWordOrderTasks"></div>',
+      '</div>',
       '<div class="zpt-pane" data-zpt-pane="practice" hidden>',
       '<span class="lesson-tag">A1–A2 · درس تکمیلی ۵ · تشخیص و جمله‌سازی</span>',
       '<p class="muted tiny">' + QUESTIONS.length + ' سؤال و ' + SENTENCE_RULES.length + ' تمرین جمله‌سازی را پاسخ بده.</p>',
@@ -658,6 +737,7 @@
 
     renderVerb('gehen');
     renderQuestions();
+    renderWordOrderTasks();
 
     QUESTIONS.forEach(function (_, index) {
       var select = document.getElementById('zptAnswer' + index);
@@ -723,7 +803,7 @@
   }
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { PRONOUNS: PRONOUNS, AUXILIARIES: AUXILIARIES, VERBS: VERBS, QUESTIONS: QUESTIONS, PARTIZIP_LAB_QUESTIONS: PARTIZIP_LAB_QUESTIONS, SENTENCE_RULES: SENTENCE_RULES, evaluateChoice: evaluateChoice, evaluateSentence: evaluateSentence, getQuestionMetadata: getQuestionMetadata };
+    module.exports = { PRONOUNS: PRONOUNS, AUXILIARIES: AUXILIARIES, VERBS: VERBS, QUESTIONS: QUESTIONS, PARTIZIP_LAB_QUESTIONS: PARTIZIP_LAB_QUESTIONS, SENTENCE_RULES: SENTENCE_RULES, WORD_ORDER_TASKS: WORD_ORDER_TASKS, evaluateChoice: evaluateChoice, evaluateSentence: evaluateSentence, evaluateWordOrder: evaluateWordOrder, getQuestionMetadata: getQuestionMetadata };
   }
 
   if (typeof document !== 'undefined') {
