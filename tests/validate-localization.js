@@ -270,6 +270,7 @@ const pastTenseUiLabels = [
   "Präteritum فعل haben",
   "فعل جداشدنی aufstehen"
 ];
+pastTenseUiLabels.push('کارگاه ساخت Partizip II','تبدیل Präsens به Perfekt و Präteritum');
 for (const label of pastTenseUiLabels) {
   assert.ok(uiText[label], 'Missing past-tense UI translation: ' + label);
   assert.notEqual(translate(label, 0), label, 'German past-tense UI label remains untranslated: ' + label);
@@ -277,6 +278,9 @@ for (const label of pastTenseUiLabels) {
 }
 
 assert.ok(pastTenseSource.includes('data-zpt-tab="transform"'), 'Past-tense module must keep its transform tab');
+assert.equal(translate('A1 · درس تکمیلی ۷–۸ · تبدیل Präsens به Perfekt و Präteritum', 1), 'A1 · Supplementary lesson 7–8 · Change Präsens to Perfekt and Präteritum');
+assert.equal(translate('✗ ترتیب جمله درست نیست. از «یک واژه عقب» استفاده کن یا دوباره شروع کن.', 0), '✗ Die Wortstellung ist nicht richtig. Nutze „Ein Wort zurück“ oder starte neu.');
+assert.equal(translate('✗ ترتیب فعل کمکی و شکل گذشته را دوباره بررسی کن.', 1), '✗ Check the position of the auxiliary and the past form again.');
 assert.equal(translate('A1 · درس تکمیلی ۴ · فعل‌های روزمره', 0), 'A1 · Zusatzlektion 4 · Alltagsverben');
 assert.equal(translate('درس تکمیلی ۳ · فعل کمکی sein', 1), 'Supplementary lesson 3 · Auxiliary sein');
 assert.equal(translate('A1–A2 · درس تکمیلی ۴–۵ · کارگاه ساخت Partizip II', 0), 'A1–A2 · Zusatzlektion 4–5 · Partizip-II-Werkstatt');
