@@ -3189,6 +3189,10 @@ Object.assign(uiText,{
   "تبدیل Präsens به Perfekt و Präteritum": ["Präsens in Perfekt und Präteritum umwandeln", "Change Präsens to Perfekt and Präteritum"]
 });
 
+Object.assign(uiText,{
+  "جمله آلمانی را بنویس…": ["Schreibe den deutschen Satz …", "Type the German sentence…"]
+});
+
 function translateUiText(raw,ix){
  const value=String(raw||''),trim=value.trim();
  if(!trim)return value;
@@ -3225,6 +3229,8 @@ function translateUiText(raw,ix){
   m=trim.match(/^نتیجه:\s*(\d+)\s*از\s*(\d+)\s*\((\d+)\s*٪\)$/);
   if(m)translated=ix===0?'Ergebnis: '+m[1]+' von '+m[2]+' ('+m[3]+' %)':'Result: '+m[1]+' of '+m[2]+' ('+m[3]+'%)';
   const latinDigits=s=>String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+  m=trim.match(/^انتخاب\\s+(.+)$/);
+  if(m)translated=ix===0?'Wähle '+m[1]+' aus':'Select '+m[1];
   m=trim.match(/^((?:A1|A2|A1–A2) · )?درس تکمیلی\s*([0-9۰-۹]+(?:[–-][0-9۰-۹]+)?)(?: · (.+))?$/);
   if(m){
    const lessonNumber=latinDigits(m[2]);
