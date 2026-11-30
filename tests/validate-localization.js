@@ -279,6 +279,9 @@ for (const label of pastTenseUiLabels) {
 
 assert.ok(pastTenseSource.includes('data-zpt-tab="transform"'), 'Past-tense module must keep its transform tab');
 assert.equal(translate('A1 · درس تکمیلی ۷–۸ · تبدیل Präsens به Perfekt و Präteritum', 1), 'A1 · Supplementary lesson 7–8 · Change Präsens to Perfekt and Präteritum');
+assert.equal(translate('✓ درست است. ادامه بده؛ جمله هنوز کامل نیست.', 0), '✓ ist richtig. Weiter so; der Satz ist noch nicht vollständig.');
+assert.equal(translate('✗ نمونه درست: Ich habe Deutsch gelernt. · پاسخ‌های نادرست را مرور کن و دوباره تلاش کن.', 1), '✗ Correct example: Ich habe Deutsch gelernt. · Review incorrect answers and try again.');
+assert.equal(translate('✗ پاسخ درست: Ich habe gelernt. · جمله را بنوی.', 0), '✗ Richtige Antwort: Ich habe gelernt. · Schreibe den Satz.');
 assert.equal(translate('✗ ترتیب جمله درست نیست. از «یک واژه عقب» استفاده کن یا دوباره شروع کن.', 0), '✗ Die Wortstellung ist nicht richtig. Nutze „Ein Wort zurück“ oder starte neu.');
 assert.equal(translate('✗ ترتیب فعل کمکی و شکل گذشته را دوباره بررسی کن.', 1), '✗ Check the position of the auxiliary and the past form again.');
 assert.equal(translate('A1 · درس تکمیلی ۴ · فعل‌های روزمره', 0), 'A1 · Zusatzlektion 4 · Alltagsverben');
