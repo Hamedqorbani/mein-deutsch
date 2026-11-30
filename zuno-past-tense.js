@@ -280,6 +280,329 @@
   ];
   var WORD_ORDER_SELECTIONS = WORD_ORDER_TASKS.map(function () { return []; });
 
+  var TRANSFORM_TASKS = [
+  {
+    "id": "perfekt-lernen-ich",
+    "subject": "ich",
+    "targetTense": "Perfekt",
+    "verb": "lernen",
+    "level": "A1",
+    "lesson": "درس تکمیلی ۷ · تبدیل Präsens به Perfekt",
+    "present": "Ich lerne Deutsch.",
+    "translation": "من آلمانی یاد گرفتم.",
+    "expected": "Ich habe Deutsch gelernt.",
+    "accepted": [
+      "Ich habe Deutsch gelernt."
+    ],
+    "explanation": "lernen با haben می‌آید؛ Partizip II آن gelernt است.",
+    "source": "https://www.duden.de/konjugation/lernen"
+  },
+  {
+    "id": "perfekt-machen-du",
+    "subject": "du",
+    "targetTense": "Perfekt",
+    "verb": "machen",
+    "level": "A1",
+    "lesson": "درس تکمیلی ۷ · تبدیل Präsens به Perfekt",
+    "present": "Du machst die Hausaufgaben.",
+    "translation": "تو تکالیف را انجام دادی.",
+    "expected": "Du hast die Hausaufgaben gemacht.",
+    "accepted": [
+      "Du hast die Hausaufgaben gemacht."
+    ],
+    "explanation": "فعل ضعیف machen در Perfekt با haben + gemacht ساخته می‌شود.",
+    "source": "https://www.duden.de/konjugation/machen"
+  },
+  {
+    "id": "perfekt-gehen-er",
+    "subject": "er",
+    "targetTense": "Perfekt",
+    "verb": "gehen",
+    "level": "A1",
+    "lesson": "درس تکمیلی ۷ · انتخاب فعل کمکی",
+    "present": "Er geht nach Hause.",
+    "translation": "او به خانه رفت.",
+    "expected": "Er ist nach Hause gegangen.",
+    "accepted": [
+      "Er ist nach Hause gegangen."
+    ],
+    "explanation": "برای gehen در این کاربرد از sein و Partizip II یعنی gegangen استفاده می‌شود.",
+    "source": "https://www.duden.de/konjugation/gehen"
+  },
+  {
+    "id": "perfekt-kaufen-wir",
+    "subject": "wir",
+    "targetTense": "Perfekt",
+    "verb": "kaufen",
+    "level": "A1",
+    "lesson": "درس تکمیلی ۷ · تبدیل Präsens به Perfekt",
+    "present": "Wir kaufen Brot.",
+    "translation": "ما نان خریدیم.",
+    "expected": "Wir haben Brot gekauft.",
+    "accepted": [
+      "Wir haben Brot gekauft."
+    ],
+    "explanation": "kaufen فعل ضعیف است: kaufte و gekauft؛ در Perfekt با haben می‌آید.",
+    "source": "https://www.duden.de/konjugation/kaufen"
+  },
+  {
+    "id": "perfekt-reisen-ihr",
+    "subject": "ihr",
+    "targetTense": "Perfekt",
+    "verb": "reisen",
+    "level": "A1",
+    "lesson": "درس تکمیلی ۷ · انتخاب فعل کمکی",
+    "present": "Ihr reist nach Wien.",
+    "translation": "شما به وین سفر کردید.",
+    "expected": "Ihr seid nach Wien gereist.",
+    "accepted": [
+      "Ihr seid nach Wien gereist."
+    ],
+    "explanation": "در معنی سفر کردن، reisen با sein ساخته می‌شود؛ Partizip II آن gereist است.",
+    "source": "https://www.duden.de/konjugation/reisen"
+  },
+  {
+    "id": "perfekt-arbeiten-sie",
+    "subject": "sie",
+    "targetTense": "Perfekt",
+    "verb": "arbeiten",
+    "level": "A1",
+    "lesson": "درس تکمیلی ۷ · پسوند -et در Partizip II",
+    "present": "Sie arbeiten heute.",
+    "translation": "آن‌ها امروز کار کردند.",
+    "expected": "Sie haben heute gearbeitet.",
+    "accepted": [
+      "Sie haben heute gearbeitet."
+    ],
+    "explanation": "چون ریشهٔ arbeiten به t ختم می‌شود، Partizip II به صورت gearbeitet می‌آید.",
+    "source": "https://www.duden.de/konjugation/arbeiten"
+  },
+  {
+    "id": "praeteritum-sein-ich",
+    "subject": "ich",
+    "targetTense": "Präteritum",
+    "verb": "sein",
+    "level": "A1",
+    "lesson": "درس تکمیلی ۸ · Präteritum فعل sein",
+    "present": "Ich bin müde.",
+    "translation": "من خسته بودم.",
+    "expected": "Ich war müde.",
+    "accepted": [
+      "Ich war müde."
+    ],
+    "explanation": "شکل Präteritum برای ich برابر war است.",
+    "source": "https://www.duden.de/konjugation/sein_Hilfsverb"
+  },
+  {
+    "id": "praeteritum-haben-du",
+    "subject": "du",
+    "targetTense": "Präteritum",
+    "verb": "haben",
+    "level": "A1",
+    "lesson": "درس تکمیلی ۸ · Präteritum فعل haben",
+    "present": "Du hast Zeit.",
+    "translation": "تو وقت داشتی.",
+    "expected": "Du hattest Zeit.",
+    "accepted": [
+      "Du hattest Zeit."
+    ],
+    "explanation": "شکل Präteritum برای du برابر hattest است.",
+    "source": "https://www.duden.de/konjugation/haben_Vollverb"
+  },
+  {
+    "id": "praeteritum-muessen-er",
+    "subject": "er",
+    "targetTense": "Präteritum",
+    "verb": "müssen",
+    "level": "A1",
+    "lesson": "درس تکمیلی ۸ · Präteritum فعل مُدال",
+    "present": "Er muss arbeiten.",
+    "translation": "او مجبور بود کار کند.",
+    "expected": "Er musste arbeiten.",
+    "accepted": [
+      "Er musste arbeiten."
+    ],
+    "explanation": "فعل مُدال müssen در Präteritum به musste تبدیل می‌شود و مصدر arbeiten بدون تغییر در پایان می‌آید.",
+    "source": "https://www.duden.de/konjugation/muessen"
+  },
+  {
+    "id": "praeteritum-koennen-wir",
+    "subject": "wir",
+    "targetTense": "Präteritum",
+    "verb": "können",
+    "level": "A1",
+    "lesson": "درس تکمیلی ۸ · Präteritum فعل مُدال",
+    "present": "Wir können schwimmen.",
+    "translation": "ما می‌توانستیم شنا کنیم.",
+    "expected": "Wir konnten schwimmen.",
+    "accepted": [
+      "Wir konnten schwimmen."
+    ],
+    "explanation": "شکل Präteritum برای wir برابر konnten است؛ مصدر schwimmen بدون تغییر می‌ماند.",
+    "source": "https://www.duden.de/konjugation/koennen"
+  },
+  {
+    "id": "praeteritum-sein-ihr",
+    "subject": "ihr",
+    "targetTense": "Präteritum",
+    "verb": "sein",
+    "level": "A1",
+    "lesson": "درس تکمیلی ۸ · صرف sein با ضمیرها",
+    "present": "Ihr seid müde.",
+    "translation": "شما خسته بودید.",
+    "expected": "Ihr wart müde.",
+    "accepted": [
+      "Ihr wart müde."
+    ],
+    "explanation": "شکل Präteritum برای ihr برابر wart است.",
+    "source": "https://www.duden.de/konjugation/sein_Hilfsverb"
+  },
+  {
+    "id": "praeteritum-haben-sie",
+    "subject": "sie",
+    "targetTense": "Präteritum",
+    "verb": "haben",
+    "level": "A1",
+    "lesson": "درس تکمیلی ۸ · صرف haben با ضمیرها",
+    "present": "Sie haben Zeit.",
+    "translation": "آن‌ها وقت داشتند.",
+    "expected": "Sie hatten Zeit.",
+    "accepted": [
+      "Sie hatten Zeit."
+    ],
+    "explanation": "شکل Präteritum برای sie (جمع) برابر hatten است.",
+    "source": "https://www.duden.de/konjugation/haben_Vollverb"
+  },
+  {
+    "id": "perfekt-aufstehen-a2",
+    "subject": "ich",
+    "targetTense": "Perfekt",
+    "verb": "aufstehen",
+    "level": "A2",
+    "lesson": "درس تکمیلی ۸ · فعل جداشدنی و انتخاب فعل کمکی",
+    "present": "Ich stehe früh auf.",
+    "translation": "من زود از خواب بلند شدم.",
+    "expected": "Ich bin früh aufgestanden.",
+    "accepted": [
+      "Ich bin früh aufgestanden."
+    ],
+    "explanation": "در معنی برخاستن از خواب یا صندلی، از sein استفاده می‌شود؛ Partizip II برابر aufgestanden است.",
+    "source": "https://www.duden.de/konjugation/aufstehen"
+  },
+  {
+    "id": "perfekt-mitbringen-a2",
+    "subject": "du",
+    "targetTense": "Perfekt",
+    "verb": "mitbringen",
+    "level": "A2",
+    "lesson": "درس تکمیلی ۸ · فعل جداشدنی",
+    "present": "Du bringst Getränke mit.",
+    "translation": "تو نوشیدنی‌ها را همراه آوردی.",
+    "expected": "Du hast Getränke mitgebracht.",
+    "accepted": [
+      "Du hast Getränke mitgebracht."
+    ],
+    "explanation": "در فعل جداشدنی mitbringen، ge میان پیشوند mit و ریشه می‌آید: mitgebracht.",
+    "source": "https://www.duden.de/konjugation/mitbringen"
+  },
+  {
+    "id": "perfekt-besuchen-a2",
+    "subject": "er",
+    "targetTense": "Perfekt",
+    "verb": "besuchen",
+    "level": "A2",
+    "lesson": "درس تکمیلی ۸ · فعل جدانشدنی",
+    "present": "Er besucht seine Mutter.",
+    "translation": "او به دیدن مادرش رفت.",
+    "expected": "Er hat seine Mutter besucht.",
+    "accepted": [
+      "Er hat seine Mutter besucht."
+    ],
+    "explanation": "پیشوند be- جدانشدنی است؛ بنابراین Partizip II بدون ge ساخته می‌شود: besucht.",
+    "source": "https://www.duden.de/konjugation/besuchen"
+  },
+  {
+    "id": "perfekt-studieren-a2",
+    "subject": "wir",
+    "targetTense": "Perfekt",
+    "verb": "studieren",
+    "level": "A2",
+    "lesson": "درس تکمیلی ۸ · فعل پایان‌یافته به -ieren",
+    "present": "Wir studieren Deutsch.",
+    "translation": "ما آلمانی خواندیم.",
+    "expected": "Wir haben Deutsch studiert.",
+    "accepted": [
+      "Wir haben Deutsch studiert."
+    ],
+    "explanation": "فعل‌های پایان‌یافته به -ieren در Partizip II پیشوند ge نمی‌گیرند: studiert.",
+    "source": "https://www.duden.de/konjugation/studieren"
+  },
+  {
+    "id": "perfekt-zurueckkommen-a2",
+    "subject": "ihr",
+    "targetTense": "Perfekt",
+    "verb": "zurückkommen",
+    "level": "A2",
+    "lesson": "درس تکمیلی ۸ · فعل جداشدنی",
+    "present": "Ihr kommt spät zurück.",
+    "translation": "شما دیر برگشتید.",
+    "expected": "Ihr seid spät zurückgekommen.",
+    "accepted": [
+      "Ihr seid spät zurückgekommen."
+    ],
+    "explanation": "در فعل جداشدنی zurückkommen، ge میان پیشوند zurück و ریشه می‌آید؛ برای بازگشت از sein استفاده می‌شود.",
+    "source": "https://www.duden.de/konjugation/zurueckkommen"
+  },
+  {
+    "id": "perfekt-verstehen-a2",
+    "subject": "sie",
+    "targetTense": "Perfekt",
+    "verb": "verstehen",
+    "level": "A2",
+    "lesson": "درس تکمیلی ۸ · فعل جدانشدنی قوی",
+    "present": "Sie verstehen die Frage.",
+    "translation": "آن‌ها سؤال را فهمیدند.",
+    "expected": "Sie haben die Frage verstanden.",
+    "accepted": [
+      "Sie haben die Frage verstanden."
+    ],
+    "explanation": "پیشوند ver- جدانشدنی است و Partizip II فعل verstehen برابر verstanden است؛ فعل کمکی haben است.",
+    "source": "https://www.duden.de/konjugation/verstehen"
+  },
+  {
+    "id": "perfekt-modal-koennen-a2",
+    "subject": "ich",
+    "targetTense": "Perfekt",
+    "verb": "können",
+    "level": "A2",
+    "lesson": "درس تکمیلی ۸ · Ersatzinfinitiv فعل مُدال",
+    "present": "Ich kann kommen.",
+    "translation": "من توانستم بیایم.",
+    "expected": "Ich habe kommen können.",
+    "accepted": [
+      "Ich habe kommen können."
+    ],
+    "explanation": "وقتی فعل مُدال با یک مصدر دیگر در Perfekt می‌آید، معمولاً به‌جای Partizip II از مصدر مُدال استفاده می‌شود: habe kommen können.",
+    "source": "https://www.duden.de/konjugation/koennen"
+  },
+  {
+    "id": "perfekt-modal-muessen-a2",
+    "subject": "wir",
+    "targetTense": "Perfekt",
+    "verb": "müssen",
+    "level": "A2",
+    "lesson": "درس تکمیلی ۸ · Ersatzinfinitiv و مصدر پایانی",
+    "present": "Wir müssen früh aufstehen.",
+    "translation": "ما مجبور شدیم زود بیدار شویم.",
+    "expected": "Wir haben früh aufstehen müssen.",
+    "accepted": [
+      "Wir haben früh aufstehen müssen."
+    ],
+    "explanation": "با مصدرِ وابسته، در Perfekt معمولاً Ersatzinfinitiv می‌آید: haben + مصدر اصلی + müssen.",
+    "source": "https://www.duden.de/konjugation/muessen"
+  }
+];
+
   function escapeHtml(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
@@ -451,6 +774,78 @@
     }
     return words.every(function (word, wordIndex) { return word === task.answer[wordIndex]; });
   }
+  function evaluateTransform(value, task) {
+    return !!task && Array.isArray(task.accepted) && evaluateSentence(value, task.accepted);
+  }
+
+  function updateTransformFeedback(task, index, finalCheck) {
+    var field = document.getElementById('zptTransformInput' + index);
+    var feedback = document.getElementById('zptTransformFeedback' + index);
+    if (!field) return null;
+    var value = normalizeSentence(field.value);
+    if (!value) {
+      field.style.borderColor = finalCheck ? 'var(--danger)' : '';
+      if (feedback) feedback.textContent = finalCheck ? 'جمله را بنویس.' : '';
+      return false;
+    }
+    if (evaluateTransform(field.value, task)) {
+      field.style.borderColor = 'var(--accent)';
+      if (feedback) feedback.textContent = '✓ درست است. ' + task.explanation;
+      return true;
+    }
+    if (!finalCheck && value.split(' ').length < normalizeSentence(task.expected).split(' ').length) {
+      field.style.borderColor = '';
+      if (feedback) feedback.textContent = 'ادامه بده؛ جمله هنوز کامل نیست.';
+      return null;
+    }
+    field.style.borderColor = 'var(--danger)';
+    if (feedback) feedback.textContent = finalCheck
+      ? '✗ نمونه درست: ' + task.expected + ' · ' + task.explanation
+      : '✗ ترتیب فعل کمکی و شکل گذشته را دوباره بررسی کن.';
+    return false;
+  }
+
+  function renderTransformTasks() {
+    var host = document.getElementById('zptTransformTasks');
+    if (!host) return;
+    host.innerHTML = TRANSFORM_TASKS.map(function (task, index) {
+      return '<div class="zpt-question zpt-transform-task"><div class="row between"><b>' + (index + 1) + '. ' + escapeHtml(task.translation) + '</b><span class="lesson-tag">' + escapeHtml(task.level + ' · ' + task.lesson) + '</span></div>' +
+        '<p dir="ltr"><b>Präsens:</b> ' + escapeHtml(task.present) + '</p>' +
+        '<p class="muted tiny">زمان هدف: <b>' + escapeHtml(task.targetTense) + '</b> · فعل: <b dir="ltr">' + escapeHtml(task.verb) + '</b></p>' +
+        '<label for="zptTransformInput' + index + '">جمله را به زمان هدف تبدیل کن:</label>' +
+        '<input class="zpt-transform-input" id="zptTransformInput' + index + '" dir="ltr" autocomplete="off" placeholder="جمله آلمانی را بنویس…" aria-describedby="zptTransformFeedback' + index + '">' +
+        '<small id="zptTransformFeedback' + index + '" class="zpt-live-feedback" aria-live="polite"></small>' +
+        '<p class="muted tiny"><a href="' + escapeHtml(task.source) + '" target="_blank" rel="noopener noreferrer">بررسی صرف این فعل در Duden</a></p></div>';
+    }).join('');
+
+    TRANSFORM_TASKS.forEach(function (task, index) {
+      var field = document.getElementById('zptTransformInput' + index);
+      if (!field) return;
+      field.addEventListener('input', function () { updateTransformFeedback(task, index, false); });
+      field.addEventListener('blur', function () { updateTransformFeedback(task, index, true); });
+    });
+
+    var check = document.getElementById('zptTransformCheck');
+    var reset = document.getElementById('zptTransformReset');
+    var summary = document.getElementById('zptTransformSummary');
+    if (check) check.addEventListener('click', function () {
+      var score = 0;
+      TRANSFORM_TASKS.forEach(function (task, index) {
+        if (updateTransformFeedback(task, index, true) === true) score += 1;
+      });
+      if (summary) summary.textContent = 'نتیجه: ' + score + ' از ' + TRANSFORM_TASKS.length + ' پاسخ درست است.';
+    });
+    if (reset) reset.addEventListener('click', function () {
+      TRANSFORM_TASKS.forEach(function (_, index) {
+        var field = document.getElementById('zptTransformInput' + index);
+        var feedback = document.getElementById('zptTransformFeedback' + index);
+        if (field) { field.value = ''; field.style.borderColor = ''; }
+        if (feedback) feedback.textContent = '';
+      });
+      if (summary) summary.textContent = 'تمرین‌ها برای شروع دوباره آماده‌اند.';
+    });
+  }
+
   function updateQuestionFeedback(index, finalCheck) {
     var item = QUESTIONS[index];
     var select = document.getElementById('zptAnswer' + index);
@@ -553,6 +948,7 @@
       '<button type="button" class="zpt-tab" data-zpt-tab="partizip-lab" aria-selected="false">کارگاه Partizip II</button>',
       '<button type="button" class="zpt-tab" data-zpt-tab="tense-guide" aria-selected="false">انتخاب زمان</button>',
       '<button type="button" class="zpt-tab" data-zpt-tab="word-order" aria-selected="false">ترتیب واژه‌ها</button>',
+      '<button type="button" class="zpt-tab" data-zpt-tab="transform" aria-selected="false">تبدیل زمان</button>',
       '<button type="button" class="zpt-tab" data-zpt-tab="practice" aria-selected="false">تمرین</button>',
       '</div>',
       '<div class="zpt-pane" data-zpt-pane="overview">',
@@ -688,6 +1084,14 @@
       '<div class="zpt-callout"><b>جایگاه فعل‌ها را به خاطر بسپار</b><p>در جمله خبری، فعل صرف‌شده در جایگاه دوم و Partizip II در پایان می‌آید.</p><p dir="ltr">Gestern <b>habe</b> ich Deutsch <b>gelernt</b>.</p><p>در پرسش بله/خیر، فعل کمکی اول می‌آید؛ در پرسش با واژه پرسشی، واژه پرسشی اول و فعل کمکی دوم قرار می‌گیرد.</p><p dir="ltr"><b>Hast</b> du gestern gearbeitet? · Wann <b>bist</b> du zurückgekommen?</p><small>سطح: A1 · درس تکمیلی ۲؛ پرسش با فعل جداشدنی: A2 · درس تکمیلی ۵</small></div>',
       '<div id="zptWordOrderTasks"></div>',
       '</div>',
+      '<div class="zpt-pane" data-zpt-pane="transform" hidden>',
+      '<span class="lesson-tag">A1 · درس تکمیلی ۷–۸ · تبدیل Präsens به Perfekt و Präteritum</span>',
+      '<p>جملهٔ حال را بخوان و آن را به زمان خواسته‌شده تبدیل کن. برای هر پاسخ، بازخورد فوری می‌بینی؛ در پایان می‌توانی همه را یک‌جا بررسی کنی.</p>',
+      '<div class="zpt-callout"><b>یادآوری کوتاه</b><p>Perfekt: فعل کمکیِ صرف‌شده + Partizip II. Präteritum: شکل گذشتهٔ خود فعل؛ برای sein، haben و فعل‌های مُدال در این مرحله تمرکز کن.</p><small>A1 · درس تکمیلی ۷ و ۸</small></div>',
+      '<div id="zptTransformTasks"></div>',
+      '<div class="zpt-order-controls"><button type="button" id="zptTransformCheck">بررسی همه پاسخ‌ها</button><button type="button" id="zptTransformReset">شروع دوباره</button></div>',
+      '<small id="zptTransformSummary" class="zpt-live-feedback" aria-live="polite"></small>',
+      '</div>',
       '<div class="zpt-pane" data-zpt-pane="practice" hidden>',
       '<span class="lesson-tag">A1–A2 · درس تکمیلی ۵ · تشخیص و جمله‌سازی</span>',
       '<p class="muted tiny">' + QUESTIONS.length + ' سؤال و ' + SENTENCE_RULES.length + ' تمرین جمله‌سازی را پاسخ بده.</p>',
@@ -738,6 +1142,7 @@
     renderVerb('gehen');
     renderQuestions();
     renderWordOrderTasks();
+    renderTransformTasks();
 
     QUESTIONS.forEach(function (_, index) {
       var select = document.getElementById('zptAnswer' + index);
@@ -803,7 +1208,7 @@
   }
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { PRONOUNS: PRONOUNS, AUXILIARIES: AUXILIARIES, VERBS: VERBS, QUESTIONS: QUESTIONS, PARTIZIP_LAB_QUESTIONS: PARTIZIP_LAB_QUESTIONS, SENTENCE_RULES: SENTENCE_RULES, WORD_ORDER_TASKS: WORD_ORDER_TASKS, evaluateChoice: evaluateChoice, evaluateSentence: evaluateSentence, evaluateWordOrder: evaluateWordOrder, getQuestionMetadata: getQuestionMetadata };
+    module.exports = { PRONOUNS: PRONOUNS, AUXILIARIES: AUXILIARIES, VERBS: VERBS, QUESTIONS: QUESTIONS, PARTIZIP_LAB_QUESTIONS: PARTIZIP_LAB_QUESTIONS, SENTENCE_RULES: SENTENCE_RULES, WORD_ORDER_TASKS: WORD_ORDER_TASKS, TRANSFORM_TASKS: TRANSFORM_TASKS, evaluateTransform: evaluateTransform, evaluateChoice: evaluateChoice, evaluateSentence: evaluateSentence, evaluateWordOrder: evaluateWordOrder, getQuestionMetadata: getQuestionMetadata };
   }
 
   if (typeof document !== 'undefined') {
