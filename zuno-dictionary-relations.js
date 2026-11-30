@@ -149,9 +149,13 @@ function init(){
  const root=document.getElementById('dictResults');if(!root)return;
  try{window.__zunoWordsForRelations=words;}catch(_){}
  const refresh=(force=false)=>root.querySelectorAll('[data-dict-relations]').forEach(node=>{
-  if(force||node.dataset.relationsLanguage!==currentLanguage())render(node);
+  if(force||node.dataset.relationsRendered!=='1'||node.dataset.relationsLanguage!==currentLanguage())render(node);
  });
- refresh();
+ refresh(true);
+ /* The dictionary replaces its result HTML on every search. Refresh after its
+    own input handler has completed, as a second reliable path beside the observer. */
+ const search=document.getElementById('dictSearch');
+ if(search)search.addEventListener('input',()=>window.setTimeout(()=>refresh(true),0));
  new MutationObserver(()=>refresh()).observe(root,{childList:true,subtree:true});
  new MutationObserver(records=>{
   if(records.some(record=>record.attributeName==='data-ui-language'))refresh(true);
