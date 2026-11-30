@@ -13,6 +13,7 @@ const filesMatch = serviceWorker.match(/const FILES=(\[[\s\S]*?\]);/);
 assert.ok(filesMatch, 'Service worker must declare a static precache list');
 const precache = vm.runInNewContext(filesMatch[1]);
 assert.ok(Array.isArray(precache), 'Precache declaration must be an array');
+assert.equal(new Set(precache).size, precache.length, 'Precache URLs must be unique because Cache.addAll rejects duplicate request keys');
 assert.ok(precache.includes('./index.html'), 'Offline fallback page must be precached');
 assert.ok(precache.includes('./manifest.json'), 'Web app manifest must be precached');
 
