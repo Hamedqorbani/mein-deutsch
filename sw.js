@@ -1,4 +1,4 @@
-const CACHE='zuno-v137';
+const CACHE='zuno-v138';
 const FILES=['./manifest.json','./icon.svg','./assets/zuno-logo.png','./assets/zuno-logo.png','./assets/zuno-logo.svg','./enhancements.js','./zuno-past-tense.js','./zuno-a1-completion.js','./zuno-question-practice.js','./zuno-a1-core-practice.js','./zuno-ui-refinements.js','./zuno-dictionary-relations.js','./zuno-starten-wir-data.js','./zuno-expanded-vocabulary.js','./zuno-weekday-sentence.js','./zuno-recovery.js','./zuno-time-relations-practice.js','./zuno-visible-content-fallback.js'];
 
 self.addEventListener('install',event=>{
