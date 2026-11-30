@@ -126,7 +126,7 @@ function englishMeaning(word){
  return '';
 }
 function render(node){
- const index=Number(node.dataset.dictRelations),entry=window.__zunoWordsForRelations&&window.__zunoWordsForRelations[index],word=entry?entry[0]:'';
+ const index=Number(node.dataset.dictRelations),entry=window.__zunoWordsForRelations&&window.__zunoWordsForRelations[index],word=node.dataset.dictWord||(entry?entry[0]:'');
  const data=relations[norm(word)]||{synonyms:[],antonyms:[]};
  const language=currentLanguage();
  const labels=language==='de'
