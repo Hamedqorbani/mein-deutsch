@@ -3255,6 +3255,8 @@ function translateUiText(raw,ix){
    ['پاسخ صحیح:',ix===0?'Richtige Antwort:':'Correct answer:'],
    ['جمله‌سازی ',ix===0?'Satzbildung ':'Sentence building '],
    ['نمونه:',ix===0?'Beispiel:':'Example:'],
+   ['نمونه درست:',ix===0?'Richtiges Beispiel:':'Correct example:'],
+   ['پاسخ درست:',ix===0?'Richtige Antwort:':'Correct answer:'],
    ['درست است.',ix===0?'ist richtig.':'is correct.'],
    ['درست',ix===0?'richtig':'correct'],
    ['؛ ', '; '],
@@ -3273,6 +3275,9 @@ function translateUiText(raw,ix){
   if(m){
    const label=feedbackLabels[m[1]]?feedbackLabels[m[1]][ix]:m[1];
    translated=(ix===0?'Ergebnis – ':'Result – ')+label+': '+latinDigits(m[2])+(ix===0?' von ':' of ')+latinDigits(m[3])+' ('+latinDigits(m[4])+'%)'+(m[5]?' · '+translateFeedbackDetails(m[5]):'');
+  }
+  if(translated===trim && (/^[✓✗]/.test(trim) || /^(ادامه بده|پاسخی انتخاب نشده|جمله را بنوی|تمرین دوباره آماده است|پاسخ خالی:|پاسخ صحیح:|پاسخ درست:)/.test(trim))){
+   translated=translateFeedbackDetails(trim);
   }
  }
  return value.replace(trim,translated);
