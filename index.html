@@ -4233,6 +4233,6 @@ try{localStorage.removeItem('zuno_section_notes_v1');}catch(_){}
 #sidebar [data-page="vocabulary"],#nav [data-page="vocabulary"]{display:none!important}
 </style>
 <script>
-(()=>{const clean=()=>{const root=document.getElementById('sidebar')||document;root.querySelectorAll('[data-page="vocabulary"],button,a').forEach(el=>{const t=(el.textContent||'').replace(/[\u200c\u200f\u200e\s]+/g,'');if(el.matches('[data-page="vocabulary"]')||/واژههایموضوعی|واژگانموضوعی|دایرهواژگانآلمانی/.test(t))el.remove();});};clean();const side=document.getElementById('sidebar');if(side)new MutationObserver(clean).observe(side,{childList:true,subtree:true});})();
+(()=>{const clean=()=>{const nav=document.getElementById('nav');if(!nav)return;nav.querySelectorAll('button,a,[data-page]').forEach(el=>{const t=(el.textContent||'').normalize('NFKC').replace(/[\\u200c\\u200f\\u200e\\s\\u0640]+/g,'').replace(/[يى]/g,'ی').replace(/ك/g,'ک');if(el.matches('[data-page="vocabulary"]')||/واژه.*موضوعی|واژگان.*موضوعی|دایره.*واژگانآلمانی/.test(t)){const group=el.closest('.nav-group');if(group&&group.querySelectorAll('button,a').length===1)group.remove();else el.remove();}});};clean();const nav=document.getElementById('nav');if(nav)new MutationObserver(clean).observe(nav,{childList:true,subtree:true});})();;
 </script>
 </body></html>
