@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const { PRONOUNS, AUXILIARIES, VERBS, QUESTIONS, SENTENCE_RULES, WORD_ORDER_TASKS, evaluateChoice, evaluateSentence, evaluateWordOrder, getQuestionMetadata } = require(path.join(root, 'zuno-past-tense.js'));
+const { PRONOUNS, AUXILIARIES, VERBS, QUESTIONS, SENTENCE_RULES, WORD_ORDER_TASKS, evaluateChoice, evaluateSentence, evaluateWordOrder, getQuestionMetadata, TRANSFORM_TASKS, evaluateTransform } = require(path.join(root, 'zuno-past-tense.js'));
 assert.equal(PRONOUNS.length, 6);
 assert.equal(VERBS.length, 60);
 assert.equal(QUESTIONS.length, 88);
@@ -26,6 +26,7 @@ for (const rule of SENTENCE_RULES) {
 }
 for (const auxiliary of ['haben', 'sein']) assert.equal(AUXILIARIES[auxiliary].length, 6);
 assert.equal(WORD_ORDER_TASKS.length, 8);
+assert.equal(TRANSFORM_TASKS.length, 20);
 for (const task of WORD_ORDER_TASKS) {
   assert.ok(task.id && task.translation && task.explanation && task.level && task.lesson);
   assert.ok(task.answer[0][0] === task.answer[0][0].toLocaleUpperCase('de-DE'), task.id + ' sentence must start with an uppercase word');
@@ -40,6 +41,22 @@ for (const task of WORD_ORDER_TASKS) {
   assert.equal(evaluateWordOrder(task, correctIndexes.slice(0, -1)), false, task.id + ' incomplete order');
   assert.equal(evaluateWordOrder(task, correctIndexes.slice().reverse()), false, task.id + ' reversed order');
   assert.equal(evaluateWordOrder(task, correctIndexes.map((index, i) => i === 1 ? correctIndexes[0] : index)), false, task.id + ' duplicate token');
+}
+const transformIds = new Set();
+const requiredSubjects = ['ich', 'du', 'er', 'wir', 'ihr', 'sie'];
+for (const task of TRANSFORM_TASKS) {
+  assert.ok(task.id && task.subject && task.targetTense && task.verb && task.present && task.translation && task.expected);
+  assert.ok(['A1', 'A2'].includes(task.level));
+  assert.ok(task.lesson && task.source && task.source.startsWith('https://www.duden.de/konjugation/'));
+  assert.ok(Array.isArray(task.accepted) && task.accepted.length > 0);
+  assert.ok(!transformIds.has(task.id), 'Duplicate transform task: ' + task.id);
+  transformIds.add(task.id);
+  assert.equal(evaluateTransform(task.expected, task), true, task.id + ' expected sentence');
+  assert.equal(evaluateTransform('Das ist ein falscher Satz.', task), false, task.id + ' rejects wrong sentence');
+}
+for (const tense of ['Perfekt', 'Präteritum']) {
+  const covered = new Set(TRANSFORM_TASKS.filter(task => task.level === 'A1' && task.targetTense === tense).map(task => task.subject));
+  for (const subject of requiredSubjects) assert.ok(covered.has(subject), tense + ' must cover ' + subject);
 }
 const names = new Set();
 for (const item of VERBS) {
@@ -133,6 +150,12 @@ assert.ok(pastSource.includes("addEventListener('input'"));
 assert.ok(pastSource.includes("addEventListener('change'"));
 assert.ok(pastSource.includes('aria-live'));
 assert.ok(pastSource.includes('data-zpt-tab="word-order"'));
+assert.ok(pastSource.includes('data-zpt-tab="transform"'));
+assert.ok(pastSource.includes('data-zpt-pane="transform"'));
+assert.ok(pastSource.includes('zptTransformTasks'));
+assert.ok(pastSource.includes('renderTransformTasks'));
+assert.ok(pastSource.includes('zptTransformCheck'));
+assert.ok(pastSource.includes('zptTransformReset'));
 assert.ok(pastSource.includes('data-zpt-pane="word-order"'));
 assert.ok(pastSource.includes('zptWordOrderTasks'));
 assert.ok(pastSource.includes('data-zwo-token'));
