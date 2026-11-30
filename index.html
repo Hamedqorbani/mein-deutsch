@@ -4229,4 +4229,7 @@ try{localStorage.removeItem('zuno_section_notes_v1');}catch(_){}
 <script src="./zuno-weekday-sentence.js"></script>
 <script src="./zuno-recovery.js"></script>
 <script src="./zuno-time-relations-practice.js"></script>
-<script src="./zuno-visible-content-fallback.js?v=3"></script></body></html>
+<script src="./zuno-visible-content-fallback.js?v=3"></script><script>
+(()=>{const removeThematicVocabularyMenuItem=()=>{document.querySelectorAll('#nav [data-page="vocabulary"],#nav button').forEach(el=>{if(el.matches('[data-page="vocabulary"]')||/واژه.?های موضوعی|واژگان موضوعی/.test(el.textContent||''))el.remove();});};removeThematicVocabularyMenuItem();const nav=document.getElementById('nav');if(nav)new MutationObserver(removeThematicVocabularyMenuItem).observe(nav,{childList:true,subtree:true});})();
+</script>
+</body></html>
