@@ -3229,7 +3229,7 @@ function translateUiText(raw,ix){
   m=trim.match(/^نتیجه:\s*(\d+)\s*از\s*(\d+)\s*\((\d+)\s*٪\)$/);
   if(m)translated=ix===0?'Ergebnis: '+m[1]+' von '+m[2]+' ('+m[3]+' %)':'Result: '+m[1]+' of '+m[2]+' ('+m[3]+'%)';
   const latinDigits=s=>String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
-  m=trim.match(/^انتخاب\\s+(.+)$/);
+  m=trim.match(/^انتخاب\s+(.+)$/);
   if(m)translated=ix===0?'Wähle '+m[1]+' aus':'Select '+m[1];
   m=trim.match(/^((?:A1|A2|A1–A2) · )?درس تکمیلی\s*([0-9۰-۹]+(?:[–-][0-9۰-۹]+)?)(?: · (.+))?$/);
   if(m){
