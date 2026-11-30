@@ -4129,7 +4129,7 @@ const pairItems=[['ei','صدای «آی»','mein'],['ie','ای کشیده','Lieb
 $('alphabetLetters').innerHTML=alphabetItems.map(x=>'<div class="letter-tile"><b>'+esc(x[0])+'</b><small>'+esc(x[1])+'</small><button class="btn small" type="button" data-letter-say="'+esc(x[0]==='ß'?'Eszett':x[0])+'">🔊 نام حرف</button><small dir="ltr">'+esc(x[2])+'</small><button class="btn small" type="button" data-pair-say="'+esc(x[2])+'">شنیدن مثال</button></div>').join('');
 $('letterPairs').innerHTML=pairItems.map(x=>'<div class="pair-tile"><div class="row"><b>'+esc(x[0])+'</b><button class="btn small" type="button" data-pair-say="'+esc(x[2])+'">🔊 شنیدن</button></div><p>'+esc(x[1])+'</p><small dir="ltr">'+esc(x[2])+'</small></div>').join('');
 setupTranslateTabs();setupCardCategories();if(prefs.theme)setTheme(prefs.theme);else setTheme('dark');$('languageSelect').value=lang;$('settingsLanguage').value=lang;$('interfaceLanguage').value=uiLang;counts();renderCard();renderGrammar();applyInterfaceLanguage();
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=140').catch(()=>{}));
 </script>
 <script>
 (function(){
