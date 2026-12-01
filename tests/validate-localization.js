@@ -293,4 +293,42 @@ assert.equal(translate('A1 · درس تکمیلی ۴ · فعل‌های روزم
 assert.equal(translate('درس تکمیلی ۳ · فعل کمکی sein', 1), 'Supplementary lesson 3 · Auxiliary sein');
 assert.equal(translate('A1–A2 · درس تکمیلی ۴–۵ · کارگاه ساخت Partizip II', 0), 'A1–A2 · Zusatzlektion 4–5 · Partizip-II-Werkstatt');
 
+const coreVocabularyMeanings = {
+  "سیب": ["Apfel", "apple"],
+  "مرد": ["Mann", "man"],
+  "سگ": ["Hund", "dog"],
+  "میز": ["Tisch", "table"],
+  "صندلی": ["Stuhl", "chair"],
+  "قهوه": ["Kaffee", "coffee"],
+  "چای": ["Tee", "tea"],
+  "کلید": ["Schlüssel", "key"],
+  "کیف": ["Tasche", "bag"],
+  "چراغ": ["Lampe", "lamp"],
+  "روزنامه": ["Zeitung", "newspaper"],
+  "موز": ["Banane", "banana"],
+  "زن": ["Frau", "woman"],
+  "شیر": ["Milch", "milk"],
+  "ژاکت": ["Jacke", "jacket"],
+  "بطری": ["Flasche", "bottle"],
+  "کتاب": ["Buch", "book"],
+  "کودک": ["Kind", "child"],
+  "نان": ["Brot", "bread"],
+  "آب": ["Wasser", "water"],
+  "تلفن همراه": ["Handy", "mobile phone"],
+  "ماشین": ["Auto", "car"],
+  "پنجره": ["Fenster", "window"],
+  "تخم‌مرغ": ["Ei", "egg"]
+};
+for (const [persian, expected] of Object.entries(coreVocabularyMeanings)) {
+  assert.ok(uiText[persian], 'Missing localized A1 vocabulary meaning: ' + persian);
+  assert.equal(translate(persian, 0), expected[0], 'German meaning mismatch: ' + persian);
+  assert.equal(translate(persian, 1), expected[1], 'English meaning mismatch: ' + persian);
+  assert.ok(corePracticeSource.includes(persian), 'A1 vocabulary meaning is not present in the core practice bank: ' + persian);
+}
+assert.match(corePracticeSource, /\.zcp-tab[^}]*min-height:44px/, 'Practice tabs must meet the 44px touch-target minimum');
+assert.match(corePracticeSource, /\.zcp-btn[^}]*min-height:44px/, 'Practice check buttons must meet the 44px touch-target minimum');
+assert.match(corePracticeSource, /\.zcp-row select,\.zcp-row input[^}]*min-height:44px/, 'Practice form controls must meet the 44px touch-target minimum');
+assert.ok(corePracticeSource.includes(':focus-visible'), 'Core practice controls must show a visible keyboard focus indicator');
+assert.ok(corePracticeSource.includes('@media(max-width:480px)'), 'Core practice layout must include a narrow-phone layout');
+
 console.log('PASS: ' + new Set(categories).size + ' question categories, ' + labels.length + ' UI labels, pronunciation/translation prefixes, counters, dynamic exercise feedback, Persian-digit normalization, dynamic category suffixes, and persistent interface-language selection.');
