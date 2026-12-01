@@ -17,6 +17,15 @@ assert.equal(new Set(precache).size, precache.length, 'Precache URLs must be uni
 assert.ok(precache.includes('./index.html'), 'Offline fallback page must be precached');
 assert.ok(precache.includes('./manifest.json'), 'Web app manifest must be precached');
 
+const manifestHrefMatch = html.match(/<link rel="manifest" href=["']([^"']+)["']/i);
+assert.ok(manifestHrefMatch, 'HTML must declare its web app manifest URL');
+assert.ok(precache.includes(manifestHrefMatch[1]), 'HTML manifest URL must be precached exactly: ' + manifestHrefMatch[1]);
+const serviceWorkerRegistration = html.match(/navigator\.serviceWorker\.register\(['"]([^'"]+)['"]/);
+assert.ok(serviceWorkerRegistration, 'HTML must register the service worker');
+const cacheVersion = serviceWorker.match(/const CACHE=['"]zuno-v(\d+)['"];/);
+assert.ok(cacheVersion, 'Service worker cache must have a numeric version');
+assert.ok(serviceWorkerRegistration[1].endsWith('?v=' + cacheVersion[1]), 'Service worker registration URL must match the current cache version');
+
 for (const icon of manifest.icons || []) {
   assert.ok(icon.src.startsWith('./'), 'Manifest icons must use app-local paths: ' + icon.src);
   assert.ok(precache.includes(icon.src), 'Manifest icon URL must be precached exactly, including its query string: ' + icon.src);
