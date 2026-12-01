@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171d27"><meta name="description" content="Zuno — یادگیری زبان آلمانی از A1 تا C2">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Zuno"><meta name="mobile-web-app-capable" content="yes">
-<link rel="manifest" href="./manifest.json?v=124"><link rel="icon" href="./assets/zuno-logo.svg?v=124" type="image/svg+xml"><link rel="apple-touch-icon" href="./assets/zuno-logo.png" sizes="180x180">
+<link rel="manifest" href="./manifest.json?v=147"><link rel="icon" href="./assets/zuno-logo.svg?v=147" type="image/svg+xml"><link rel="apple-touch-icon" href="./assets/zuno-logo.png" sizes="180x180">
 <title>Zuno | یادگیری زبان</title>
 <style>
 :root{--bg:#171d27;--panel:#222b38;--panel2:#2c3949;--text:#eef2f5;--muted:#aab7c5;--line:#3b4858;--accent:#83c6bb;--accent2:#344f55;--danger:#e58f91;--shadow:0 16px 40px #080d1680}
@@ -3193,6 +3193,33 @@ Object.assign(uiText,{
   "جمله آلمانی را بنویس…": ["Schreibe den deutschen Satz …", "Type the German sentence…"]
 });
 
+Object.assign(uiText,{
+  "سیب": ["Apfel", "apple"],
+  "مرد": ["Mann", "man"],
+  "سگ": ["Hund", "dog"],
+  "میز": ["Tisch", "table"],
+  "صندلی": ["Stuhl", "chair"],
+  "قهوه": ["Kaffee", "coffee"],
+  "چای": ["Tee", "tea"],
+  "کلید": ["Schlüssel", "key"],
+  "کیف": ["Tasche", "bag"],
+  "چراغ": ["Lampe", "lamp"],
+  "روزنامه": ["Zeitung", "newspaper"],
+  "موز": ["Banane", "banana"],
+  "زن": ["Frau", "woman"],
+  "شیر": ["Milch", "milk"],
+  "ژاکت": ["Jacke", "jacket"],
+  "بطری": ["Flasche", "bottle"],
+  "کتاب": ["Buch", "book"],
+  "کودک": ["Kind", "child"],
+  "نان": ["Brot", "bread"],
+  "آب": ["Wasser", "water"],
+  "تلفن همراه": ["Handy", "mobile phone"],
+  "ماشین": ["Auto", "car"],
+  "پنجره": ["Fenster", "window"],
+  "تخم‌مرغ": ["Ei", "egg"]
+});
+
 function translateUiText(raw,ix){
  const value=String(raw||''),trim=value.trim();
  if(!trim)return value;
@@ -4260,7 +4287,7 @@ const pairItems=[['ei','صدای «آی»','mein'],['ie','ای کشیده','Lieb
 $('alphabetLetters').innerHTML=alphabetItems.map(x=>'<div class="letter-tile"><b>'+esc(x[0])+'</b><small>'+esc(x[1])+'</small><button class="btn small" type="button" data-letter-say="'+esc(x[0]==='ß'?'Eszett':x[0])+'">🔊 نام حرف</button><small dir="ltr">'+esc(x[2])+'</small><button class="btn small" type="button" data-pair-say="'+esc(x[2])+'">شنیدن مثال</button></div>').join('');
 $('letterPairs').innerHTML=pairItems.map(x=>'<div class="pair-tile"><div class="row"><b>'+esc(x[0])+'</b><button class="btn small" type="button" data-pair-say="'+esc(x[2])+'">🔊 شنیدن</button></div><p>'+esc(x[1])+'</p><small dir="ltr">'+esc(x[2])+'</small></div>').join('');
 setupTranslateTabs();setupCardCategories();if(prefs.theme)setTheme(prefs.theme);else setTheme('dark');$('languageSelect').value=lang;$('settingsLanguage').value=lang;$('interfaceLanguage').value=uiLang;counts();renderCard();renderGrammar();applyInterfaceLanguage();
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=140').catch(()=>{}));
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=147').catch(()=>{}));
 </script>
 <script>
 (function(){
