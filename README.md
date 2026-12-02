@@ -134,3 +134,10 @@ https://hamedqorbani.github.io/mein-deutsch/
 - دکمه‌های تب و بررسی و کنترل‌های انتخاب پاسخ در تمرین‌های تکمیلی حداقل ارتفاع لمسی ۴۴ پیکسل و نشانگر واضح فوکوس صفحه‌کلید دارند؛ چیدمان در عرض‌های بسیار کم به حالت تک‌ستونی می‌رود.
 - نشانی manifest و آیکون SVG نسخه‌دار با URLهای دقیق precache هماهنگ شد؛ آزمون PWA اکنون URL manifest صفحه و نسخه ثبت Service Worker را نیز با کش کنترل می‌کند.
 - نسخه فعلی کش Service Worker: `zuno-v147`.
+
+
+## اصلاح شکست آزمون PWA و کامل‌کردن precache (2026-12-02)
+- اجرای واقعی GitHub Actions روی commit قبلی نشان داد آزمون `validate-pwa-precache.js` به‌درستی URL نسخه‌دار آیکون PNG در Manifest را در فهرست کش پیدا نمی‌کرد؛ پس از رفع این مورد، اسکریپت فعال `zuno-dativ-upgrade.js?v=1` نیز باید در precache باشد.
+- هر دو URL دقیق به فهرست فایل‌های Service Worker افزوده شدند؛ وجود فایل PNG و اسکریپت Dativ در مخزن بررسی شد.
+- نسخه کش و URL ثبت Service Worker هم‌زمان به `zuno-v151` ارتقا یافتند تا کش قدیمی کنار گذاشته شود.
+- آزمون موجود `tests/validate-pwa-precache.js` بدون تغییر، تطابق دقیق URLهای Manifest، منابع محلی HTML و اسکریپت‌ها را کنترل می‌کند.
