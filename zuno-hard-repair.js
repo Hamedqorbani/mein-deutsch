@@ -84,8 +84,8 @@ function initVerbs(){
  if(!input||!button)return;
  button.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();conjugate();},true);
  input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.stopImmediatePropagation();conjugate();}},true);
- if(suggest)suggest.addEventListener('click',e=>{const b=e.target.closest('[data-verb-suggest]');if(!b)return;input.value=b.dataset.verbSuggest;suggest.hidden=true;conjugate();},true);
- if(library)library.addEventListener('click',e=>{const b=e.target.closest('[data-verb]');if(!b)return;input.value=b.dataset.verb;const m=$('verbMeaning');if(m)m.value=meanings[input.value]||'';conjugate();},true);
+ if(suggest)suggest.addEventListener('click',e=>{const b=e.target.closest('[data-verb-suggest]');if(!b)return;e.stopImmediatePropagation();input.value=b.dataset.verbSuggest;suggest.hidden=true;conjugate();},true);
+ if(library)library.addEventListener('click',e=>{const b=e.target.closest('[data-verb]');if(!b)return;e.stopImmediatePropagation();input.value=b.dataset.verb;const m=$('verbMeaning');if(m)m.value=meanings[input.value]||'';conjugate();},true);
 }
 function init(){initDictionary();initVerbs();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
