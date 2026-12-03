@@ -53,6 +53,7 @@ jobs:
         env:
           APP_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
+          npm init -y
           npm install --no-save playwright
-          npx playwright install chromium
+          npx playwright install --with-deps chromium
           node tests/smoke-browser.js
