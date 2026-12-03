@@ -2669,10 +2669,6 @@ Object.assign(uiText,{
 });
 
 Object.assign(uiText, {
-  "بانک تکمیلی افعال A1": [
-    "Ergänzende A1-Verbübersicht",
-    "Additional A1 verb bank"
-  ],
   "۴۲ فعل پرکاربرد با صرف شش ضمیر، معنی و مثال": [
     "42 häufige Verben mit Formen für sechs Pronomen, Bedeutung und Beispiel",
     "42 common verbs with six-pronoun forms, meanings, and examples"
@@ -3075,7 +3071,6 @@ Object.assign(uiText, {
 
 
 Object.assign(uiText,{
-  "آموزش مرحله‌ای زمان گذشته فعل‌ها": ["Schrittweiser Einstieg in die Vergangenheitsformen", "Step-by-step guide to past tenses"],
   "از Perfekt شروع کن؛ سپس Präteritum، Partizip II و جمله‌سازی را تمرین کن.": ["Beginne mit Perfekt; übe danach Präteritum, Partizip II und den Satzbau.", "Start with Perfekt, then practise Präteritum, Partizip II, and sentence building."],
   "مراحل آموزش زمان گذشته": ["Lernschritte zu den Vergangenheitsformen", "Past-tense learning steps"],
   "تفاوت کاربرد": ["Unterschiede im Gebrauch", "Usage differences"],
@@ -3087,7 +3082,6 @@ Object.assign(uiText,{
   "تمرین": ["Übung", "Practice"],
   "ضمیر فاعلی": ["Personalpronomen", "Subject pronoun"],
   "نوع فعل:": ["Verbtyp:", "Verb type:"],
-  "سطح و درس صرف گذشته:": ["Niveau und Lektion der Vergangenheitsformen:", "Level and lesson for past forms:"],
   "فعل کمکی در کاربرد اصلی:": ["Hilfsverb im Hauptgebrauch:", "Auxiliary in the main usage:"],
   "بررسی جدول صرف در": ["Konjugationstabelle ansehen bei", "View the conjugation table at"],
   "کاربرد دیگر · فعل کمکی": ["Weitere Verwendung · Hilfsverb", "Other usage · auxiliary"],
@@ -4282,7 +4276,7 @@ $('alphabetLetters').innerHTML=alphabetItems.map(x=>'<div class="letter-tile"><b
 $('letterPairs').innerHTML=pairItems.map(x=>'<div class="pair-tile"><div class="row"><b>'+esc(x[0])+'</b><button class="btn small" type="button" data-pair-say="'+esc(x[2])+'">🔊 شنیدن</button></div><p>'+esc(x[1])+'</p><small dir="ltr">'+esc(x[2])+'</small></div>').join('');
 setupTranslateTabs();setupCardCategories();if(prefs.theme)setTheme(prefs.theme);else setTheme('dark');$('languageSelect').value=lang;$('settingsLanguage').value=lang;$('interfaceLanguage').value=uiLang;counts();renderCard();renderGrammar();applyInterfaceLanguage();
 window.__zunoMainHandlersReady=true;
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=158').catch(()=>{}));
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=159').catch(()=>{}));
 </script>
 <script>
 (function(){
