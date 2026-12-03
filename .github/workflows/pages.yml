@@ -49,3 +49,10 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v5
+      - name: Browser smoke test of deployed Zuno
+        env:
+          APP_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+          node tests/smoke-browser.js
