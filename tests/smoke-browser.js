@@ -35,6 +35,15 @@ const { chromium } = require('playwright');
     }));
     console.log('Dictionary view:', JSON.stringify(dictionaryView));
     await page.locator('.translate-tab[data-translate-tab="dictionary"]').click();
+    const dictInputState = await page.locator('#dictSearch').evaluate(el => {
+      const chain = [];
+      for (let node = el; node && node.nodeType === 1; node = node.parentElement) {
+        const style = getComputedStyle(node), rect = node.getBoundingClientRect();
+        chain.push({tag:node.tagName,id:node.id,className:node.className,hidden:node.hidden,display:style.display,visibility:style.visibility,opacity:style.opacity,width:rect.width,height:rect.height});
+      }
+      return chain;
+    });
+    console.log('Dictionary input visibility:', JSON.stringify(dictInputState));
     await page.locator('#dictSearch').fill('Apfel');
     await page.locator('#dictSearch').dispatchEvent('input');
     await page.waitForFunction(() => document.querySelector('#dictResults').textContent.includes('Apfel'));
