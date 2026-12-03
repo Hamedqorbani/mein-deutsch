@@ -27,11 +27,13 @@ const { chromium } = require('playwright');
     assert.equal(startup.conjugation, true, 'Conjugation engine did not initialise');
     assert.ok(startup.grammar > 10, 'Grammar lessons did not initialise');
 
+    await page.locator('.nav button[data-page="dictionary"]').click();
     await page.locator('#dictSearch').fill('Apfel');
     await page.locator('#dictSearch').dispatchEvent('input');
     await page.waitForFunction(() => document.querySelector('#dictResults').textContent.includes('Apfel'));
     assert.match(await page.locator('#dictResults').innerText(), /سیب|Apfel/i);
 
+    await page.locator('.nav button[data-page="verbs"]').click();
     await page.locator('#verbInput').fill('machen');
     await page.locator('#conjugate').click();
     await page.waitForFunction(() => document.querySelector('#verbOutput').textContent.includes('mache'));
