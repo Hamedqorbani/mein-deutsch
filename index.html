@@ -4287,7 +4287,7 @@ const pairItems=[['ei','صدای «آی»','mein'],['ie','ای کشیده','Lieb
 $('alphabetLetters').innerHTML=alphabetItems.map(x=>'<div class="letter-tile"><b>'+esc(x[0])+'</b><small>'+esc(x[1])+'</small><button class="btn small" type="button" data-letter-say="'+esc(x[0]==='ß'?'Eszett':x[0])+'">🔊 نام حرف</button><small dir="ltr">'+esc(x[2])+'</small><button class="btn small" type="button" data-pair-say="'+esc(x[2])+'">شنیدن مثال</button></div>').join('');
 $('letterPairs').innerHTML=pairItems.map(x=>'<div class="pair-tile"><div class="row"><b>'+esc(x[0])+'</b><button class="btn small" type="button" data-pair-say="'+esc(x[2])+'">🔊 شنیدن</button></div><p>'+esc(x[1])+'</p><small dir="ltr">'+esc(x[2])+'</small></div>').join('');
 setupTranslateTabs();setupCardCategories();if(prefs.theme)setTheme(prefs.theme);else setTheme('dark');$('languageSelect').value=lang;$('settingsLanguage').value=lang;$('interfaceLanguage').value=uiLang;counts();renderCard();renderGrammar();applyInterfaceLanguage();
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=151').catch(()=>{}));
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=152').catch(()=>{}));
 </script>
 <script>
 (function(){
@@ -4366,4 +4366,136 @@ try{localStorage.removeItem('zuno_section_notes_v1');}catch(_){}
 <script src="./zuno-time-relations-practice.js"></script>
 <script src="./zuno-visible-content-fallback.js?v=4"></script>
 <script src="./zuno-dativ-upgrade.js?v=1"></script>
+
+<script>
+/* ZUNO_CORE_SEARCH_REPAIR_V152
+   Resilient handlers for the original dictionary and conjugation controls.
+   This lives in the main document and reuses the app's original data/functions. */
+(function(){
+ 'use strict';
+ if(window.__zunoCoreSearchRepairV152)return;
+ window.__zunoCoreSearchRepairV152=true;
+ const $=id=>document.getElementById(id);
+ const norm=s=>String(s==null?'':s).toLocaleLowerCase('de-DE').normalize('NFKC')
+  .replace(/[\u064B-\u065F\u0670]/g,'').replace(/[يى]/g,'ی').replace(/ك/g,'ک')
+  .replace(/[\u200c\u200f\u202a-\u202e]/g,'').replace(/[\s\u00a0]+/g,' ').trim();
+ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function wordPool(){
+  const all=[];
+  try{if(typeof words!=='undefined'&&Array.isArray(words))all.push(...words)}catch(_){}
+  try{if(typeof zunoKursbuchVerified!=='undefined'&&Array.isArray(zunoKursbuchVerified))all.push(...zunoKursbuchVerified)}catch(_){}
+  try{if(typeof zunoTriLexData!=='undefined'&&Array.isArray(zunoTriLexData))all.push(...zunoTriLexData)}catch(_){}
+  try{if(typeof zunoExpandedVocabulary!=='undefined'&&Array.isArray(zunoExpandedVocabulary))all.push(...zunoExpandedVocabulary)}catch(_){}
+  const seen=new Set();
+  return all.filter(w=>Array.isArray(w)&&w[0]&&!seen.has(norm(w[0])+'|'+String(w[4]||''))&&seen.add(norm(w[0])+'|'+String(w[4]||'')));
+ }
+ function openDictionary(){
+  try{if(typeof page==='function')page('dictionary')}catch(_){}
+  const panel=$('dictPanel');if(panel)panel.classList.remove('hidden');
+  document.querySelectorAll('[data-translate-tab]').forEach(t=>{
+   const active=t.dataset.translateTab==='dictionary';t.classList.toggle('active',active);t.setAttribute('aria-selected',String(active));
+  });
+  document.querySelectorAll('.translate-tool').forEach(p=>{if(p.id!=='dictPanel')p.classList.add('hidden')});
+ }
+ function fallbackDictionary(q){
+  const host=$('dictResults');if(!host)return;
+  const n=norm(q);if(!n){host.innerHTML='<div class="empty">واژه آلمانی یا معنی فارسی را وارد کن.</div>';return}
+  const pool=wordPool();
+  const hits=pool.filter(w=>[w[0],w[1],w[2],w[3],w[7],w[8],w[9]].some(v=>norm(v).includes(n)));
+  hits.sort((a,b)=>{
+   const rank=w=>[w[0],w[1],w[2]].some(v=>norm(v)===n)?0:norm(w[0]).startsWith(n)?1:2;
+   return rank(a)-rank(b);
+  });
+  if(!hits.length){host.innerHTML='<div class="empty">واژه‌ای پیدا نشد. املای آلمانی یا معنی فارسی/انگلیسی را بررسی کن.</div>';return}
+  host.innerHTML='<div class="grid2">'+hits.slice(0,30).map(w=>
+   '<article class="result"><div class="row between"><strong dir="ltr">'+esc(w[0])+'</strong><span class="chip">'+esc(w[4]||'—')+'</span></div>'+
+   '<div>'+esc(w[1]||'')+'</div><small>English: '+esc(w[2]||'—')+'</small>'+
+   '<div class="tiny muted">تلفظ: '+esc(w[3]||'—')+' · جمع: <span class="plural" dir="ltr">'+esc(w[9]||'—')+'</span></div>'+
+   (w[7]?'<div class="dict-examples"><b dir="ltr">'+esc(w[7])+'</b>'+(w[8]?'<div>'+esc(w[8])+'</div>':'')+'</div>':'')+
+   '</article>').join('')+'</div>';
+ }
+ function runDictionary(){
+  const input=$('dictSearch');if(!input)return;
+  const q=input.value.trim();openDictionary();
+  const host=$('dictResults');
+  try{
+   if(typeof searchDict==='function'){
+    searchDict();
+    if(host&&host.innerHTML&&!/واژه‌ای پیدا نشد/.test(host.textContent||''))return;
+   }
+  }catch(_){}
+  fallbackDictionary(q);
+ }
+ function runVerb(){
+  const input=$('verbInput'),out=$('verbOutput');if(!input||!out)return;
+  const v=norm(input.value).replace(/\s+/g,'');
+  if(!v){out.textContent='لطفاً فعل را وارد کن.';return}
+  try{
+   if(typeof conj==='function'){conj();if(out.innerHTML||out.textContent)return;}
+  }catch(_){}
+  let forms=null;
+  try{if(typeof irregular!=='undefined'&&irregular[v])forms=irregular[v]}catch(_){}
+  try{if(!forms&&typeof regularVerbs!=='undefined'&&regularVerbs.includes(v)&&typeof regularForms==='function')forms=regularForms(v)}catch(_){}
+  if(forms){
+   const pronouns=['ich','du','er / sie / es','wir','ihr','sie / Sie'];
+   out.innerHTML='<div class="result"><h3 dir="ltr">'+esc(v)+'</h3><b>Präsens · زمان حال</b><div class="past-table-wrap"><table class="past-table"><tbody>'+
+    forms.map((f,i)=>'<tr><th dir="ltr">'+pronouns[i]+'</th><td dir="ltr">'+esc(f)+'</td></tr>').join('')+
+    '</tbody></table></div></div>';return;
+  }
+  out.innerHTML='<div class="result">این فعل در فهرست صرفِ بررسی‌شده پیدا نشد. املای مصدر را بررسی کن یا از پیشنهادهای فهرست استفاده کن.</div>';
+ }
+ // Capture the interaction before any stale/partially initialized handlers.
+ document.addEventListener('input',e=>{
+  if(e.target&&e.target.id==='dictSearch'){e.stopImmediatePropagation();runDictionary()}
+  if(e.target&&e.target.id==='verbLibrarySearch'){
+   try{if(typeof renderVerbLibrary==='function')renderVerbLibrary()}catch(_){}
+  }
+ },true);
+ document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter')return;
+  if(e.target&&e.target.id==='dictSearch'){e.preventDefault();e.stopImmediatePropagation();runDictionary()}
+  if(e.target&&e.target.id==='verbInput'){e.preventDefault();e.stopImmediatePropagation();runVerb()}
+  if(e.target&&e.target.id==='globalWordSearch'){e.preventDefault();e.stopImmediatePropagation();const input=$('dictSearch');if(input)input.value=e.target.value;runDictionary()}
+ },true);
+ document.addEventListener('click',e=>{
+  const target=e.target;
+  if(!target||!target.closest)return;
+  const conjugate=target.closest('#conjugate');
+  if(conjugate){e.preventDefault();e.stopImmediatePropagation();runVerb();return}
+  const clear=target.closest('#dictSearchClear');
+  if(clear){e.preventDefault();e.stopImmediatePropagation();const input=$('dictSearch');if(input){input.value='';runDictionary();input.focus()}return}
+  const globalClear=target.closest('#globalSearchClear');
+  if(globalClear){const input=$('globalWordSearch');if(input)input.value='';return}
+  const globalButton=target.closest('#globalSearchButton');
+  if(globalButton){e.preventDefault();e.stopImmediatePropagation();const source=$('globalWordSearch'),input=$('dictSearch');if(input)input.value=source?source.value:'';runDictionary();return}
+  const picked=target.closest('[data-dict-suggestion],[data-global-index],[data-zuno-recovery-index]');
+  if(picked){
+   e.preventDefault();e.stopImmediatePropagation();
+   let word='';
+   if(picked.hasAttribute('data-dict-suggestion')){
+    const host=$('dictResults');const item=host&&host._suggestions&&host._suggestions[Number(picked.dataset.dictSuggestion)];word=item&&item[0];
+   }else if(picked.hasAttribute('data-global-index')){
+    const host=$('globalSearchSuggestions');const item=host&&host._matches&&host._matches[Number(picked.dataset.globalIndex)];word=item&&item[0];
+   }else{
+    const host=$('globalSearchSuggestions');const item=host&&host._zunoRecoveryMatches&&host._zunoRecoveryMatches[Number(picked.dataset.zunoRecoveryIndex)];word=item&&item[0];
+   }
+   if(word){const input=$('dictSearch');if(input)input.value=word;runDictionary()}
+   return;
+  }
+ },true);
+ // Keep the original search button, Enter key, and suggestion selection usable
+ // even if the main inline initializer stopped before wiring its handlers.
+ const globalInput=$('globalWordSearch');
+ if(globalInput)globalInput.addEventListener('input',()=>{
+  const host=$('globalSearchSuggestions');if(!host)return;
+  const q=norm(globalInput.value);
+  if(!q){host.classList.add('hidden');host.innerHTML='';return}
+  const hits=wordPool().filter(w=>[w[0],w[1],w[2],w[3],w[7],w[8]].some(v=>norm(v).includes(q))).slice(0,8);
+  host._zunoRecoveryMatches=hits;host._matches=hits;
+  host.innerHTML=hits.map((w,i)=>'<button type="button" class="global-suggestion" data-zuno-recovery-index="'+i+'"><strong dir="ltr">'+esc(w[0])+'</strong><small>'+esc(w[1]||'')+'</small></button>').join('')||'<div class="global-suggestion"><small>پیشنهادی پیدا نشد؛ Enter بزن.</small></div>';
+  host.classList.remove('hidden');
+ });
+})();
+</script>
+
 </body></html>
