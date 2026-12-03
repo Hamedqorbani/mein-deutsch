@@ -67,6 +67,9 @@ assert.ok(Array.isArray(expandedContext.__data) && expandedContext.__data.length
 for (const [index, word] of expandedContext.__data.entries()) assert.ok(Array.isArray(word) && word.length >= 9 && word[0], 'Expanded vocabulary row ' + index + ' is malformed');
 assert.ok(main.includes('const grammarLessons=[') && main.includes('function renderGrammar()'), 'Core grammar lessons and renderer must exist');
 assert.ok(main.includes('function searchDict()') && main.includes('function conj()'), 'Dictionary and conjugation engines must exist');
+assert.ok(main.includes('const dictionaryWord=words.find(w=>normalizeWord(w[0])===normalizeWord(v));'), 'Verb search must resolve dictionary meaning and pronunciation');
+assert.ok(main.includes('const examples=dictionaryWord?dictionaryExamples(dictionaryWord):['), 'Verb search must show examples');
+assert.ok(main.includes('Präteritum / گذشته ساده') && main.includes('Futur I / آینده نوع ۱'), 'Verb search must show multiple tenses');
 assert.ok(main.includes('try{if(Array.isArray(zunoTriLexData))base.push(...zunoTriLexData);}catch(error)'), 'Starten wir data import must be isolated from core startup');
 assert.ok(main.includes('try{if(Array.isArray(zunoExpandedVocabulary))base.push(...zunoExpandedVocabulary);}catch(error)'), 'Expanded vocabulary import must be isolated from core startup');
 
