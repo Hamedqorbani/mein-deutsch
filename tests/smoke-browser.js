@@ -39,7 +39,7 @@ const { chromium } = require('playwright');
       const chain = [];
       for (let node = el; node && node.nodeType === 1; node = node.parentElement) {
         const style = getComputedStyle(node), rect = node.getBoundingClientRect();
-        chain.push({tag:node.tagName,id:node.id,className:node.className,hidden:node.hidden,display:style.display,visibility:style.visibility,opacity:style.opacity,width:rect.width,height:rect.height});
+        chain.push({tag:node.tagName,id:node.id,className:node.className,hidden:node.hidden,disabled:node.disabled,readOnly:node.readOnly,contentEditable:node.contentEditable,display:style.display,visibility:style.visibility,opacity:style.opacity,width:rect.width,height:rect.height});
       }
       return chain;
     });
