@@ -84,18 +84,10 @@
     run();
   }
 
-  function repairVerbControls() {
-    const input=$('verbInput'),button=$('conjugate'),search=$('verbLibrarySearch');
-    if (button && typeof conj === 'function') button.addEventListener('click',()=>conj());
-    if (input && typeof conj === 'function') input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();conj();}});
-    if (search && typeof renderVerbLibrary === 'function') search.addEventListener('input',()=>renderVerbLibrary());
-  }
-
   function init() {
     addDativLesson();
     addDativPractice();
     repairDictionary();
-    repairVerbControls();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true});
   else init();
