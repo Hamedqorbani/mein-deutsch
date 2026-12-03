@@ -53,7 +53,17 @@ const { chromium } = require('playwright');
     await page.locator('#verbInput').fill('machen');
     await page.locator('#conjugate').click();
     await page.waitForFunction(() => document.querySelector('#verbOutput').textContent.includes('mache'));
-    assert.match(await page.locator('#verbOutput').innerText(), /mache/);
+    const verbResult = await page.locator('#verbOutput').innerText();
+    assert.match(verbResult, /mache/);
+    assert.match(verbResult, /انجام دادن/);
+    assert.match(verbResult, /ماشِن/);
+    assert.match(verbResult, /مثال‌ها/);
+    assert.match(verbResult, /Präteritum/);
+    assert.match(verbResult, /Futur I/);
+    assert.equal(await page.locator('#page-verbs .verb-library').count(), 0, 'Verb library must not be visible');
+    assert.equal(await page.locator('#page-verbs #zunoA1VerbBank').count(), 0, 'Supplementary A1 verb bank must not be visible');
+    assert.equal(await page.locator('#page-verbs #zunoPastLesson').count(), 0, 'Step-by-step past-tense lesson must not be visible');
+    assert.equal(await page.locator('#page-verbs .verb-level-note').count(), 0, 'Verb level classification must not be visible');
 
     await page.locator('#topLanguageTrigger').click();
     await page.locator('.language-flag[data-ui-lang="en"]').click();
