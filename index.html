@@ -4421,7 +4421,7 @@ try{localStorage.removeItem('zuno_section_notes_v1');}catch(_){}
   try{
    if(typeof searchDict==='function'){
     searchDict();
-    if(host&&host.innerHTML&&!/واژه‌ای پیدا نشد/.test(host.textContent||''))return;
+    if(host&&host.innerHTML&&!host.querySelector('.empty'))return;
    }
   }catch(_){}
   fallbackDictionary(q);
