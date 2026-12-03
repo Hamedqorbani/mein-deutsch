@@ -1,0 +1,61 @@
+'use strict';
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright');
+
+(async () => {
+  const browser = await chromium.launch({ headless: true });
+  const page = await browser.newPage();
+  const pageErrors = [];
+  page.on('pageerror', error => pageErrors.push(error.message));
+
+  try {
+    const url = process.env.APP_URL;
+    assert.ok(url, 'APP_URL must be supplied by the Pages deployment');
+    await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await page.waitForFunction(() => window.__zunoMainHandlersReady === true, { timeout: 20000 });
+
+    const startup = await page.evaluate(() => ({
+      words: words.length,
+      expanded: zunoExpandedVocabulary.length,
+      dictionary: typeof searchDict === 'function',
+      conjugation: typeof conj === 'function',
+      grammar: Array.isArray(grammarLessons) && grammarLessons.length
+    }));
+    assert.ok(startup.words > 1000, 'Main A1 dictionary did not initialise');
+    assert.ok(startup.expanded > 100, 'Expanded vocabulary did not initialise');
+    assert.equal(startup.dictionary, true, 'Dictionary engine did not initialise');
+    assert.equal(startup.conjugation, true, 'Conjugation engine did not initialise');
+    assert.ok(startup.grammar > 10, 'Grammar lessons did not initialise');
+
+    await page.locator('#dictSearch').fill('Apfel');
+    await page.locator('#dictSearch').dispatchEvent('input');
+    await page.waitForFunction(() => document.querySelector('#dictResults').textContent.includes('Apfel'));
+    assert.match(await page.locator('#dictResults').innerText(), /سیب|Apfel/i);
+
+    await page.locator('#verbInput').fill('machen');
+    await page.locator('#conjugate').click();
+    await page.waitForFunction(() => document.querySelector('#verbOutput').textContent.includes('mache'));
+    assert.match(await page.locator('#verbOutput').innerText(), /mache/);
+
+    await page.locator('#topLanguageTrigger').click();
+    await page.locator('.language-flag[data-ui-lang="en"]').click();
+    await page.waitForFunction(() => document.documentElement.lang === 'en' && document.documentElement.dir === 'ltr');
+
+    await page.locator('.nav button[data-page="grammar"]').click();
+    await page.waitForFunction(() => !document.querySelector('#page-grammar').classList.contains('hidden'));
+    assert.ok(await page.locator('#grammarSelect option').count() > 10, 'Grammar selector is empty');
+
+    await page.locator('#globalWordSearch').fill('Haus');
+    await page.locator('#globalWordSearch').press('Enter');
+    await page.waitForFunction(() => !document.querySelector('#page-dictionary').classList.contains('hidden'));
+    await page.waitForFunction(() => document.querySelector('#dictResults').textContent.includes('Haus'));
+
+    assert.deepEqual(pageErrors, [], 'Browser runtime errors were reported: ' + pageErrors.join(' | '));
+    console.log('PASS: deployed Zuno startup, A1 word data, dictionary search, verb conjugation, interface language, grammar navigation, and global search.');
+  } finally {
+    await browser.close();
+  }
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
