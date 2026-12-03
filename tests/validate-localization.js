@@ -332,3 +332,10 @@ assert.ok(corePracticeSource.includes(':focus-visible'), 'Core practice controls
 assert.ok(corePracticeSource.includes('@media(max-width:480px)'), 'Core practice layout must include a narrow-phone layout');
 
 console.log('PASS: ' + new Set(categories).size + ' question categories, ' + labels.length + ' UI labels, pronunciation/translation prefixes, counters, dynamic exercise feedback, Persian-digit normalization, dynamic category suffixes, and persistent interface-language selection.');
+
+const resetHandlerStart = html.indexOf("$('resetProgress').onclick=");
+const resetHandlerEnd = html.indexOf("\n$('settingsLevel').onchange", resetHandlerStart);
+assert.ok(resetHandlerStart >= 0 && resetHandlerEnd > resetHandlerStart, 'Settings reset handler must exist');
+const resetHandler = html.slice(resetHandlerStart, resetHandlerEnd);
+assert.ok(resetHandler.includes("translateUiText('پیشرفت و تنظیمات ذخیره‌شده این دستگاه پاک شود؟',ix)"), 'Reset confirmation must use the selected interface language');
+assert.ok(resetHandler.includes("translateUiText('پیشرفت پاک شد.',ix)"), 'Reset success feedback must use the selected interface language');
