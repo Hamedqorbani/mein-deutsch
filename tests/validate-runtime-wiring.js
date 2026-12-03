@@ -30,7 +30,7 @@ assert.ok(main, 'Main application script must exist');
 const readyAt = main.indexOf('window.__zunoMainHandlersReady=true;');
 assert.ok(readyAt > main.indexOf('applyInterfaceLanguage();'), 'Main-ready flag must be set only after core initialisation');
 assert.ok(main.includes("closest('script,style,noscript,template')"), 'Localization must not rewrite executable or template source text');
-assert.ok(main.includes("register('./sw.js?v=158')"), 'HTML must register the current service-worker version');
+assert.ok(main.includes("register('./sw.js?v=159')"), 'HTML must register the current service-worker version');
 
 const scriptSources = [...html.matchAll(/<script\b[^>]*src=["']([^"']+)["'][^>]*>/gi)].map(match => match[1]);
 const precacheMatch = worker.match(/const FILES=(\[[\s\S]*?\]);/);
@@ -41,7 +41,7 @@ for (const src of scriptSources) {
   assert.ok(fs.existsSync(path.join(root, localPath)), 'Script asset is missing: ' + src);
   assert.ok(precache.includes(src), 'Script asset must be precached with its exact URL: ' + src);
 }
-assert.ok(worker.includes("const CACHE='zuno-v158'"), 'Service worker cache version must match');
+assert.ok(worker.includes("const CACHE='zuno-v159'"), 'Service worker cache version must match');
 assert.ok(worker.includes("'./zuno-recovery.js?v=3'"), 'Updated recovery script must be precached');
 
 assert.ok(recovery.includes('function setRecoveryLanguage(value)'), 'Recovery mode must restore the language selector');
@@ -50,6 +50,7 @@ assert.ok(recovery.includes("closest('#topLanguageTrigger')"), 'Recovery mode mu
 assert.ok(recovery.includes("closest('#conjugate')"), 'Recovery mode must restore verb conjugation');
 assert.ok(!html.includes('zuno-past-tense.js') && !worker.includes('zuno-past-tense.js'), 'Unrequested step-by-step past-tense module must be removed');
 assert.ok(!html.includes('کتابخانه فعل‌ها') && !html.includes('verbLibrarySearch'), 'Verb library must not appear in the app');
+assert.ok(!html.includes('بانک تکمیلی افعال A1') && !html.includes('آموزش مرحله‌ای زمان گذشته فعل‌ها') && !html.includes('سطح و درس صرف گذشته:'), 'Unrequested verb bank, staged past lesson and level metadata must be absent');
 assert.ok(!html.includes('بانک تکمیلی افعال A1') && !html.includes('conjugationHtml'), 'Extra verb bank and dictionary conjugation must be removed');
 assert.ok(!recovery.includes('verbLibrary') && !recovery.includes("[data-verb]"), 'Recovery must not recreate removed verb library controls');
 assert.ok(!html.includes('verb-level-note') && !html.includes('verb-suggest-level') && !html.includes('levelOfVerb') && !html.includes('verbLevels'), 'Verb level labels and grouping must not appear');
