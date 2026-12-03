@@ -9,8 +9,8 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const recovery = fs.readFileSync(path.join(root, 'zuno-recovery.js'), 'utf8');
 const worker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
 
-const inlineScripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)]
-  .filter(match => !/\\bsrc\\s*=/.test(match[1]))
+const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+  .filter(match => !/\bsrc\s*=/.test(match[1]))
   .map(match => match[2])
   .filter(source => source.trim());
 
@@ -32,12 +32,12 @@ assert.ok(readyAt > main.indexOf('applyInterfaceLanguage();'), 'Main-ready flag 
 assert.ok(main.includes("closest('script,style,noscript,template')"), 'Localization must not rewrite executable or template source text');
 assert.ok(main.includes("register('./sw.js?v=157')"), 'HTML must register the current service-worker version');
 
-const scriptSources = [...html.matchAll(/<script\\b[^>]*src=[\"']([^\\"']+)[\\"'][^>]*>/gi)].map(match => match[1]);
-const precacheMatch = worker.match(/const FILES=(\\[[\\s\\S]*?\\]);/);
+const scriptSources = [...html.matchAll(/<script\b[^>]*src=["']([^"']+)["'][^>]*>/gi)].map(match => match[1]);
+const precacheMatch = worker.match(/const FILES=(\[[\s\S]*?\]);/);
 assert.ok(precacheMatch, 'Service worker precache list must exist');
 const precache = vm.runInNewContext(precacheMatch[1]);
 for (const src of scriptSources) {
-  const localPath = src.split(/[?#]/)[0].replace(/^\\.\\//, '');
+  const localPath = src.split(/[?#]/)[0].replace(/^\.\//, '');
   assert.ok(fs.existsSync(path.join(root, localPath)), 'Script asset is missing: ' + src);
   assert.ok(precache.includes(src), 'Script asset must be precached with its exact URL: ' + src);
 }
@@ -54,9 +54,9 @@ assert.ok(!recovery.includes('برخی قابلیت‌های جانبی بارگ
 const dictionaryData = fs.readFileSync(path.join(root, 'zuno-starten-wir-data.js'), 'utf8');
 const expandedData = fs.readFileSync(path.join(root, 'zuno-expanded-vocabulary.js'), 'utf8');
 const dictionaryContext = {};
-vm.runInNewContext(dictionaryData + '\\nglobalThis.__data = zunoTriLexData;', dictionaryContext);
+vm.runInNewContext(dictionaryData + '\nglobalThis.__data = zunoTriLexData;', dictionaryContext);
 const expandedContext = {};
-vm.runInNewContext(expandedData + '\\nglobalThis.__data = zunoExpandedVocabulary;', expandedContext);
+vm.runInNewContext(expandedData + '\nglobalThis.__data = zunoExpandedVocabulary;', expandedContext);
 assert.ok(Array.isArray(dictionaryContext.__data) && dictionaryContext.__data.length > 100, 'Starten wir vocabulary data must load');
 assert.ok(Array.isArray(expandedContext.__data) && expandedContext.__data.length > 100, 'Expanded vocabulary data must load');
 assert.ok(main.includes('const grammarLessons=[') && main.includes('function renderGrammar()'), 'Core grammar lessons and renderer must exist');
