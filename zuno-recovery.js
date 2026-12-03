@@ -90,6 +90,56 @@ if(globalInput){
 document.addEventListener('click',e=>{if(suggestions&&!e.target.closest('#globalSearchForm'))suggestions.classList.add('hidden');});
 const theme=$('themeBtn');
 if(theme)theme.addEventListener('click',()=>{const root=document.documentElement;root.dataset.theme=root.dataset.theme==='light'?'dark':'light';});
-window.addEventListener('error',e=>{try{const box=$('zunoRecoveryNotice');if(box)return;const n=document.createElement('div');n.id='zunoRecoveryNotice';n.className='panel tiny';n.textContent='برخی قابلیت‌های جانبی بارگذاری نشدند؛ منو و جستجو در حالت بازیابی فعال هستند.';const main=document.querySelector('.main');if(main)main.prepend(n);}catch(_){}});
+window.addEventListener('error',()=>{});
+
+/* Core feature recovery: only runs when the main initializer did not finish. */
+function dictionarySearch(value){
+ const input=$('dictSearch'),host=$('dictResults');
+ if(!input||!host)return;
+ if(value!==undefined)input.value=String(value);
+ const q=input.value.trim();
+ showPage('dictionary');
+ if(!q){host.innerHTML='<div class="empty">برای دیدن معنی، یک واژه را جستجو کن.</div>';return;}
+ try{if(typeof searchDict==='function'){searchDict();return;}}catch(_){}
+ const n=norm(q),found=entries().filter(w=>[w[0],w[1],w[2],w[3],w[7],w[8],w[9]].some(v=>norm(v).includes(n)));
+ if(!found.length){host.innerHTML='<div class="empty">واژه‌ای پیدا نشد.</div>';return;}
+ host.innerHTML='<div class="grid2">'+found.slice(0,30).map(w=>'<article class="result"><strong dir="ltr">'+esc(w[0])+'</strong><div>'+esc(w[1]||'')+'</div><small>English: '+esc(w[2]||'—')+'</small><div class="tiny muted">تلفظ: '+esc(w[3]||'—')+' · آرتیکل: '+esc(w[4]||'—')+' · جمع: '+esc(w[9]||'—')+'</div>'+(w[7]?'<div class="dict-examples"><b dir="ltr">'+esc(w[7])+'</b>'+(w[8]?'<div>'+esc(w[8])+'</div>':'')+'</div>':'')+'</article>').join('')+'</div>';
+}
+function conjugateVerb(){
+ const input=$('verbInput'),out=$('verbOutput');if(!input||!out)return;
+ const v=norm(input.value).replace(/\s+/g,'');
+ if(!v){out.innerHTML='<div class="empty">لطفاً مصدر فعل را وارد کن؛ مثل machen یا sein.</div>';return;}
+ try{if(typeof conj==='function'){conj();if(out.innerHTML||out.textContent)return;}}catch(_){}
+ let forms=null;
+ try{if(typeof irregular!=='undefined'&&irregular[v])forms=irregular[v];}catch(_){}
+ try{if(!forms&&typeof regularVerbs!=='undefined'&&regularVerbs.includes(v)&&typeof regularForms==='function')forms=regularForms(v);}catch(_){}
+ if(!forms||forms.length!==6){out.innerHTML='<div class="result">این فعل در فهرست صرف موجود نیست. املای مصدر را بررسی کن.</div>';return;}
+ const persons=['ich','du','er / sie / es','wir','ihr','sie / Sie'];
+ out.innerHTML='<div class="verb-detail"><h3 dir="ltr">'+esc(v)+'</h3><h4>Präsens · زمان حال</h4><div class="past-table-wrap"><table class="past-table"><tbody>'+forms.map((x,i)=>'<tr><th dir="ltr">'+persons[i]+'</th><td dir="ltr">'+esc(x)+'</td></tr>').join('')+'</tbody></table></div></div>';
+}
+document.addEventListener('input',e=>{
+ if(e.target&&e.target.id==='dictSearch')dictionarySearch();
+ if(e.target&&e.target.id==='verbInput'){try{if(typeof renderVerbInputSuggestions==='function')renderVerbInputSuggestions();}catch(_){}}
+ if(e.target&&e.target.id==='verbLibrarySearch'){try{if(typeof renderVerbLibrary==='function')renderVerbLibrary();}catch(_){}}
+},true);
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Enter')return;
+ if(e.target&&e.target.id==='dictSearch'){e.preventDefault();e.stopImmediatePropagation();dictionarySearch();}
+ if(e.target&&e.target.id==='verbInput'){e.preventDefault();e.stopImmediatePropagation();conjugateVerb();}
+ if(e.target&&e.target.id==='globalWordSearch'){e.preventDefault();e.stopImmediatePropagation();dictionarySearch(e.target.value);}
+},true);
+document.addEventListener('click',e=>{
+ const t=e.target;if(!t||!t.closest)return;
+ if(t.closest('#conjugate')){e.preventDefault();e.stopImmediatePropagation();conjugateVerb();return;}
+ if(t.closest('#dictSearchClear')){e.preventDefault();e.stopImmediatePropagation();const d=$('dictSearch');if(d){d.value='';dictionarySearch('');d.focus();}return;}
+ const picked=t.closest('[data-dict-suggestion]');
+ if(picked){e.preventDefault();e.stopImmediatePropagation();const h=$('dictResults'),w=h&&h._suggestions&&h._suggestions[Number(picked.dataset.dictSuggestion)];if(w)dictionarySearch(w[0]);return;}
+ const vb=t.closest('[data-verb-suggest],[data-verb]');
+ if(vb){const v=vb.dataset.verbSuggest||vb.dataset.verb;if(v){const input=$('verbInput');if(input)input.value=v;const meaning=$('verbMeaning');if(meaning&&typeof verbMeanings!=='undefined')meaning.value=verbMeanings[v]||'';conjugateVerb();}}
+},true);
+$('dictSearch')?.addEventListener('change',e=>dictionarySearch(e.target.value));
+$('conjugate')?.addEventListener('click',conjugateVerb);
+$('verbInput')?.addEventListener('change',conjugateVerb);
+
 window.__zunoRecoveryActive=true;
 })();
