@@ -48,6 +48,11 @@ assert.ok(recovery.includes('function setRecoveryLanguage(value)'), 'Recovery mo
 assert.ok(recovery.includes("closest('.language-flag')"), 'Recovery mode must restore top language buttons');
 assert.ok(recovery.includes("closest('#topLanguageTrigger')"), 'Recovery mode must restore the top language menu');
 assert.ok(recovery.includes("closest('#conjugate')"), 'Recovery mode must restore verb conjugation');
+assert.ok(!html.includes('zuno-past-tense.js') && !worker.includes('zuno-past-tense.js'), 'Unrequested step-by-step past-tense module must be removed');
+assert.ok(!html.includes('کتابخانه فعل‌ها') && !html.includes('verbLibrarySearch'), 'Verb library must not appear in the app');
+assert.ok(!html.includes('بانک تکمیلی افعال A1') && !html.includes('conjugationHtml'), 'Extra verb bank and dictionary conjugation must be removed');
+assert.ok(!recovery.includes('verbLibrary') && !recovery.includes("[data-verb]"), 'Recovery must not recreate removed verb library controls');
+assert.ok(!html.includes('verb-level-note') && !html.includes('verb-suggest-level'), 'Verb level labels must not appear');
 assert.ok(recovery.includes("e.target.id==='dictSearch'"), 'Recovery mode must restore dictionary search');
 assert.ok(!recovery.includes('برخی قابلیت‌های جانبی بارگذاری نشدند'), 'Obsolete recovery warning must not return');
 
