@@ -3851,13 +3851,24 @@ function conj(){
  let forms=irregular[v]||(regularVerbs.includes(v)?regularForms(v):null);if(!forms){$('verbOutput').innerHTML='<div class="result">این فعل هنوز در فهرست صرفِ بررسی‌شده نیست؛ برای جلوگیری از نمایش صرف نادرست، فعلاً جدول کامل آن را نشان نمی‌دهم.</div>';return}
  const d=verbConjugationData(v,forms);if(!d){$('verbOutput').innerHTML='<div class="result">اطلاعات زمان‌های این فعل هنوز تکمیل نشده است.</div>';return}
  const type=modalVerbs.has(v)?'Modalverb':separableVerbs.has(v)?'Trennbares Verb':specialVerbs.has(v)?'Besonderes Verb':(Object.prototype.hasOwnProperty.call(irregular,v)?'unregelmäßig':'regelmäßig');
- const section=(name,forms,level)=>tableBlock(name,makeRows(forms),level);
- let html='<div class="verb-detail"><div class="verb-detail-head"><h3 dir="ltr">'+esc(v)+'</h3><span class="chip">'+level+'</span></div><p class="verb-meta" dir="ltr"><b>'+esc(v)+'</b> : مصدر &nbsp; · &nbsp; <b>'+esc(d.past)+'</b> : گذشته &nbsp; · &nbsp; <b>'+esc(d.part)+'</b> : حالت سوم فعل &nbsp; · &nbsp; <b>'+type+'</b> : نحوه صرف</p><p class="muted tiny">فعل کمکی در Perfekt: <b dir="ltr">'+d.aux+'</b></p>'+(verbAuxNotes[v]?'<p class="muted tiny">نکتهٔ کاربرد: '+esc(verbAuxNotes[v])+'</p>':'')+'<h4>Indikativ / وجه اخباری</h4>'+section('Präsens / حال ساده',forms,'A1')+section('Perfekt / حال کامل',d.perf,'A1–A2')+section('Präteritum / گذشته ساده',d.pastForms,'A2–B1')+section('Plusquamperfekt / گذشته کامل',d.pluperf,'B1–B2')+section('Futur I / آینده نوع ۱',d.fut,'A2–B1')+section('Futur II / آینده نوع ۲',d.fut2,'B2–C1');
+ const section=(name,forms)=>tableBlock(name,makeRows(forms));
+ const dictionaryWord=words.find(w=>normalizeWord(w[0])===normalizeWord(v));
+ const meaning=m||verbMeanings[v]||(dictionaryWord?dictionaryWord[1]:'');
+ if(meaning&&!m)$('verbMeaning').value=meaning;
+ const pronunciation=dictionaryWord?dictionaryWord[3]:'—';
+ const examples=dictionaryWord?dictionaryExamples(dictionaryWord):[
+  {de:'Ich lerne das Verb „'+v+'“.',fa:'من فعل «'+v+'» را یاد می‌گیرم.',pron:'ایش لِرنِ داس فِرب '+v},
+  {de:'Kannst du das Verb „'+v+'“ erklären?',fa:'می‌توانی فعل «'+v+'» را توضیح بدهی؟',pron:'کَنست دو داس فِرب '+v+' اِرکلِرِن؟'},
+  {de:'Das Verb „'+v+'“ ist wichtig.',fa:'فعل «'+v+'» مهم است.',pron:'داس فِرب '+v+' ایست ویشتیش.'}
+ ];
+ const exampleHtml=examples.map((x,i)=>'<div class="dict-example"><b dir="ltr">'+esc(x.de)+'</b><div>'+esc(x.fa)+'</div><small class="muted">تلفظ: '+esc(x.pron||'—')+'</small><button class="btn small" type="button" data-verb-example="'+i+'">🔊 شنیدن مثال</button></div>').join('');
+ let html='<div class="verb-detail"><div class="verb-detail-head"><h3 dir="ltr">'+esc(v)+'</h3></div><p class="verb-meta" dir="rtl"><b>معنی:</b> '+esc(meaning||'—')+' &nbsp; · &nbsp; <b>تلفظ:</b> '+esc(pronunciation)+' </p><p class="verb-meta" dir="ltr"><b>'+esc(v)+'</b> : مصدر &nbsp; · &nbsp; <b>'+esc(d.past)+'</b> : گذشته &nbsp; · &nbsp; <b>'+esc(d.part)+'</b> : حالت سوم فعل &nbsp; · &nbsp; <b>'+type+'</b> : نحوه صرف</p><div class="verb-examples"><h4>مثال‌ها</h4>'+exampleHtml+'</div>';<p class="muted tiny">فعل کمکی در Perfekt: <b dir="ltr">'+d.aux+'</b></p>'+(verbAuxNotes[v]?'<p class="muted tiny">نکتهٔ کاربرد: '+esc(verbAuxNotes[v])+'</p>':'')+'<h4>Indikativ / وجه اخباری</h4>'+section('Präsens / حال ساده',forms,'A1')+section('Perfekt / حال کامل',d.perf,'A1–A2')+section('Präteritum / گذشته ساده',d.pastForms,'A2–B1')+section('Plusquamperfekt / گذشته کامل',d.pluperf,'B1–B2')+section('Futur I / آینده نوع ۱',d.fut,'A2–B1')+section('Futur II / آینده نوع ۲',d.fut2,'B2–C1');
  html+='<h4>Konjunktiv I / وجه التزامی اول</h4>'+section('Präsens / حال ساده',d.konj1,'B2–C1')+section('Perfekt / حال کامل',d.konjPerf,'B2–C1');
  html+='<h4>Konjunktiv II / وجه التزامی دوم</h4>'+section('Präteritum / شکل گذشته',d.konj2||d.conditional,'B1–B2')+section('Plusquamperfekt / گذشته کامل',d.konjPluperf,'B2–C1');
  html+='<h4>Conditional / وجه شرطی</h4>'+section('würde + Infinitiv',d.conditional,'B1–B2')+section('گذشته شرطی',d.conditionalPerf,'B2');
  html+='<h4>Imperativ / وجه امری</h4><div class="past-table-wrap"><table class="past-table"><tbody><tr><th dir="ltr">du</th><td dir="ltr">'+esc(d.imperative[0])+'</td></tr><tr><th dir="ltr">ihr</th><td dir="ltr">'+esc(d.imperative[1])+'</td></tr></tbody></table></div></div>';
  $('verbOutput').innerHTML=html;
+ $('verbOutput').querySelectorAll('[data-verb-example]').forEach(button=>button.addEventListener('click',()=>say(examples[Number(button.dataset.verbExample)].de)));
 }
 function say(t){if(!('speechSynthesis'in window)){alert('پخش صدا در این مرورگر پشتیبانی نمی‌شود.');return}const synth=window.speechSynthesis;const voices=synth.getVoices();const german=voices.filter(v=>/^de(-|_)/i.test(v.lang));const preferred=german.find(v=>/natural|premium|enhanced|google|microsoft.*(katja|conrad|hedda)|anna|helena/i.test(v.name))||german.find(v=>/de-DE/i.test(v.lang))||german[0];const u=new SpeechSynthesisUtterance(String(t));u.lang='de-DE';if(preferred)u.voice=preferred;u.rate=.88;u.pitch=1;synth.cancel();synth.speak(u)}
 function chatReply(q){
