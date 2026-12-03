@@ -1,11 +1,11 @@
-/* Zuno grammar and lookup reliability upgrade — Dativ + resilient controls. */
+/* Zuno Dativ worksheet + dictionary reliability — integrated in the existing grammar module. */
 (function () {
   'use strict';
-  if (window.__zunoDativUpgradeV1) return;
-  window.__zunoDativUpgradeV1 = true;
+  if (window.__zunoDativUpgradeV2) return;
+  window.__zunoDativUpgradeV2 = true;
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const norm = s => String(s || '').toLocaleLowerCase('de-DE').normalize('NFKC').replace(/\s+/g,' ').trim();
+  const norm = s => String(s || '').toLocaleLowerCase('de-DE').normalize('NFKC').replace(/[.!?،,؛;:]/g,'').replace(/\s+/g,' ').trim();
 
   function addDativLesson() {
     if (!Array.isArray(grammarLessons) || grammarLessons.some(g => /dativ|داتیو/i.test(g.t))) return;
@@ -29,39 +29,74 @@
     }
   }
 
-  const dativQuestions = [
-    {q:'Ich helfe ___ Frau.',o:['die','der','den'],a:1,e:'helfen از Dativ استفاده می‌کند؛ die Frau → der Frau.'},
-    {q:'Er fährt mit ___ Auto.',o:['dem','das','den'],a:0,e:'mit همیشه Dativ می‌گیرد؛ das Auto → dem Auto.'},
-    {q:'Wir gehen zu ___ Arzt.',o:['der','den','dem'],a:2,e:'zu همیشه Dativ می‌گیرد؛ der Arzt → dem Arzt.'},
-    {q:'Das Geschenk ist für ___.',o:['meinem','mich','mir'],a:1,e:'für همیشه Akkusativ می‌گیرد؛ این سؤال برای مقایسه است: für mich.'},
-    {q:'Kannst du ___ helfen?',o:['ich','mich','mir'],a:2,e:'فعل helfen با Dativ می‌آید؛ ich → mir.'},
-    {q:'Sie wohnt bei ___ Eltern.',o:['ihren','ihre','ihrer'],a:0,e:'bei همیشه Dativ می‌گیرد؛ جمع: bei ihren Eltern.'},
-    {q:'Ich gebe ___ Kind das Buch.',o:['dem','den','das'],a:0,e:'دریافت‌کنندهٔ هدیه Dativ است؛ das Kind → dem Kind.'},
-    {q:'Wir kommen aus ___ Türkei.',o:['die','der','den'],a:1,e:'aus همیشه Dativ می‌گیرد؛ die Türkei → der Türkei.'}
+  const worksheets = [
+    {title:'Übung 1: حرف تعریف معین در Dativ',hint:'مثال: der Mann → dem Mann',type:'text',items:[
+      ['der Lehrer','dem Lehrer'],['die Frau','der Frau'],['das Kind','dem Kind'],['die Kinder','den Kindern'],
+      ['der Arzt','dem Arzt'],['die Schwester','der Schwester'],['das Mädchen','dem Mädchen'],['die Freunde','den Freunden']
+    ]},
+    {title:'Übung 2: حرف تعریف نامعین در Dativ',hint:'مثال: ein Mann → einem Mann',type:'text',items:[
+      ['ein Lehrer','einem Lehrer'],['eine Mutter','einer Mutter'],['ein Kind','einem Kind'],
+      ['eine Schwester','einer Schwester'],['ein Hund','einem Hund'],['eine Freundin','einer Freundin']
+    ]},
+    {title:'Übung 3: شکل درست را کامل کن',hint:'کلمه داخل پرانتز را به شکل Dativ تبدیل کن.',type:'text',items:[
+      ['Ich helfe ___ Mutter. (meine)','meiner'],['Das Buch gehört ___ Vater. (mein)','meinem'],
+      ['Er hilft ___ Kind. (das)','dem'],['Wir danken ___ Lehrerin. (unsere)','unserer'],
+      ['Sie hilft ___ Bruder. (ihr)','ihrem'],['Das Fahrrad gehört ___ Mann. (der)','dem'],
+      ['Ich helfe ___ Freunden. (meine)','meinen'],['Das Kleid gefällt ___ Frau. (die)','der']
+    ]},
+    {title:'Übung 4: اشتباه را پیدا و اصلاح کن',hint:'در هر جمله دقیقاً یک اشتباه وجود دارد. جملهٔ کامل و درست را بنویس.',type:'text',items:[
+      ['Ich helfe der Mann.','Ich helfe dem Mann.'],['Er hilft die Frau.','Er hilft der Frau.'],
+      ['Wir danken den Lehrer.','Wir danken dem Lehrer.'],['Das Auto gehört meiner Vater.','Das Auto gehört meinem Vater.'],
+      ['Ich helfe die Kinder.','Ich helfe den Kindern.'],['Sie spricht mit der Bruder.','Sie spricht mit dem Bruder.'],
+      ['Er fährt mit den Bus.','Er fährt mit dem Bus.'],['Das Geschenk gehört der Kind.','Das Geschenk gehört dem Kind.']
+    ]},
+    {title:'Übung 5: جمله‌سازی',hint:'با کلمات داده‌شده یک جملهٔ درست بساز.',type:'text',items:[
+      ['ich / helfen / meine Mutter','Ich helfe meiner Mutter.'],
+      ['das Buch / gehören / mein Bruder','Das Buch gehört meinem Bruder.'],
+      ['der Lehrer / helfen / der Schüler','Der Lehrer hilft dem Schüler.'],
+      ['das Kleid / gefallen / ich','Das Kleid gefällt mir.'],
+      ['wir / danken / unsere Lehrerin','Wir danken unserer Lehrerin.'],
+      ['das Auto / gehören / meine Schwester','Das Auto gehört meiner Schwester.'],
+      ['er / helfen / sein Vater','Er hilft seinem Vater.'],
+      ['die Kinder / helfen / ihre Eltern','Die Kinder helfen ihren Eltern.']
+    ]},
+    {title:'Übung 6: به سؤال‌ها با جملهٔ کامل جواب بده',hint:'از عبارت داخل پرانتز استفاده کن و پاسخ کامل بنویس.',type:'text',items:[
+      ['Wem hilfst du? (meine Mutter)','Ich helfe meiner Mutter.'],
+      ['Wem gehört das Buch? (mein Bruder)','Das Buch gehört meinem Bruder.'],
+      ['Wem hilfst du? (mein Freund)','Ich helfe meinem Freund.'],
+      ['Wem gehört das Handy? (meine Schwester)','Das Handy gehört meiner Schwester.'],
+      ['Wem dankst du? (dein Lehrer)','Ich danke deinem Lehrer.']
+    ]}
   ];
+
   function addDativPractice() {
     const page = $('page-grammar');
     if (!page || $('zunoDativPractice')) return;
     page.insertAdjacentHTML('beforeend',
-      '<section class="panel" id="zunoDativPractice"><div class="row between"><h3 class="section-title">تمرین اختصاصی داتیو (Dativ)</h3><span class="chip">۸ سؤال</span></div><p class="muted tiny">گزینه‌ها را انتخاب کن و در پایان پاسخ‌ها را بررسی کن. برای هر سؤال توضیح فارسی نمایش داده می‌شود.</p><div id="zunoDativQuestions" class="past-practice-list"></div><div class="row" style="margin-top:12px"><button type="button" class="btn primary" id="zunoDativCheck">بررسی پاسخ‌ها</button><button type="button" class="btn" id="zunoDativReset">شروع دوباره</button></div><div id="zunoDativFeedback" class="exercise-feedback" aria-live="polite">هنوز پاسخ‌ها بررسی نشده‌اند.</div></section>');
-    const host = $('zunoDativQuestions');
-    host.innerHTML = dativQuestions.map((q,i) => '<div class="past-question"><label>'+(i+1)+'. '+esc(q.q)+'</label><select data-dativ="'+i+'"><option value="">انتخاب پاسخ</option>'+q.o.map((v,j)=>'<option value="'+j+'">'+esc(v)+'</option>').join('')+'</select><small id="zunoDativExplain'+i+'"></small></div>').join('');
-    $('zunoDativCheck').onclick = () => {
-      let score = 0, unanswered = 0;
-      dativQuestions.forEach((q,i) => {
-        const el = host.querySelector('[data-dativ="'+i+'"]');
-        const ok = el.value !== '' && Number(el.value) === q.a;
-        if (el.value === '') unanswered++;
-        if (ok) score++;
-        el.style.borderColor = ok ? 'var(--accent)' : 'var(--danger)';
-        $('zunoDativExplain'+i).textContent = (ok ? '✓ درست — ' : '✗ پاسخ درست: '+q.o[q.a]+' — ') + q.e;
+      '<section class="panel" id="zunoDativPractice"><div class="row between"><h3 class="section-title">کاربرگ تمرین داتیو (Dativ) · A1</h3><span class="chip">۶ نوع تمرین</span></div><p class="muted tiny">پاسخ‌ها را در کادرها بنویس و دکمهٔ بررسی همان تمرین را بزن. بعد از بررسی، پاسخ درست و نتیجه نمایش داده می‌شود.</p><div id="zunoDativWorksheets"></div></section>');
+    const host = $('zunoDativWorksheets');
+    host.innerHTML = worksheets.map((w,wi) =>
+      '<section class="past-question" style="margin:12px 0"><div class="row between"><b>'+esc(w.title)+'</b><span class="chip">'+w.items.length+' سؤال</span></div><p class="muted tiny">'+esc(w.hint)+'</p><div class="past-practice-list">'+w.items.map((it,i)=>
+        '<div class="past-question"><label for="zunoDativW'+wi+'_'+i+'">'+(i+1)+'. <span dir="ltr" style="display:inline-block;text-align:left">'+esc(it[0])+'</span></label><input id="zunoDativW'+wi+'_'+i+'" type="text" dir="auto" autocomplete="off" placeholder="پاسخ را بنویس"><small id="zunoDativWE'+wi+'_'+i+'" aria-live="polite"></small></div>'
+      ).join('')+'</div><div class="row" style="margin-top:10px"><button type="button" class="btn primary" data-dativ-worksheet="'+wi+'">بررسی این تمرین</button><button type="button" class="btn" data-dativ-reset="'+wi+'">پاک کردن پاسخ‌ها</button></div><div class="exercise-feedback" id="zunoDativWF'+wi+'" aria-live="polite">هنوز بررسی نشده است.</div></section>'
+    ).join('');
+    host.querySelectorAll('[data-dativ-worksheet]').forEach(btn => btn.addEventListener('click', () => {
+      const wi=Number(btn.dataset.dativWorksheet), w=worksheets[wi];let score=0,empty=0;
+      w.items.forEach((it,i)=>{
+        const el=$('zunoDativW'+wi+'_'+i),note=$('zunoDativWE'+wi+'_'+i),ok=norm(el.value)===norm(it[1]);
+        if(!el.value.trim())empty++;
+        if(ok)score++;
+        el.style.borderColor=ok?'#55b98a':'var(--danger)';
+        note.textContent=(ok?'✓ درست':'✗ پاسخ درست: '+it[1]);
+        note.style.color=ok?'#55b98a':'var(--danger)';
       });
-      $('zunoDativFeedback').textContent = 'نتیجه: '+score+' از '+dativQuestions.length+' درست است.'+(unanswered ? ' پاسخ خالی: '+unanswered+'.' : '');
-    };
-    $('zunoDativReset').onclick = () => {
-      host.querySelectorAll('select').forEach((el,i)=>{el.value='';el.style.borderColor='';$('zunoDativExplain'+i).textContent='';});
-      $('zunoDativFeedback').textContent='تمرین دوباره آماده است.';
-    };
+      $('zunoDativWF'+wi).textContent='نتیجه: '+score+' از '+w.items.length+' پاسخ درست.'+(empty?' پاسخ خالی: '+empty+'.':'');
+    }));
+    host.querySelectorAll('[data-dativ-reset]').forEach(btn => btn.addEventListener('click',()=>{
+      const wi=Number(btn.dataset.dativReset),w=worksheets[wi];
+      w.items.forEach((_,i)=>{const el=$('zunoDativW'+wi+'_'+i),note=$('zunoDativWE'+wi+'_'+i);el.value='';el.style.borderColor='';note.textContent='';});
+      $('zunoDativWF'+wi).textContent='تمرین دوباره آماده است.';
+    }));
   }
 
   function repairDictionary() {
