@@ -143,7 +143,6 @@ function conjugateVerb(){
 document.addEventListener('input',e=>{
  if(e.target&&e.target.id==='dictSearch')dictionarySearch();
  if(e.target&&e.target.id==='verbInput'){try{if(typeof renderVerbInputSuggestions==='function')renderVerbInputSuggestions();}catch(_){}}
- if(e.target&&e.target.id==='verbLibrarySearch'){try{if(typeof renderVerbLibrary==='function')renderVerbLibrary();}catch(_){}}
 },true);
 document.addEventListener('keydown',e=>{
  if(e.key!=='Enter')return;
@@ -157,7 +156,7 @@ document.addEventListener('click',e=>{
  if(t.closest('#dictSearchClear')){e.preventDefault();e.stopImmediatePropagation();const d=$('dictSearch');if(d){d.value='';dictionarySearch('');d.focus();}return;}
  const picked=t.closest('[data-dict-suggestion]');
  if(picked){e.preventDefault();e.stopImmediatePropagation();const h=$('dictResults'),w=h&&h._suggestions&&h._suggestions[Number(picked.dataset.dictSuggestion)];if(w)dictionarySearch(w[0]);return;}
- const vb=t.closest('[data-verb-suggest],[data-verb]');
+ const vb=t.closest('[data-verb-suggest]');
  if(vb){const v=vb.dataset.verbSuggest||vb.dataset.verb;if(v){const input=$('verbInput');if(input)input.value=v;const meaning=$('verbMeaning');if(meaning&&typeof verbMeanings!=='undefined')meaning.value=verbMeanings[v]||'';conjugateVerb();}}
 },true);
 $('dictSearch')?.addEventListener('change',e=>dictionarySearch(e.target.value));
