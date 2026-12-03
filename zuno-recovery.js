@@ -69,6 +69,10 @@ function renderSuggestions(){
  suggestions._zunoRecoveryMatches=found;suggestions.classList.remove('hidden');
 }
 document.addEventListener('click',e=>{
+ const languageFlag=e.target.closest('.language-flag');
+ if(languageFlag){e.preventDefault();e.stopImmediatePropagation();setRecoveryLanguage(languageFlag.dataset.uiLang);return;}
+ const languageTrigger=e.target.closest('#topLanguageTrigger');
+ if(languageTrigger){e.preventDefault();e.stopImmediatePropagation();const menu=$('topLanguageMenu');if(menu){const opening=menu.classList.contains('hidden');menu.classList.toggle('hidden',!opening);languageTrigger.setAttribute('aria-expanded',String(opening));}return;}
  const menuButton=e.target.closest('#menuBtn');
  if(menuButton){e.preventDefault();e.stopImmediatePropagation();const menu=$('sidebar');if(menu){const open=!menu.classList.contains('open');menu.classList.toggle('open',open);menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'بستن منو':'باز کردن منو');menuButton.textContent=open?'✕':'☰';}return;}
  const nav=e.target.closest('.nav button[data-page],[data-go]');
@@ -90,6 +94,25 @@ if(globalInput){
 document.addEventListener('click',e=>{if(suggestions&&!e.target.closest('#globalSearchForm'))suggestions.classList.add('hidden');});
 const theme=$('themeBtn');
 if(theme)theme.addEventListener('click',()=>{const root=document.documentElement;root.dataset.theme=root.dataset.theme==='light'?'dark':'light';});
+function setRecoveryLanguage(value){
+ const lang=['fa','en','de'].includes(value)?value:'fa';
+ try{uiLang=lang;prefs.uiLang=lang;save();}catch(_){}
+ try{localStorage.setItem('md_ui_language_chosen','1');}catch(_){}
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';
+ const mainSelect=$('interfaceLanguage'),topSelect=$('topInterfaceLanguage');
+ if(mainSelect)mainSelect.value=lang;if(topSelect)topSelect.value=lang;
+ document.querySelectorAll('.language-flag').forEach(b=>b.classList.toggle('active',b.dataset.uiLang===lang));
+ try{if(typeof applyInterfaceLanguage==='function')applyInterfaceLanguage();}catch(_){}
+ const code=$('topLanguageCode');if(code)code.textContent=lang.toUpperCase();
+ const menu=$('topLanguageMenu');if(menu)menu.classList.add('hidden');
+ const trigger=$('topLanguageTrigger');if(trigger)trigger.setAttribute('aria-expanded','false');
+}
+document.addEventListener('change',e=>{
+ if(!e.target)return;
+ if(e.target.id==='interfaceLanguage'||e.target.id==='topInterfaceLanguage')setRecoveryLanguage(e.target.value);
+ if(e.target.id==='settingsLanguage'){const target=$('languageSelect');if(target){target.value=e.target.value;target.dispatchEvent(new Event('change'));}}
+ if(e.target.id==='languageSelect'){try{lang=e.target.value;prefs.lang=lang;save();}catch(_){}dictionarySearch();}
+},true);
 window.addEventListener('error',()=>{});
 
 /* Core feature recovery: only runs when the main initializer did not finish. */
