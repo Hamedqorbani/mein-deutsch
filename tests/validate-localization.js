@@ -8,7 +8,6 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const questionSource = fs.readFileSync(path.join(root, 'zuno-question-practice.js'), 'utf8');
 const completionSource = fs.readFileSync(path.join(root, 'zuno-a1-completion.js'), 'utf8');
 const corePracticeSource = fs.readFileSync(path.join(root, 'zuno-a1-core-practice.js'), 'utf8');
-const pastTenseSource = fs.readFileSync(path.join(root, 'zuno-past-tense.js'), 'utf8');
 
 const dictionaryStart = html.indexOf('const uiText={');
 const translatorStart = html.indexOf('function translateUiText(raw,ix){', dictionaryStart);
@@ -28,14 +27,6 @@ const uiText = context.__zunoUiText;
 const translate = context.__zunoTranslate;
 
 const completionUiLabels = [
-  'بانک تکمیلی افعال A1',
-  'همه گروه‌ها',
-  'باقاعده',
-  'بی‌قاعده',
-  'تغییر مصوت',
-  'مدال',
-  'جداشدنی',
-  'فعلی پیدا نشد.',
   'ضمیر',
   'صرف فعل',
   'تکمیل گرامر A1',
@@ -62,7 +53,7 @@ for (const label of completionUiLabels) {
 }
 assert.equal(translate('۴۲ فعل', 0), '42 Verben', 'Persian verb counts must use Latin digits in German UI');
 assert.equal(translate('۸ مکالمه', 1), '8 dialogues', 'Persian dialogue counts must use Latin digits in English UI');
-assert.equal((completionSource.match(/مکمل تألیفی A1 · بدون تطبیق صفحه‌ای با کتاب/g) || []).length, 4, 'All four supplementary completion panels must show an accurate source note');
+assert.equal((completionSource.match(/مکمل تألیفی A1 · بدون تطبیق صفحه‌ای با کتاب/g) || []).length, 3, 'All remaining supplementary completion panels must show an accurate source note');
 assert.ok(corePracticeSource.includes('تمرین‌های مستقل و تألیفی بر پایه مهارت‌های رایج سطح A1؛ منبع دقیق صفحه‌ای ادعا نمی‌شود.'), 'Core practice must retain its honest original-content/source note');
 
 const categories = [...questionSource.matchAll(/\bc:'([^']+)'/g)].map(match => match[1]);
@@ -164,135 +155,6 @@ const languageHandler = html.slice(languageHandlerStart, languageHandlerEnd);
 assert.ok(languageHandler.includes("localStorage.setItem('md_ui_language_chosen','1')"), 'Changing interface language in settings must persist an explicit choice');
 assert.ok(html.includes('var selected=prefs.uiLang||initial;'), 'Startup must prefer the saved interface language');
 assert.ok(html.includes('if(chosen||hasSavedLanguage){finish();return;}'), 'Startup must not show the language picker again when a preference is already saved');
-const pastTenseUiLabels = [
-  "آموزش مرحله‌ای زمان گذشته فعل‌ها",
-  "از Perfekt شروع کن؛ سپس Präteritum، Partizip II و جمله‌سازی را تمرین کن.",
-  "مراحل آموزش زمان گذشته",
-  "تفاوت کاربرد",
-  "انتخاب haben / sein",
-  "کارگاه Partizip II",
-  "انتخاب زمان",
-  "ترتیب واژه‌ها",
-  "تبدیل زمان",
-  "تمرین",
-  "ضمیر فاعلی",
-  "نوع فعل:",
-  "سطح و درس صرف گذشته:",
-  "فعل کمکی در کاربرد اصلی:",
-  "بررسی جدول صرف در",
-  "کاربرد دیگر · فعل کمکی",
-  "منبع Duden برای این کاربرد",
-  "انتخاب پاسخ…",
-  "جمله اینجا ساخته می‌شود.",
-  "واژه‌ها را به ترتیب درست انتخاب کن.",
-  "یک واژه عقب",
-  "ادامه بده؛ هنوز همه واژه‌ها انتخاب نشده‌اند.",
-  "✓ درست است.",
-  "✗ ترتیب جمله درست نیست. از «یک واژه عقب» استفاده کن یا دوباره شروع کن.",
-  "✗ ترتیب فعل کمکی و شکل گذشته را دوباره بررسی کن.",
-  "جمله را به زمان هدف تبدیل کن:",
-  "زمان هدف:",
-  "فعل:",
-  "بررسی صرف این فعل در Duden",
-  "بررسی همه پاسخ‌ها",
-  "پاک کردن پاسخ‌های این کارگاه",
-  "پاسخ‌ها را انتخاب کن و بررسی را بزن.",
-  "تمرین‌ها برای شروع دوباره آماده‌اند.",
-  "نمونه با یک معنی:",
-  "A1 · واژه‌های زمان",
-  "موقعیت",
-  "گرایش رایج",
-  "نمونه آلمانی",
-  "معنی فارسی",
-  "سطح / درس",
-  "قید زمان، زمان دستوری را به‌تنهایی تعیین نمی‌کند",
-  "روایت کوتاه · A1",
-  "نمونه جمله",
-  "الگوی سادهٔ ساخت Präteritum",
-  "فعل ضعیف:",
-  "فعل قوی:",
-  "فعل مختلط:",
-  "انتخاب فعل",
-  "جایگاه فعل‌ها را به خاطر بسپار",
-  "در جمله خبری، فعل صرف‌شده در جایگاه دوم و Partizip II در پایان می‌آید.",
-  "یادآوری کوتاه",
-  "جملهٔ حال را بخوان و آن را به زمان خواسته‌شده تبدیل کن. برای هر پاسخ، بازخورد فوری می‌بینی؛ در پایان می‌توانی همه را یک‌جا بررسی کنی.",
-  "قوی",
-  "ضعیف",
-  "مختلط",
-  "پرکاربرد · بررسی‌شده در مرحله قبل",
-  "فعل‌های روزمره",
-  "پسوند -et",
-  "روایت ساده",
-  "فعالیت‌های روزمره",
-  "ارتباط روزمره",
-  "مناسبت‌ها",
-  "کاربرد زمان گذشته",
-  "فعل کمکی sein",
-  "فعل کمکی haben",
-  "فعل جداشدنی",
-  "پیشوند جدانشدنی",
-  "فعل ضعیف",
-  "فعل قوی",
-  "فعل جداشدنی و قوی",
-  "فعل‌های -ieren",
-  "فعل مختلط",
-  "جداشدنی و مختلط",
-  "پیشوند وابسته به معنی",
-  "فعل پایان‌یافته به -ieren",
-  "فعل حرکتی",
-  "انتخاب زمان در موقعیت",
-  "Präteritum فعل sein",
-  "Präteritum فعل haben",
-  "Präteritum فعل مُدال",
-  "قیدهای زمان",
-  "مقایسهٔ دو زمان",
-  "زبان نوشتاری",
-  "تشخیص Perfekt",
-  "تفاوت منطقه‌ای",
-  "پرسش در Perfekt",
-  "پرسش با واژه پرسشی و فعل جداشدنی",
-  "منفی‌سازی",
-  "انتخاب فعل کمکی",
-  "کاربرد وابسته به معنی",
-  "فعل باقاعده",
-  "فعل مختلط و جداشدنی",
-  "فعل جداشدنی و sein",
-  "پیشوند جداشدنی",
-  "فعل حرکتی با sein",
-  "فعل ضعیف و پسوند -et",
-  "Perfekt در روایت",
-  "ترتیب جمله خبری در Perfekt",
-  "haben / sein و جایگاه Partizip II",
-  "پرسش بله/خیر",
-  "فعل جداشدنی fernsehen",
-  "Präteritum فعل sein",
-  "Präteritum فعل haben",
-  "فعل جداشدنی aufstehen"
-];
-pastTenseUiLabels.push('کارگاه ساخت Partizip II','تبدیل Präsens به Perfekt و Präteritum');
-for (const label of pastTenseUiLabels) {
-  assert.ok(uiText[label], 'Missing past-tense UI translation: ' + label);
-  assert.notEqual(translate(label, 0), label, 'German past-tense UI label remains untranslated: ' + label);
-  assert.notEqual(translate(label, 1), label, 'English past-tense UI label remains untranslated: ' + label);
-}
-
-assert.ok(pastTenseSource.includes('data-zpt-tab="transform"'), 'Past-tense module must keep its transform tab');
-assert.equal(translate('A1 · درس تکمیلی ۷–۸ · تبدیل Präsens به Perfekt و Präteritum', 1), 'A1 · Supplementary lesson 7–8 · Change Präsens to Perfekt and Präteritum');
-assert.equal(translate('انتخاب aufstehen', 0), 'Wähle aufstehen aus');
-assert.equal(translate('انتخاب aufstehen', 1), 'Select aufstehen');
-assert.equal(translate('جمله آلمانی را بنویس…', 0), 'Schreibe den deutschen Satz …');
-assert.equal(translate('جمله آلمانی را بنویس…', 1), 'Type the German sentence…');
-assert.equal(translate('✓ درست است. ادامه بده؛ جمله هنوز کامل نیست.', 0), '✓ ist richtig. Weiter so; der Satz ist noch nicht vollständig.');
-assert.equal(translate('✗ نمونه درست: Ich habe Deutsch gelernt. · پاسخ‌های نادرست را مرور کن و دوباره تلاش کن.', 1), '✗ Correct example: Ich habe Deutsch gelernt. · Review incorrect answers and try again.');
-assert.equal(translate('✗ نمونه درست: Ich habe Deutsch gelernt. · پاسخ‌های نادرست را مرور کن و دوباره تلاش کن.', 0), '✗ Richtiges Beispiel: Ich habe Deutsch gelernt. · Wiederhole die falschen Antworten und versuche es erneut.');
-assert.equal(translate('✗ پاسخ درست: Ich habe gelernt. · جمله را بنوی.', 0), '✗ Richtige Antwort: Ich habe gelernt. · Schreibe den Satz.');
-assert.equal(translate('✗ ترتیب جمله درست نیست. از «یک واژه عقب» استفاده کن یا دوباره شروع کن.', 0), '✗ Die Wortstellung ist nicht richtig. Nutze „Ein Wort zurück“ oder starte neu.');
-assert.equal(translate('✗ ترتیب فعل کمکی و شکل گذشته را دوباره بررسی کن.', 1), '✗ Check the position of the auxiliary and the past form again.');
-assert.equal(translate('A1 · درس تکمیلی ۴ · فعل‌های روزمره', 0), 'A1 · Zusatzlektion 4 · Alltagsverben');
-assert.equal(translate('درس تکمیلی ۳ · فعل کمکی sein', 1), 'Supplementary lesson 3 · Auxiliary sein');
-assert.equal(translate('A1–A2 · درس تکمیلی ۴–۵ · کارگاه ساخت Partizip II', 0), 'A1–A2 · Zusatzlektion 4–5 · Partizip-II-Werkstatt');
-
 const coreVocabularyMeanings = {
   "سیب": ["Apfel", "apple"],
   "مرد": ["Mann", "man"],
