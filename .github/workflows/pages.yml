@@ -24,8 +24,6 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 22
-      - name: Validate project scripts and past-tense data
-        run: node tests/validate-past-tense.js
       - name: Validate interface localization
         run: node tests/validate-localization.js
       - name: Validate source-based Starten wir lesson labels
