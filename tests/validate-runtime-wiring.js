@@ -59,6 +59,7 @@ const expandedContext = {};
 vm.runInNewContext(expandedData + '\nglobalThis.__data = zunoExpandedVocabulary;', expandedContext);
 assert.ok(Array.isArray(dictionaryContext.__data) && dictionaryContext.__data.length > 100, 'Starten wir vocabulary data must load');
 assert.ok(Array.isArray(expandedContext.__data) && expandedContext.__data.length > 100, 'Expanded vocabulary data must load');
+for (const [index, word] of expandedContext.__data.entries()) assert.ok(Array.isArray(word) && word.length >= 9 && word[0], 'Expanded vocabulary row ' + index + ' is malformed');
 assert.ok(main.includes('const grammarLessons=[') && main.includes('function renderGrammar()'), 'Core grammar lessons and renderer must exist');
 assert.ok(main.includes('function searchDict()') && main.includes('function conj()'), 'Dictionary and conjugation engines must exist');
 
