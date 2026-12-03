@@ -28,6 +28,13 @@ const { chromium } = require('playwright');
     assert.ok(startup.grammar > 10, 'Grammar lessons did not initialise');
 
     await page.locator('.nav button[data-page="dictionary"]').click();
+    const dictionaryView = await page.evaluate(() => ({
+      visiblePages: [...document.querySelectorAll('.page')].filter(x => !x.classList.contains('hidden')).map(x => x.id),
+      panelClass: document.querySelector('#dictPanel')?.className,
+      activeTab: document.querySelector('.translate-tab.active')?.dataset.translateTab
+    }));
+    console.log('Dictionary view:', JSON.stringify(dictionaryView));
+    await page.locator('.translate-tab[data-translate-tab="dictionary"]').click();
     await page.locator('#dictSearch').fill('Apfel');
     await page.locator('#dictSearch').dispatchEvent('input');
     await page.waitForFunction(() => document.querySelector('#dictResults').textContent.includes('Apfel'));
