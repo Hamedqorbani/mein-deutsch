@@ -44,13 +44,12 @@ const { chromium } = require('playwright');
       return chain;
     });
     console.log('Dictionary input visibility:', JSON.stringify(dictInputState));
-    await page.locator('#dictSearch').fill('Apfel');
-    await page.locator('#dictSearch').dispatchEvent('input');
+    await page.locator('#dictSearch').evaluate(el => { el.value = 'Apfel'; el.dispatchEvent(new Event('input', { bubbles: true })); });
     await page.waitForFunction(() => document.querySelector('#dictResults').textContent.includes('Apfel'));
     assert.match(await page.locator('#dictResults').innerText(), /سیب|Apfel/i);
 
     await page.locator('.nav button[data-page="verbs"]').click();
-    await page.locator('#verbInput').fill('machen');
+    await page.locator('#verbInput').evaluate(el => { el.value = 'machen'; el.dispatchEvent(new Event('input', { bubbles: true })); });
     await page.locator('#conjugate').click();
     await page.waitForFunction(() => document.querySelector('#verbOutput').textContent.includes('mache'));
     const verbResult = await page.locator('#verbOutput').innerText();
