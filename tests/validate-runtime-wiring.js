@@ -30,7 +30,9 @@ assert.ok(main, 'Main application script must exist');
 const readyAt = main.indexOf('window.__zunoMainHandlersReady=true;');
 assert.ok(readyAt > main.indexOf('applyInterfaceLanguage();'), 'Main-ready flag must be set only after core initialisation');
 assert.ok(main.includes("closest('script,style,noscript,template')"), 'Localization must not rewrite executable or template source text');
-assert.ok(main.includes("register('./sw.js?v=160')"), 'HTML must register the current service-worker version');
+const workerCacheVersion = worker.match(/const CACHE=['"]zuno-v(\\d+)['"];/);
+assert.ok(workerCacheVersion, 'Service worker cache version must be declared');
+assert.ok(main.includes("register('./sw.js?v=" + workerCacheVersion[1] + "')"), 'HTML must register the current service-worker version');
 
 const scriptSources = [...html.matchAll(/<script\b[^>]*src=["']([^"']+)["'][^>]*>/gi)].map(match => match[1]);
 const precacheMatch = worker.match(/const FILES=(\[[\s\S]*?\]);/);
@@ -41,7 +43,7 @@ for (const src of scriptSources) {
   assert.ok(fs.existsSync(path.join(root, localPath)), 'Script asset is missing: ' + src);
   assert.ok(precache.includes(src), 'Script asset must be precached with its exact URL: ' + src);
 }
-assert.ok(worker.includes("const CACHE='zuno-v160'"), 'Service worker cache version must match');
+assert.ok(worker.includes("const CACHE='zuno-v" + workerCacheVersion[1] + "'"), 'Service worker cache version must match');
 assert.ok(worker.includes("'./zuno-recovery.js?v=3'"), 'Updated recovery script must be precached');
 
 assert.ok(recovery.includes('function setRecoveryLanguage(value)'), 'Recovery mode must restore the language selector');
