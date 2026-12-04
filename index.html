@@ -2521,6 +2521,18 @@ const uiText={
     "Das Backup ist fertig. Bewahre die Datei sicher auf.",
     "Backup is ready. Keep the file somewhere safe."
   ],
+  "بازیابی انجام شد؛ کارت‌ها و پیشرفت قبلی با اطلاعات این دستگاه ادغام شدند.": [
+    "Wiederherstellung abgeschlossen. Karten und bisheriger Fortschritt wurden mit den Daten auf diesem Gerät zusammengeführt.",
+    "Restore complete. Cards and previous progress were merged with the data on this device."
+  ],
+  "فایل معتبر Mein Deutsch نیست یا ساختار آن پشتیبانی نمی‌شود.": [
+    "Die Datei ist kein gültiges Mein-Deutsch-Backup oder das Format wird nicht unterstützt.",
+    "This is not a valid Mein Deutsch backup, or its format is not supported."
+  ],
+  "خواندن فایل ناموفق بود.": [
+    "Die Datei konnte nicht gelesen werden.",
+    "The file could not be read."
+  ],
   "عدد را به آلمانی بنویس": [
     "Schreibe die Zahl auf Deutsch",
     "Write the number in German"
@@ -4276,7 +4288,7 @@ $('alphabetLetters').innerHTML=alphabetItems.map(x=>'<div class="letter-tile"><b
 $('letterPairs').innerHTML=pairItems.map(x=>'<div class="pair-tile"><div class="row"><b>'+esc(x[0])+'</b><button class="btn small" type="button" data-pair-say="'+esc(x[2])+'">🔊 شنیدن</button></div><p>'+esc(x[1])+'</p><small dir="ltr">'+esc(x[2])+'</small></div>').join('');
 setupTranslateTabs();setupCardCategories();if(prefs.theme)setTheme(prefs.theme);else setTheme('dark');$('languageSelect').value=lang;$('settingsLanguage').value=lang;$('interfaceLanguage').value=uiLang;counts();renderCard();renderGrammar();applyInterfaceLanguage();
 window.__zunoMainHandlersReady=true;
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=161').catch(()=>{}));
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=162').catch(()=>{}));
 </script>
 <script>
 (function(){
