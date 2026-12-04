@@ -91,6 +91,12 @@ assert.equal(translate('۰ سؤال', 0), '0 Fragen');
 assert.equal(translate('۰ سؤال', 1), '0 questions');
 assert.equal(translate('نتیجه: ۳ از ۷ پاسخ درست.', 0), 'Ergebnis: 3 von 7 richtige Antworten.');
 assert.equal(translate('نتیجه: ۳ از ۷ پاسخ درست.', 1), 'Result: 3 of 7 correct answers.');
+assert.equal(translate('بازیابی انجام شد؛ کارت‌ها و پیشرفت قبلی با اطلاعات این دستگاه ادغام شدند.', 0), 'Wiederherstellung abgeschlossen. Karten und bisheriger Fortschritt wurden mit den Daten auf diesem Gerät zusammengeführt.');
+assert.equal(translate('بازیابی انجام شد؛ کارت‌ها و پیشرفت قبلی با اطلاعات این دستگاه ادغام شدند.', 1), 'Restore complete. Cards and previous progress were merged with the data on this device.');
+assert.equal(translate('فایل معتبر Mein Deutsch نیست یا ساختار آن پشتیبانی نمی‌شود.', 0), 'Die Datei ist kein gültiges Mein-Deutsch-Backup oder das Format wird nicht unterstützt.');
+assert.equal(translate('فایل معتبر Mein Deutsch نیست یا ساختار آن پشتیبانی نمی‌شود.', 1), 'This is not a valid Mein Deutsch backup, or its format is not supported.');
+assert.equal(translate('خواندن فایل ناموفق بود.', 0), 'Die Datei konnte nicht gelesen werden.');
+assert.equal(translate('خواندن فایل ناموفق بود.', 1), 'The file could not be read.');
 assert.equal(
   translate('نتیجه: ۳ از ۵. جمله‌سازی ۱: درست؛ جمله‌سازی ۲: نمونه: Ich habe einen Apfel gegessen. پاسخ‌های نادرست را مرور کن و دوباره تلاش کن.', 1),
   'Result: 3 of 5. Sentence building 1: correct; Sentence building 2: Example: Ich habe einen Apfel gegessen. Review incorrect answers and try again.'
