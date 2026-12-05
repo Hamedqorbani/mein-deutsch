@@ -30,7 +30,7 @@ assert.ok(main, 'Main application script must exist');
 const readyAt = main.indexOf('window.__zunoMainHandlersReady=true;');
 assert.ok(readyAt > main.indexOf('applyInterfaceLanguage();'), 'Main-ready flag must be set only after core initialisation');
 assert.ok(main.includes("closest('script,style,noscript,template')"), 'Localization must not rewrite executable or template source text');
-const workerCacheVersion = worker.match(/const CACHE=['"]zuno-v(\\d+)['"];/);
+const workerCacheVersion = worker.match(/const CACHE=['"]zuno-v(\d+)['"];/);
 assert.ok(workerCacheVersion, 'Service worker cache version must be declared');
 assert.ok(main.includes("register('./sw.js?v=" + workerCacheVersion[1] + "')"), 'HTML must register the current service-worker version');
 
