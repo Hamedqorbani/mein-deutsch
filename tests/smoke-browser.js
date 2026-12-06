@@ -5,14 +5,16 @@ const { chromium } = require('playwright');
 (async () => {
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage();
+  page.setDefaultTimeout(10000);
+  page.setDefaultNavigationTimeout(30000);
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
 
   try {
     const url = process.env.APP_URL;
     assert.ok(url, 'APP_URL must be supplied by the Pages deployment');
-    await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
-    await page.waitForFunction(() => window.__zunoMainHandlersReady === true, { timeout: 20000 });
+    await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    await page.waitForFunction(() => window.__zunoMainHandlersReady === true, { timeout: 15000 });
 
     const startup = await page.evaluate(() => ({
       words: words.length,
