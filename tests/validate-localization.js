@@ -26,6 +26,20 @@ vm.runInNewContext(
 const uiText = context.__zunoUiText;
 const translate = context.__zunoTranslate;
 
+const refinementCategoryLabels = [
+  'دسته‌بندی محتوا',
+  'آرتیکل و واژگان',
+  'اعداد و شنیداری',
+  'خوراک و وعده‌ها',
+  'جمله و گرامر',
+  'سایر تمرین‌ها',
+  'تمرین‌های تکمیلی'
+];
+for (const label of refinementCategoryLabels) {
+  assert.ok(uiText[label], 'Missing exercise-category translation: ' + label);
+  assert.notEqual(translate(label, 0), label, 'German exercise-category label remains untranslated: ' + label);
+  assert.notEqual(translate(label, 1), label, 'English exercise-category label remains untranslated: ' + label);
+}
 const completionUiLabels = [
   'ضمیر',
   'صرف فعل',
