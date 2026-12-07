@@ -3223,6 +3223,16 @@ Object.assign(uiText,{
   "تخم‌مرغ": ["Ei", "egg"]
 });
 
+Object.assign(uiText,{
+  "دسته‌بندی محتوا": ["Inhaltskategorien", "Content categories"],
+  "آرتیکل و واژگان": ["Artikel und Wortschatz", "Articles and vocabulary"],
+  "اعداد و شنیداری": ["Zahlen und Hörverstehen", "Numbers and listening"],
+  "خوراک و وعده‌ها": ["Essen und Mahlzeiten", "Food and meals"],
+  "جمله و گرامر": ["Sätze und Grammatik", "Sentences and grammar"],
+  "سایر تمرین‌ها": ["Weitere Übungen", "Other exercises"],
+  "تمرین‌های تکمیلی": ["Zusätzliche Übungen", "Supplementary exercises"]
+});
+
 function translateUiText(raw,ix){
  const value=String(raw||''),trim=value.trim();
  if(!trim)return value;
@@ -4288,7 +4298,7 @@ $('alphabetLetters').innerHTML=alphabetItems.map(x=>'<div class="letter-tile"><b
 $('letterPairs').innerHTML=pairItems.map(x=>'<div class="pair-tile"><div class="row"><b>'+esc(x[0])+'</b><button class="btn small" type="button" data-pair-say="'+esc(x[2])+'">🔊 شنیدن</button></div><p>'+esc(x[1])+'</p><small dir="ltr">'+esc(x[2])+'</small></div>').join('');
 setupTranslateTabs();setupCardCategories();if(prefs.theme)setTheme(prefs.theme);else setTheme('dark');$('languageSelect').value=lang;$('settingsLanguage').value=lang;$('interfaceLanguage').value=uiLang;counts();renderCard();renderGrammar();applyInterfaceLanguage();
 window.__zunoMainHandlersReady=true;
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=162').catch(()=>{}));
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=163').catch(()=>{}));
 </script>
 <script>
 (function(){
