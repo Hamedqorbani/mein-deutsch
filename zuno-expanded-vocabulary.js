@@ -226,7 +226,7 @@ const zunoExpandedVocabulary = [
 ["die Himmelsrichtung","جهت جغرافیایی","cardinal direction","هِمِلزریشتونگ","die","جهات جغرافیایی","Welche Himmelsrichtung ist das?","این کدام جهت جغرافیایی است؟","Himmelsrichtungen"],
 ["links","چپ","left","لینکس","—","جهت‌یابی","Gehen Sie nach links.","به سمت چپ بروید.","","Adverb"],
 ["rechts","راست","right","رِشتس","—","جهت‌یابی","Gehen Sie nach rechts.","به سمت راست بروید.","","Adverb"],
-["geradeaus","مستقیم","straight ahead","گِرادِآوس","—","جهت‌یابی","Gehen Sie geradeaus.","مستقیم بروید.","","Adverb"]
+["geradeaus","مستقیم","straight ahead","گِرادِآوس","—","جهت‌یابی","Gehen Sie geradeaus.","مستقیم بروید.","","Adverb"],
 ["die Wolke","ابر","cloud","وُلکِه","die","طبیعت","Das Wort „die Wolke“ ist wichtig.","واژهٔ «ابر» مهم است.","Wolken"],
 ["der Himmel","آسمان","sky","هِیمِل","der","طبیعت","Das Wort „der Himmel“ ist wichtig.","واژهٔ «آسمان» مهم است.","Himmel"],
 ["der Baum","درخت","tree","باوم","der","طبیعت","Das Wort „der Baum“ ist wichtig.","واژهٔ «درخت» مهم است.","Bäume"],
