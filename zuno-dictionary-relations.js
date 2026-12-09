@@ -156,7 +156,9 @@ function init(){
     own input handler has completed, as a second reliable path beside the observer. */
  const search=document.getElementById('dictSearch');
  if(search)search.addEventListener('input',()=>window.setTimeout(()=>refresh(true),0));
- new MutationObserver(()=>refresh()).observe(root,{childList:true,subtree:true});
+ // Observe only direct result-list replacement. Watching the full subtree
+ // also observes each rendered relation panel's own innerHTML updates.
+ new MutationObserver(()=>refresh()).observe(root,{childList:true});
  new MutationObserver(records=>{
   if(records.some(record=>record.attributeName==='data-ui-language'))refresh(true);
  }).observe(document.body,{attributes:true,attributeFilter:['data-ui-language']});
