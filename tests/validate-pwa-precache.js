@@ -22,7 +22,7 @@ assert.ok(manifestHrefMatch, 'HTML must declare its web app manifest URL');
 assert.ok(precache.includes(manifestHrefMatch[1]), 'HTML manifest URL must be precached exactly: ' + manifestHrefMatch[1]);
 const serviceWorkerRegistration = html.match(/navigator\.serviceWorker\.register\(['"]([^'"]+)['"]/);
 assert.ok(serviceWorkerRegistration, 'HTML must register the service worker');
-assert.ok(html.includes('uiObserver?.takeRecords()'), 'Localization observer must discard self-generated mutation records to prevent recursive reprocessing');
+assert.ok(html.includes('uiObserver.takeRecords()'), 'Localization observer must discard self-generated mutation records to prevent recursive reprocessing');
 const cacheVersion = serviceWorker.match(/const CACHE=['"]zuno-v(\d+)['"];/);
 assert.ok(cacheVersion, 'Service worker cache must have a numeric version');
 assert.ok(serviceWorkerRegistration[1].endsWith('?v=' + cacheVersion[1]), 'Service worker registration URL must match the current cache version');
