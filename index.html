@@ -3353,7 +3353,11 @@ function applyDynamicTextDirection(){
   if(/[\u0600-\u06FF]/.test(el.textContent||''))el.setAttribute('dir','auto');
  });
 }
+let applyingInterfaceLanguage=false;let uiObserver=null;
 function applyInterfaceLanguage(){
+ if(applyingInterfaceLanguage)return;
+ applyingInterfaceLanguage=true;
+ try{
  const ix=uiLang==='de'?0:uiLang==='en'?1:-1;
  document.documentElement.lang=uiLang;
  document.documentElement.dir=uiLang==='fa'?'rtl':'ltr';
@@ -3373,9 +3377,10 @@ function applyInterfaceLanguage(){
  });
  document.querySelectorAll('input:not([dir]):not([type]),input[type="text"]:not([dir]),input[type="search"]:not([dir]),textarea:not([dir])').forEach(el=>el.setAttribute('dir','auto'));
  applyDynamicTextDirection();
+ }finally{applyingInterfaceLanguage=false;uiObserver?.takeRecords();}
 }
-const uiObserver=new MutationObserver(()=>applyInterfaceLanguage());
-uiObserver.observe(document.body,{childList:true,subtree:true});
+uiObserver=new MutationObserver(()=>applyInterfaceLanguage());
+uiObserver.observe(document.body,{childList:true,subtree:true,characterData:true});
 
 function save(){localStorage.setItem('md_known',JSON.stringify([...known]));localStorage.setItem('md_prefs',JSON.stringify(prefs));}
 function setTheme(v){prefs.theme=v;const activeTheme=v==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):v;document.documentElement.dataset.theme=activeTheme;const themeColor=document.querySelector('meta[name="theme-color"]');if(themeColor)themeColor.setAttribute('content',activeTheme==='light'?'#dfe4e7':'#171d27'); if($('themeSelect'))$('themeSelect').value=v;save()}
