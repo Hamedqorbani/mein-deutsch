@@ -24,7 +24,7 @@ self.addEventListener('fetch',event=>{
   if(isAppPage){
     // Serve the last known app shell immediately; refresh it in the background.
     // Network-first navigation made every iPhone launch wait for GitHub Pages.
-    const cachedPromise=caches.match(event.request);
+    const cachedPromise=caches.match(event.request).then(hit=>hit||caches.match('./index.html'));
     const networkPromise=fetch(event.request).then(response=>{
       if(response && response.ok){
         const copy=response.clone();
@@ -32,9 +32,9 @@ self.addEventListener('fetch',event=>{
       }
       return response;
     });
+    event.waitUntil(networkPromise.then(()=>{}).catch(()=>{}));
     event.respondWith(cachedPromise.then(cached=>{
       if(cached){
-        event.waitUntil(networkPromise.then(()=>{}).catch(()=>{}));
         return cached;
       }
       return networkPromise.catch(()=>caches.match('./index.html'));
