@@ -4004,9 +4004,15 @@ $('levelFilter').onchange=()=>{idx=0;renderCard()};$('categoryFilter').onchange=
 const globalInput=$('globalWordSearch'),globalButton=$('globalSearchButton'),globalClear=$('globalSearchClear'),globalForm=$('globalSearchForm'),globalSuggestions=$('globalSearchSuggestions');
 function runGlobalSearchNow(value){
  const q=String(value||'').trim();if(!q){globalInput?.focus();return;}
- const navButton=document.querySelector('.nav button[data-page="dictionary"]');
- if(navButton)navButton.click();else page('dictionary');
- $('dictSearch').value=q;searchDict();globalSuggestions?.classList.add('hidden');$('dictSearch').focus();
+ // Switch pages directly: a synthetic navigation-button click fires every
+ // delegated click handler on iOS Safari and can leave the search overlay stuck.
+ page('dictionary');
+ const dictInput=$('dictSearch');
+ if(!dictInput)return;
+ dictInput.value=q;
+ if(globalSuggestions){globalSuggestions.classList.add('hidden');globalSuggestions.innerHTML='';}
+ searchDict();
+ dictInput.focus();
 }
 function renderGlobalSuggestions(){
  if(!globalInput||!globalSuggestions)return;
