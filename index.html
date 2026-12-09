@@ -4027,14 +4027,14 @@ $('levelFilter').onchange=()=>{idx=0;renderCard()};$('categoryFilter').onchange=
 const globalInput=$('globalWordSearch'),globalButton=$('globalSearchButton'),globalClear=$('globalSearchClear'),globalForm=$('globalSearchForm'),globalSuggestions=$('globalSearchSuggestions');
 function runGlobalSearchNow(value){
  const q=String(value||'').trim();if(!q){globalInput?.focus();return;}
- // Switch pages directly: a synthetic navigation-button click fires every
- // delegated click handler on iOS Safari and can leave the search overlay stuck.
- page('dictionary');
  const dictInput=$('dictSearch');
  if(!dictInput)return;
+ // Set the selected word before navigation: page('dictionary') renders the
+ // dictionary once. Running searchDict both before and after navigation caused
+ // duplicate result rendering and could freeze the iOS search interaction.
  dictInput.value=q;
  if(globalSuggestions){globalSuggestions.classList.add('hidden');globalSuggestions.innerHTML='';}
- searchDict();
+ page('dictionary');
  dictInput.focus();
 }
 function renderGlobalSuggestions(){
@@ -4361,7 +4361,7 @@ $('alphabetLetters').innerHTML=alphabetItems.map(x=>'<div class="letter-tile"><b
 $('letterPairs').innerHTML=pairItems.map(x=>'<div class="pair-tile"><div class="row"><b>'+esc(x[0])+'</b><button class="btn small" type="button" data-pair-say="'+esc(x[2])+'">🔊 شنیدن</button></div><p>'+esc(x[1])+'</p><small dir="ltr">'+esc(x[2])+'</small></div>').join('');
 setupTranslateTabs();setupCardCategories();if(prefs.theme)setTheme(prefs.theme);else setTheme('dark');$('languageSelect').value=lang;$('settingsLanguage').value=lang;$('interfaceLanguage').value=uiLang;counts();renderCard();renderGrammar();applyInterfaceLanguage();
 window.__zunoMainHandlersReady=true;
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=170').catch(()=>{}));
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=171').catch(()=>{}));
 </script>
 <script>
 (function(){
