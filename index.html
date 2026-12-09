@@ -3450,6 +3450,16 @@ function dictEntry(w){
 function normalizeWord(s){return String(s||'').toLocaleLowerCase('de-DE').normalize('NFKC').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[\u200c\u200f\u202a-\u202e]/g,'').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\s\u00a0]+/g,' ').replace(/^[\s،,.!?؛:]+|[\s،,.!?؛:]+$/g,'').trim()}
 function searchMatches(w,q){let n=normalizeWord(q);return [w[0],w[1],w[2],w[3],w[7],w[8]].some(v=>normalizeWord(v).includes(n))}
 
+// Cache normalized dictionary fields once instead of rebuilding them on each keystroke.
+let dictionarySearchIndex=[];
+function rebuildDictionarySearchIndex(){
+ dictionarySearchIndex=words.filter(isA1Word).map(w=>{
+  const german=normalizeWord(w[0]);
+  return {w,german,bare:german.replace(/^(der|die|das)\s+/,''),fa:normalizeWord(w[1]),en:normalizeWord(w[2]),pron:normalizeWord(w[3]),example:normalizeWord(w[7]),exampleFa:normalizeWord(w[8])};
+ });
+}
+rebuildDictionarySearchIndex();
+
 async function translateOnline(textValue,source,target){
  const params=new URLSearchParams({q:textValue,langpair:source+'|'+target});
  const response=await fetch('https://api.mymemory.translated.net/get?'+params.toString());
@@ -3523,13 +3533,14 @@ function searchDict(){
  const q=($('dictSearch')?.value||'').trim(),n=normalizeWord(q);
  if(!n){$('dictResults').innerHTML='<div class="empty">برای دیدن معنی و مثال‌ها، یک واژه را جستجو کن.</div>';return}
  const article=n.match(/^(der|die|das)\s+/),bare=n.replace(/^(der|die|das)\s+/,'');
- const germanKey=w=>normalizeWord(w[0]).replace(/^(der|die|das)\s+/,'');
- const exact=words.filter(w=>isA1Word(w)&&((germanKey(w)===bare&&(!article||w[4]===article[1]))||[w[1],w[2]].some(v=>normalizeWord(v)===n)));
- if(exact.length){$('dictResults').innerHTML='<div class="grid2">'+exact.slice(0,10).map(dictEntry).join('')+'</div>';return}
- const suggestions=words.filter(w=>isA1Word(w)&&(
-  germanKey(w).startsWith(bare)||
-  [w[1],w[2]].some(v=>{const m=normalizeWord(v);return m.startsWith(n)||(n.length>=3&&m.includes(n))})
- )).slice(0,8);
+ const exact=dictionarySearchIndex.filter(entry=>
+  ((entry.bare===bare&&(!article||entry.w[4]===article[1]))||entry.fa===n||entry.en===n)
+ ).slice(0,10).map(entry=>entry.w);
+ if(exact.length){$('dictResults').innerHTML='<div class="grid2">'+exact.map(dictEntry).join('')+'</div>';return}
+ const suggestions=dictionarySearchIndex.filter(entry=>
+  entry.bare.startsWith(bare)||entry.fa.startsWith(n)||(n.length>=3&&entry.fa.includes(n))||
+  entry.en.startsWith(n)||(n.length>=3&&entry.en.includes(n))
+ ).slice(0,8).map(entry=>entry.w);
  $('dictResults').innerHTML=suggestions.length
   ?'<div class="dict-suggestions"><small class="muted">واژه‌های مشابه — برای دیدن معنی و مثال‌ها یکی را انتخاب کن:</small><div class="row" style="gap:7px;flex-wrap:wrap;margin-top:8px">'+suggestions.map((w,i)=>'<button type="button" class="btn small" data-dict-suggestion="'+i+'"><span dir="ltr">'+esc(w[0])+'</span> · '+esc(w[1])+'</button>').join('')+'</div></div>'
   :'<div class="empty">واژه‌ای پیدا نشد.</div>';
@@ -4001,19 +4012,19 @@ function renderGlobalSuggestions(){
  if(!globalInput||!globalSuggestions)return;
  const q=globalInput.value.trim();
  if(!q){globalSuggestions.classList.add('hidden');globalSuggestions.innerHTML='';return;}
- const matches=words.filter(w=>isA1Word(w)&&searchMatches(w,q)).slice(0,8);
+ const nq=normalizeWord(q);const matches=dictionarySearchIndex.filter(entry=>[entry.german,entry.fa,entry.en,entry.pron,entry.example,entry.exampleFa].some(v=>v.includes(nq))).slice(0,8).map(entry=>entry.w);
  globalSuggestions._matches=matches;
  globalSuggestions.innerHTML=matches.length?matches.map((w,i)=>'<button type="button" class="global-suggestion" role="option" data-global-index="'+i+'"><strong>'+esc(w[0])+'</strong><small>'+esc(w[1])+'</small></button>').join(''):'<div class="global-suggestion"><small>پیشنهادی پیدا نشد؛ برای جستجوی کامل Enter بزن.</small></div>';
  globalSuggestions.classList.remove('hidden');
 }
-globalInput?.addEventListener('input',()=>{renderGlobalSuggestions();});
+let globalSearchTimer=0;globalInput?.addEventListener('input',()=>{clearTimeout(globalSearchTimer);globalSearchTimer=setTimeout(renderGlobalSuggestions,100);});
 globalClear?.addEventListener('click',()=>{if(!globalInput)return;globalInput.value='';globalSuggestions?.classList.add('hidden');if(globalSuggestions)globalSuggestions.innerHTML='';globalInput.focus();});
 globalInput?.addEventListener('keydown',e=>{if(e.key==='Escape'){globalSuggestions?.classList.add('hidden');return;}if(e.key==='Enter'){e.preventDefault();e.stopPropagation();runGlobalSearchNow(globalInput.value);}});
 globalSuggestions?.addEventListener('click',e=>{const btn=e.target.closest('[data-global-index]');if(!btn)return;const w=globalSuggestions._matches?.[Number(btn.dataset.globalIndex)];if(w)runGlobalSearchNow(w[0]);});
 globalButton?.addEventListener('click',()=>runGlobalSearchNow(globalInput?.value));
 globalForm?.addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();runGlobalSearchNow(globalInput?.value);});
 
-$('dictSearch').oninput=searchDict;$('dictSearchClear').onclick=()=>{$('dictSearch').value='';searchDict();$('dictSearch').focus()};$('translateSentence').onclick=runSentenceTranslation;$('translateImage').onclick=runImageTranslation;$('languageSelect').onchange=e=>{lang=e.target.value;prefs.lang=lang;save();searchDict();renderCard();$('settingsLanguage').value=lang};
+let dictSearchTimer=0;$('dictSearch').oninput=()=>{clearTimeout(dictSearchTimer);dictSearchTimer=setTimeout(searchDict,110)};$('dictSearchClear').onclick=()=>{clearTimeout(dictSearchTimer);$('dictSearch').value='';searchDict();$('dictSearch').focus()};$('translateSentence').onclick=runSentenceTranslation;$('translateImage').onclick=runImageTranslation;$('languageSelect').onchange=e=>{lang=e.target.value;prefs.lang=lang;save();searchDict();renderCard();$('settingsLanguage').value=lang};
 $('dictResults').addEventListener('click',e=>{let s=e.target.closest('[data-speak]');if(s)say(s.dataset.speak);let a=e.target.closest('[data-add]');if(a){idx=Number(a.dataset.add);page('cards');renderCard()}});
 $('dictResults').addEventListener('click',e=>{
  const suggestion=e.target.closest('[data-dict-suggestion]');
@@ -4062,7 +4073,7 @@ $('addCard').onclick=()=>{
  if(!w||!m){alert('واژه آلمانی و معنی لازم است.');return}
  let ar=$('newArticle').value;
  let item=[w,m,m,$('newPron').value||'—',ar,'شخصی','A1',w+'.',m];
- extra.push(item);localStorage.setItem('md_custom',JSON.stringify(extra));words=uniqueCards([...base,...extra]);
+ extra.push(item);localStorage.setItem('md_custom',JSON.stringify(extra));words=uniqueCards([...base,...extra]);rebuildDictionarySearchIndex();
 setupCardCategories();idx=0;renderCard();
  $('newWord').value=$('newMeaning').value=$('newPron').value='';
  $('newCardHint').textContent='کارت با موفقیت اضافه شد.';counts();alert('فلش‌کارت اضافه شد.');
@@ -4149,7 +4160,7 @@ function restoreBackup(file){
    data.knownWords.forEach(w=>known.add(String(w)));save();
    if(data.preferences&&typeof data.preferences==='object'){prefs={...prefs,...data.preferences};localStorage.setItem('md_prefs',JSON.stringify(prefs));}
    if(Number.isFinite(Number(data.sessions)))localStorage.setItem('md_sessions',String(Math.max(Number(localStorage.getItem('md_sessions')||0),Number(data.sessions))));
-   words=uniqueCards([...base,...unique]);setupCardCategories();counts();renderCard();setTheme(prefs.theme||'dark');
+   words=uniqueCards([...base,...unique]);rebuildDictionarySearchIndex();setupCardCategories();counts();renderCard();setTheme(prefs.theme||'dark');
    $('backupStatus').textContent='بازیابی انجام شد؛ کارت‌ها و پیشرفت قبلی با اطلاعات این دستگاه ادغام شدند.';
   }catch(e){$('backupStatus').textContent='فایل معتبر Mein Deutsch نیست یا ساختار آن پشتیبانی نمی‌شود.'}
  };
