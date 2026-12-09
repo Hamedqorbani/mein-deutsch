@@ -22,6 +22,7 @@ assert.ok(manifestHrefMatch, 'HTML must declare its web app manifest URL');
 assert.ok(precache.includes(manifestHrefMatch[1]), 'HTML manifest URL must be precached exactly: ' + manifestHrefMatch[1]);
 const serviceWorkerRegistration = html.match(/navigator\.serviceWorker\.register\(['"]([^'"]+)['"]/);
 assert.ok(serviceWorkerRegistration, 'HTML must register the service worker');
+assert.match(html, /uiObserver\\.observe\\(document\\.body,\\{childList:true,subtree:true\\}\\)/, 'Dynamic UI translation observer must not watch characterData, which can re-trigger itself while rewriting search results');
 const cacheVersion = serviceWorker.match(/const CACHE=['"]zuno-v(\d+)['"];/);
 assert.ok(cacheVersion, 'Service worker cache must have a numeric version');
 assert.ok(serviceWorkerRegistration[1].endsWith('?v=' + cacheVersion[1]), 'Service worker registration URL must match the current cache version');
