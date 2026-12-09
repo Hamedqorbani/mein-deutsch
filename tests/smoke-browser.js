@@ -35,9 +35,12 @@ const { chromium } = require('playwright');
     step('verify dictionary search');
     await page.locator('.nav button[data-page="dictionary"]').click();
     const dictionaryTab = page.locator('.translate-tab[data-translate-tab="dictionary"]');
-    if (!(await dictionaryTab.evaluate(el => el.classList.contains('active')))) {
-      await dictionaryTab.click();
-    }
+    // Re-select the tab even when its active marker is already set: the
+    // selected marker and the panel visibility can briefly drift during
+    // page navigation or startup hydration.
+    await dictionaryTab.click();
+    await page.locator('#dictPanel').waitFor({ state: 'visible', timeout: 8000 });
+    await page.locator('#dictSearch').waitFor({ state: 'visible', timeout: 8000 });
     await page.locator('#dictSearch').fill('Apfel');
     await page.waitForFunction(() => document.querySelector('#dictResults').textContent.includes('Apfel'), { timeout: 8000 });
     assert.match(await page.locator('#dictResults').innerText(), /سیب|Apfel/i);
