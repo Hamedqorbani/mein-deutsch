@@ -250,6 +250,11 @@ input,select,textarea{max-width:100%;min-width:0}
 .global-suggestions .global-suggestion strong{display:block;min-width:0;max-width:100%;font-size:14px!important;line-height:1.35;font-weight:700;text-align:left;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;}
 .global-suggestions .global-suggestion small{display:block;min-width:0;max-width:100%;font-size:12px!important;line-height:1.45;text-align:right;direction:rtl;unicode-bidi:plaintext;white-space:normal;overflow-wrap:anywhere;}
 @media(max-width:560px){.global-suggestions{max-height:48vh;padding:5px}.global-suggestions .global-suggestion{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:6px;padding:8px;font-size:13px!important}.global-suggestions .global-suggestion strong{font-size:13px!important}.global-suggestions .global-suggestion small{font-size:11.5px!important}}
+
+/* Prevent accidental double-tap zoom while keeping two-finger pinch zoom available. */
+html, body {
+  touch-action: manipulation;
+}
 </style>
 </head>
 <body>
@@ -4366,7 +4371,7 @@ $('alphabetLetters').innerHTML=alphabetItems.map(x=>'<div class="letter-tile"><b
 $('letterPairs').innerHTML=pairItems.map(x=>'<div class="pair-tile"><div class="row"><b>'+esc(x[0])+'</b><button class="btn small" type="button" data-pair-say="'+esc(x[2])+'">🔊 شنیدن</button></div><p>'+esc(x[1])+'</p><small dir="ltr">'+esc(x[2])+'</small></div>').join('');
 setupTranslateTabs();setupCardCategories();if(prefs.theme)setTheme(prefs.theme);else setTheme('dark');$('languageSelect').value=lang;$('settingsLanguage').value=lang;$('interfaceLanguage').value=uiLang;counts();renderCard();renderGrammar();applyInterfaceLanguage();
 window.__zunoMainHandlersReady=true;
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=175').catch(()=>{}));
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=176').catch(()=>{}));
 </script>
 <script>
 (function(){
