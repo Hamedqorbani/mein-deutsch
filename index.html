@@ -3397,7 +3397,7 @@ function lessonForWord(w){
  if(/guten morgen|guten tag|guten abend|tschüss|auf wiedersehen|hallo|bitte|danke|kommen|sprechen|sprache|land|iran|deutsch|englisch|zahlen|nummer|buchstab|alphabet|سلام|خداحافظ|کشور|زبان|عدد/.test(z))return 'درس ۱ · Super!';
  return 'واژگان تکمیلی A1 · بدون تطبیق قطعی با درس';
 }
-let currentPage='home',previousPage='home';function page(p){if(!p||!$('page-'+p))return;if(p!==currentPage){previousPage=currentPage;currentPage=p;}document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$('page-'+p).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));$('topBackBtn')?.classList.toggle('hidden',p==='home');setMainMenu(false);if(p==='cards')renderCard();if(p==='dictionary'){const panels={sentence:$('sentenceTranslatePanel'),image:$('imageTranslatePanel'),dictionary:$('dictPanel')};Object.entries(panels).forEach(([key,panel])=>panel?.classList.toggle('hidden',key!=='dictionary'));document.querySelectorAll('[data-translate-tab]').forEach(tab=>{const active=tab.dataset.translateTab==='dictionary';tab.classList.toggle('active',active);tab.setAttribute('aria-selected',String(active))});searchDict();}}
+let currentPage='home',previousPage='home';function page(p,searchMode){if(!p||!$('page-'+p))return;if(p!==currentPage){previousPage=currentPage;currentPage=p;}document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$('page-'+p).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));$('topBackBtn')?.classList.toggle('hidden',p==='home');setMainMenu(false);if(p==='cards')renderCard();if(p==='dictionary'){const panels={sentence:$('sentenceTranslatePanel'),image:$('imageTranslatePanel'),dictionary:$('dictPanel')};Object.entries(panels).forEach(([key,panel])=>panel?.classList.toggle('hidden',key!=='dictionary'));document.querySelectorAll('[data-translate-tab]').forEach(tab=>{const active=tab.dataset.translateTab==='dictionary';tab.classList.toggle('active',active);tab.setAttribute('aria-selected',String(active))});searchDict(searchMode==='full');}}
 function isA1Word(w){if(!Array.isArray(w))return false;const level=String(w[6]||'').trim().toUpperCase();const lesson=String(w[10]||'').trim();if(level==='A1'||/^Lektion\s+(?:[1-9]|1[0-2])$/i.test(lesson))return true;/* The expanded everyday bank uses a compact 9-field format without an explicit level column; include it in thematic vocabulary. */return w.length===9&&['der','die','das','—'].includes(String(w[4]||'').trim())&&!!String(w[5]||'').trim()&&!!String(w[1]||'').trim();}
 function counts(){let allA1=uniqueCards(words.filter(w=>isA1Word(w)));const knownEl=$('knownCount'),totalEl=$('totalCount'),streakEl=$('streakCount');if(knownEl)knownEl.textContent=fa(allA1.filter(w=>known.has(w[0])).length);if(totalEl)totalEl.textContent=fa(allA1.length);if(streakEl)streakEl.textContent=fa(Number(localStorage.getItem('md_sessions')||0))}
 function setupCardCategories(){
@@ -3551,22 +3551,28 @@ async function runImageTranslation(){
  finally{button.disabled=false}
 }
 
-function searchDict(){
- const q=($('dictSearch')?.value||'').trim(),n=normalizeWord(q);
- if(!n){$('dictResults').innerHTML='<div class="empty">برای دیدن معنی و مثال‌ها، یک واژه را جستجو کن.</div>';return}
+function searchDict(fullResults=false){
+ const host=$('dictResults'),q=($('dictSearch')?.value||'').trim(),n=normalizeWord(q);
+ if(!host)return;
+ if(!n){host.innerHTML='<div class="empty">برای دیدن معنی و مثال‌ها، یک واژه را جستجو کن.</div>';return}
  const article=n.match(/^(der|die|das)\s+/),bare=n.replace(/^(der|die|das)\s+/,'');
  const exact=dictionarySearchIndex.filter(entry=>
   ((entry.bare===bare&&(!article||entry.w[4]===article[1]))||entry.fa===n||entry.en===n)
  ).slice(0,10).map(entry=>entry.w);
- if(exact.length){$('dictResults').innerHTML='<div class="grid2">'+exact.map(dictEntry).join('')+'</div>';return}
- const suggestions=dictionarySearchIndex.filter(entry=>
-  entry.bare.startsWith(bare)||entry.fa.startsWith(n)||(n.length>=3&&entry.fa.includes(n))||
-  entry.en.startsWith(n)||(n.length>=3&&entry.en.includes(n))
+ if(exact.length){host.innerHTML='<div class="grid2">'+exact.map(dictEntry).join('')+'</div>';return}
+ const matched=dictionarySearchIndex.filter(entry=>
+  entry.bare.includes(bare)||entry.fa.includes(n)||entry.en.includes(n)
  ).slice(0,8).map(entry=>entry.w);
- $('dictResults').innerHTML=suggestions.length
+ if(fullResults){
+  host._suggestions=matched;
+  host.innerHTML=matched.length?'<div class="grid2">'+matched.map(w=>'<article class="result"><strong dir="ltr">'+esc(w[0])+'</strong><div class="meaning">'+esc(lang==='de'?(w[7]||w[1]):lang==='en'?(w[2]||w[1]):w[1])+'</div><small>تلفظ: '+esc(w[3]||'—')+' · آرتیکل: '+esc(w[4]||'—')+' · جمع: <span class="plural" dir="ltr">'+esc(pluralForWord(w))+'</span></small>'+(w[7]?'<div class="dict-examples"><b dir="ltr">'+esc(w[7])+'</b>'+(w[8]?'<div>'+esc(w[8])+'</div>':'')+'</div>':'')+'</article>').join('')+'</div>':'<div class="empty">واژه‌ای پیدا نشد. املای واژه را بررسی کن.</div>';
+  return;
+ }
+ const suggestions=matched;
+ host.innerHTML=suggestions.length
   ?'<div class="dict-suggestions"><small class="muted">واژه‌های مشابه — برای دیدن معنی و مثال‌ها یکی را انتخاب کن:</small><div class="row" style="gap:7px;flex-wrap:wrap;margin-top:8px">'+suggestions.map((w,i)=>'<button type="button" class="btn small" data-dict-suggestion="'+i+'"><span dir="ltr">'+esc(w[0])+'</span> · '+esc(w[1])+'</button>').join('')+'</div></div>'
   :'<div class="empty">واژه‌ای پیدا نشد.</div>';
- $('dictResults')._suggestions=suggestions;
+ host._suggestions=suggestions;
 }
 
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -4033,8 +4039,8 @@ function runGlobalSearchNow(value){
  // duplicate result rendering and could freeze the iOS search interaction.
  dictInput.value=q;
  if(globalSuggestions){globalSuggestions.classList.add('hidden');globalSuggestions.innerHTML='';}
- page('dictionary');
- dictInput.focus();
+ page('dictionary','full');
+ dictInput.blur();
 }
 function renderGlobalSuggestions(){
  if(!globalInput||!globalSuggestions)return;
