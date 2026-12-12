@@ -72,11 +72,16 @@ const { chromium } = require('playwright');
     await page.waitForFunction(() => !document.querySelector('#page-grammar').classList.contains('hidden'), { timeout: 8000 });
     assert.ok(await page.locator('#grammarSelect option').count() > 10, 'Grammar selector is empty');
 
-    step('verify global word search');
+    step('verify global word search button and full results');
     await page.locator('#globalWordSearch').fill('Haus');
-    await page.locator('#globalWordSearch').press('Enter');
+    await page.locator('#globalSearchButton').click();
     await page.waitForFunction(() => !document.querySelector('#page-dictionary').classList.contains('hidden'), { timeout: 8000 });
     await page.waitForFunction(() => document.querySelector('#dictResults').textContent.includes('Haus'), { timeout: 8000 });
+    assert.ok(await page.locator('#dictResults .result').count() > 0, 'Global search button must render a result card, not only a preview');
+    await page.locator('#globalWordSearch').fill('Wohn');
+    await page.locator('#globalSearchButton').click();
+    await page.waitForFunction(() => document.querySelector('#dictResults').textContent.includes('Wohnung'), { timeout: 8000 });
+    assert.ok(await page.locator('#dictResults .result').count() > 0, 'Partial global search must render matching result cards');
 
     assert.deepEqual(pageErrors, [], 'Browser runtime errors were reported: ' + pageErrors.join(' | '));
     step('PASS: startup, dictionary, conjugation, language direction, grammar navigation, and global search');
