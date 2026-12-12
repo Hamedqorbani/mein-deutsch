@@ -69,7 +69,8 @@ assert.ok(Array.isArray(dictionaryContext.__data) && dictionaryContext.__data.le
 assert.ok(Array.isArray(expandedContext.__data) && expandedContext.__data.length > 100, 'Expanded vocabulary data must load');
 for (const [index, word] of expandedContext.__data.entries()) assert.ok(Array.isArray(word) && word.length >= 9 && word[0], 'Expanded vocabulary row ' + index + ' is malformed');
 assert.ok(main.includes('const grammarLessons=[') && main.includes('function renderGrammar()'), 'Core grammar lessons and renderer must exist');
-assert.ok(main.includes('function searchDict()') && main.includes('function conj()'), 'Dictionary and conjugation engines must exist');
+assert.ok(/function searchDict\(/.test(main) && main.includes('function conj()'), 'Dictionary and conjugation engines must exist');
+assert.ok(main.includes("searchDict(searchMode==='full')") && main.includes("page('dictionary','full')"), 'Global search button must request full dictionary results');
 assert.ok(main.includes('const dictionaryWord=words.find(w=>normalizeWord(w[0])===normalizeWord(v));'), 'Verb search must resolve dictionary meaning and pronunciation');
 assert.ok(main.includes('const examples=dictionaryWord?dictionaryExamples(dictionaryWord):['), 'Verb search must show examples');
 assert.ok(main.includes('Präteritum / گذشته ساده') && main.includes('Futur I / آینده نوع ۱'), 'Verb search must show multiple tenses');
