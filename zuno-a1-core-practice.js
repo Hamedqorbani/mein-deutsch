@@ -13,21 +13,24 @@ const lessons=[
 ['fill','Woher ___ du?','اهل کجا هستی؟',['kommst'],'فعل kommen با du'],
 ['order','wohne / ich / in Karaj','من در کرج زندگی می‌کنم.',['Ich wohne in Karaj.'],''],
 ['choice','پاسخ درست به «Wie heißt du?» کدام است؟','اسمت چیست؟',['Ich heiße Hamed.','Ich bin dreißig Jahre alt.','Ich wohne in Karaj.'],['Ich heiße Hamed.']],
-['fill','Ich ___ aus dem Iran.','من اهل ایران هستم.',['komme'],'فعل kommen با ich']
+['fill','Ich ___ aus dem Iran.','من اهل ایران هستم.',['komme'],'فعل kommen با ich'],
+['translate','به آلمانی بنویس: من در کرج زندگی می‌کنم.','ترجمه فارسی به آلمانی',['Ich wohne in Karaj.'],'ترجمه جمله با فعل wohnen']
 ]},
 {n:2,title:'زبان و کلاس',items:[
 ['fill','Ich ___ Persisch.','من فارسی صحبت می‌کنم.',['spreche'],'فعل sprechen با ich'],
 ['order','Deutsch / ich / lerne','من آلمانی یاد می‌گیرم.',['Ich lerne Deutsch.'],''],
 ['choice','برای درخواست آهسته صحبت کردن کدام جمله مناسب است؟','لطفاً آهسته صحبت کنید.',['Sprechen Sie bitte langsam.','Ich heiße Hamed.','Guten Abend.'],['Sprechen Sie bitte langsam.']],
 ['fill','Wie sagt man das ___ Deutsch?','این را به آلمانی چگونه می‌گویند؟',['auf'],''],
-['order','Sie / bitte / wiederholen','لطفاً تکرار کنید.',['Wiederholen Sie bitte.','Bitte wiederholen Sie.'],'']
+['order','Sie / bitte / wiederholen','لطفاً تکرار کنید.',['Wiederholen Sie bitte.','Bitte wiederholen Sie.'],''],
+['translate','به آلمانی بنویس: من فارسی صحبت می‌کنم.','ترجمه فارسی به آلمانی',['Ich spreche Persisch.'],'صرف فعل sprechen']
 ]},
 {n:3,title:'اشخاص و خانواده',items:[
 ['fill','Das ist ___ Mutter.','این مادر من است.',['meine'],'ضمیر ملکی برای Mutter'],
 ['fill','Ich ___ einen Bruder.','من یک برادر دارم.',['habe'],'فعل haben با ich'],
 ['order','eine Schwester / ich / habe','من یک خواهر دارم.',['Ich habe eine Schwester.'],''],
 ['choice','کدام ضمیر برای «پدر» درست است؟','او (مذکر)',['er','sie','es'],['er']],
-['fill','Er ___ in Berlin.','او در برلین زندگی می‌کند.',['wohnt'],'فعل wohnen با er']
+['fill','Er ___ in Berlin.','او در برلین زندگی می‌کند.',['wohnt'],'فعل wohnen با er'],
+['verb','صرف فعل haben برای ich را بنویس.','من دارم.',['habe'],'صرف فعل برای ضمیر ich']
 ]},
 {n:4,title:'روزمرگی و ساعت',items:[
 ['fill','Es ist sieben ___.','ساعت هفت است.',['Uhr'],''],
@@ -56,7 +59,8 @@ const lessons=[
 ['choice','کدام جمله در Perfekt درست است؟','من آلمانی یاد گرفته‌ام.',['Ich habe Deutsch gelernt.','Ich bin Deutsch gelernt.','Ich gelernt Deutsch habe.'],['Ich habe Deutsch gelernt.']],
 ['fill','Es hat gestern ___. (schneien)','دیروز برف باریده است.',['geschneit'],'Partizip Perfekt فعل schneien'],
 ['order','Ich / habe / gestern / Deutsch / gelernt','من دیروز آلمانی یاد گرفتم.',['Ich habe gestern Deutsch gelernt.','Gestern habe ich Deutsch gelernt.'],''],
-['choice','برای «هوا آفتابی است» کدام جمله درست است؟','توصیف آب‌وهوا',['Es ist sonnig.','Es hat sonnig.','Es sind sonnig.'],['Es ist sonnig.']]
+['choice','برای «هوا آفتابی است» کدام جمله درست است؟','توصیف آب‌وهوا',['Es ist sonnig.','Es hat sonnig.','Es sind sonnig.'],['Es ist sonnig.']],
+['correct','جمله را اصلاح کن: Gestern ich bin kalt.','دیروز هوا سرد بود.',['Gestern war es kalt.','Es war gestern kalt.'],'تصحیح ترتیب جمله و فعل sein']
 ]}
 ];
 const style=`<style>
@@ -81,9 +85,9 @@ const list=currentItems();
 root.querySelector('#zcp2Title').textContent=mixed?'آزمون ترکیبی درس‌های ۱ تا ۷':`درس ${active}: ${lessons[active-1].title}`;
 root.querySelector('#zcp2Sub').textContent=list.length+' تمرین';
 tasks.innerHTML=list.map(({x,lesson,index},i)=>{const [type,q,fa,opts,extra]=x;const id='l'+lesson+'-'+index;return `<article class="zcp2-card" data-id="${id}" data-answer="${esc((type==='choice'?extra:opts).join('|||'))}">
-<div class="zcp2-top"><strong>تمرین ${i+1}</strong><span class="zcp2-muted">درس ${lesson} · ${type==='fill'?'جای خالی':type==='order'?'مرتب‌سازی جمله':'چهارگزینه‌ای'}</span></div>
+<div class="zcp2-top"><strong>تمرین ${i+1}</strong><span class="zcp2-muted">درس ${lesson} · ${type==='fill'?'جای خالی':type==='order'?'مرتب‌سازی جمله':type==='choice'?'چهارگزینه‌ای':type==='translate'?'ترجمه':type==='verb'?'صرف فعل':'تصحیح اشتباه'}</span></div>
 <div class="zcp2-q">${esc(q)}</div><div class="zcp2-fa">${esc(fa)}</div>
-${type==='choice'?'<div class="zcp2-choices">'+opts.map(o=>'<button type="button" data-choice="'+esc(o)+'">'+esc(o)+'</button>').join('')+'</div>':'<input class="zcp2-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+(type==='order'?'جمله را با ترتیب درست بنویس…':'پاسخ را تایپ کن…')+'">'}
+${type==='choice'?'<div class="zcp2-choices">'+opts.map(o=>'<button type="button" data-choice="'+esc(o)+'">'+esc(o)+'</button>').join('')+'</div>':'<input class="zcp2-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+(type==='order'?'جمله را با ترتیب درست بنویس…':type==='translate'?'ترجمه آلمانی را بنویس…':type==='correct'?'جمله صحیح را بنویس…':'پاسخ را تایپ کن…')+'">'}
 ${type==='fill'&&extra?'<div class="zcp2-hint">راهنما: '+esc(extra)+'</div>':''}<div class="zcp2-feedback zcp2-muted">پاسخت را وارد کن.</div></article>`;}).join('');
 list.forEach(({x,lesson,index})=>{
 const [type,q,fa,opts,extra]=x,id='l'+lesson+'-'+index,card=tasks.querySelector('[data-id="'+id+'"]');
