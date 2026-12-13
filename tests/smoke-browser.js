@@ -39,8 +39,36 @@ const { chromium } = require('playwright');
     // selected marker and the panel visibility can briefly drift during
     // page navigation or startup hydration.
     await dictionaryTab.click();
-    await page.locator('#dictPanel').waitFor({ state: 'visible', timeout: 8000 });
-    await page.locator('#dictSearch').waitFor({ state: 'visible', timeout: 8000 });
+    try {
+      await page.locator('#dictPanel').waitFor({ state: 'visible', timeout: 8000 });
+      await page.locator('#dictSearch').waitFor({ state: 'visible', timeout: 8000 });
+    } catch (error) {
+      const visibility = await page.evaluate(() => {
+        const ids = ['page-dictionary', 'dictPanel', 'dictSearch'];
+        return Object.fromEntries(ids.map(id => {
+          const el = document.getElementById(id);
+          if (!el) return [id, { missing: true }];
+          const style = getComputedStyle(el);
+          const ancestors = [];
+          for (let node = el; node; node = node.parentElement) {
+            if (node.classList?.contains('hidden') || node.hasAttribute?.('hidden')) {
+              ancestors.push({ tag: node.tagName, id: node.id, classes: node.className, hiddenAttribute: node.hasAttribute('hidden') });
+            }
+          }
+          return [id, {
+            classes: el.className,
+            hiddenAttribute: el.hasAttribute('hidden'),
+            display: style.display,
+            visibility: style.visibility,
+            opacity: style.opacity,
+            rect: (() => { const r = el.getBoundingClientRect(); return { width: r.width, height: r.height, top: r.top, left: r.left }; })(),
+            hiddenAncestors: ancestors
+          }];
+        }));
+      });
+      console.error('[smoke] dictionary visibility diagnostics: ' + JSON.stringify(visibility));
+      throw error;
+    }
     await page.locator('#dictSearch').fill('Apfel');
     await page.waitForFunction(() => document.querySelector('#dictResults').textContent.includes('Apfel'), { timeout: 8000 });
     assert.match(await page.locator('#dictResults').innerText(), /سیب|Apfel/i);
