@@ -1,96 +1,116 @@
-/* Zuno A1 focused practice: clock times, accusative objects and separable verbs.
-   Original examples; inspired by common A1 workbook task formats, not copied textbook text. */
+/* Zuno A1 lesson practice: lessons 1–7. Immediate typing feedback. */
 (function(){
 'use strict';
 if(window.__zunoA1CorePracticeLoaded)return;
 window.__zunoA1CorePracticeLoaded=true;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const section=document.getElementById('page-book-exercises');
 if(!section)return;
-const words=[
-['der Apfel','die Äpfel','سیب'],['der Mann','die Männer','مرد'],['der Hund','die Hunde','سگ'],['der Tisch','die Tische','میز'],['der Stuhl','die Stühle','صندلی'],['der Kaffee','—','قهوه'],['der Tee','—','چای'],['der Schlüssel','die Schlüssel','کلید'],
-['die Tasche','die Taschen','کیف'],['die Lampe','die Lampen','چراغ'],['die Zeitung','die Zeitungen','روزنامه'],['die Banane','die Bananen','موز'],['die Frau','die Frauen','زن'],['die Milch','—','شیر'],['die Jacke','die Jacken','ژاکت'],['die Flasche','die Flaschen','بطری'],
-['das Buch','die Bücher','کتاب'],['das Kind','die Kinder','کودک'],['das Brot','die Brote','نان'],['das Wasser','—','آب'],['das Handy','die Handys','تلفن همراه'],['das Auto','die Autos','ماشین'],['das Fenster','die Fenster','پنجره'],['das Ei','die Eier','تخم‌مرغ']
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s??'').toLocaleLowerCase('de').normalize('NFC').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[.,!?؟؛:،]/g,' ').replace(/[\u200c\u200f\u202a-\u202e]/g,'').replace(/\s+/g,' ').trim();
+const lessons=[
+{n:1,title:'سلام و معرفی',items:[
+['fill','Ich ___ Hamed.','من حامد هستم.',['heiße'],'فعل heißen با ich'],
+['fill','Woher ___ du?','اهل کجا هستی؟',['kommst'],'فعل kommen با du'],
+['order','wohne / ich / in Karaj','من در کرج زندگی می‌کنم.',['Ich wohne in Karaj.'],''],
+['choice','پاسخ درست به «Wie heißt du?» کدام است؟','اسمت چیست؟',['Ich heiße Hamed.','Ich bin dreißig Jahre alt.','Ich wohne in Karaj.'],['Ich heiße Hamed.']],
+['fill','Ich ___ aus dem Iran.','من اهل ایران هستم.',['komme'],'فعل kommen با ich']
+]},
+{n:2,title:'زبان و کلاس',items:[
+['fill','Ich ___ Persisch.','من فارسی صحبت می‌کنم.',['spreche'],'فعل sprechen با ich'],
+['order','Deutsch / ich / lerne','من آلمانی یاد می‌گیرم.',['Ich lerne Deutsch.'],''],
+['choice','برای درخواست آهسته صحبت کردن کدام جمله مناسب است؟','لطفاً آهسته صحبت کنید.',['Sprechen Sie bitte langsam.','Ich heiße Hamed.','Guten Abend.'],['Sprechen Sie bitte langsam.']],
+['fill','Wie sagt man das ___ Deutsch?','این را به آلمانی چگونه می‌گویند؟',['auf'],''],
+['order','Sie / bitte / wiederholen','لطفاً تکرار کنید.',['Wiederholen Sie bitte.','Bitte wiederholen Sie.'],'']
+]},
+{n:3,title:'اشخاص و خانواده',items:[
+['fill','Das ist ___ Mutter.','این مادر من است.',['meine'],'ضمیر ملکی برای Mutter'],
+['fill','Ich ___ einen Bruder.','من یک برادر دارم.',['habe'],'فعل haben با ich'],
+['order','eine Schwester / ich / habe','من یک خواهر دارم.',['Ich habe eine Schwester.'],''],
+['choice','کدام ضمیر برای «پدر» درست است؟','او (مذکر)',['er','sie','es'],['er']],
+['fill','Er ___ in Berlin.','او در برلین زندگی می‌کند.',['wohnt'],'فعل wohnen با er']
+]},
+{n:4,title:'روزمرگی و ساعت',items:[
+['fill','Es ist sieben ___.','ساعت هفت است.',['Uhr'],''],
+['order','Ich / um sieben Uhr / stehe / auf','من ساعت هفت بیدار می‌شوم.',['Ich stehe um sieben Uhr auf.'],'فعل جداشدنی aufstehen'],
+['choice','معنی «halb neun» چیست؟','ساعت چند؟',['۸:۳۰','۹:۳۰','۸:۱۵'],['۸:۳۰']],
+['fill','Ich arbeite ___ acht bis siebzehn Uhr.','من از ساعت هشت تا هفده کار می‌کنم.',['von'],'von ... bis'],
+['order','Wie spät / es / ist','ساعت چند است؟',['Wie spät ist es?'],'']
+]},
+{n:5,title:'غذا و خرید',items:[
+['fill','Ich esse ___ Apfel.','من یک سیب می‌خورم.',['einen'],'آرتیکل نامعین مذکر در Akkusativ'],
+['choice','آرتیکل درست برای Milch کدام است؟','شیر',['der','die','das'],['die']],
+['order','Ich / gern / Tee / trinke','من با علاقه چای می‌نوشم.',['Ich trinke gern Tee.'],''],
+['fill','Was ___ das?','این چقدر قیمت دارد؟',['kostet'],'فعل kosten با das'],
+['choice','کدام جمله یعنی «من آب می‌خواهم»؟','انتخاب ترجمه درست',['Ich möchte Wasser.','Ich bin Wasser.','Ich wohne Wasser.'],['Ich möchte Wasser.']]
+]},
+{n:6,title:'خانه و شهر',items:[
+['fill','Ich wohne ___ Karaj.','من در کرج زندگی می‌کنم.',['in'],''],
+['choice','معنی «nicht weit» چیست؟','توصیف فاصله',['دور نیست','خیلی گران','خیلی شلوغ'],['دور نیست']],
+['order','in Karaj / ich / wohne','من در کرج زندگی می‌کنم.',['Ich wohne in Karaj.'],''],
+['fill','Die Geschäfte sind ___ weit.','مغازه‌ها دور نیستند.',['nicht'],''],
+['choice','کدام عبارت یعنی «در شهر»؟','عبارت مکانی',['in der Stadt','am Bahnhof','im Zimmer'],['in der Stadt']]
+]},
+{n:7,title:'آب‌وهوا و گذشته (war / waren / Perfekt)',items:[
+['fill','Gestern ___ es kalt.','دیروز هوا سرد بود.',['war'],'گذشته sein برای es'],
+['fill','Wir ___ gestern in Österreich.','ما دیروز در اتریش بودیم.',['waren'],'گذشته sein برای wir'],
+['choice','کدام جمله در Perfekt درست است؟','من آلمانی یاد گرفته‌ام.',['Ich habe Deutsch gelernt.','Ich bin Deutsch gelernt.','Ich gelernt Deutsch habe.'],['Ich habe Deutsch gelernt.']],
+['fill','Es hat gestern ___. (schneien)','دیروز برف باریده است.',['geschneit'],'Partizip Perfekt فعل schneien'],
+['order','Ich / habe / gestern / Deutsch / gelernt','من دیروز آلمانی یاد گرفتم.',['Ich habe gestern Deutsch gelernt.','Gestern habe ich Deutsch gelernt.'],''],
+['choice','برای «هوا آفتابی است» کدام جمله درست است؟','توصیف آب‌وهوا',['Es ist sonnig.','Es hat sonnig.','Es sind sonnig.'],['Es ist sonnig.']]
+]}
 ];
-const styles=`
-<style>
-.zuno-core-practice{margin:16px 0}.zcp-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.zcp-tab{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:9px 13px;min-height:44px;touch-action:manipulation}.zcp-tab[aria-pressed=true]{background:var(--accent2);border-color:var(--accent);font-weight:700}.zcp-card{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:16px;margin:12px 0}.zcp-card h3{margin:0 0 8px}.zcp-muted{color:var(--muted);font-size:.9em}.zcp-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}.zcp-row label{flex:1 1 190px}.zcp-row select,.zcp-row input{min-width:130px;max-width:100%;flex:1;padding:9px;min-height:44px;touch-action:manipulation;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)}.zcp-btn{border:0;border-radius:10px;background:var(--accent2);color:var(--text);padding:9px 14px;min-height:44px;touch-action:manipulation}.zcp-feedback{min-height:1.7em;margin-top:8px;font-weight:600}.zcp-vocab{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}.zcp-word{border:1px solid var(--line);border-radius:10px;padding:9px;background:var(--panel2)}.zcp-word b{direction:ltr;display:inline-block}.zcp-word small{display:block;color:var(--muted)}.zcp-correct{color:#55b98a}.zcp-wrong{color:var(--danger)}.zcp-ltr{direction:ltr;text-align:left;font-weight:700}@media(max-width:480px){.zcp-card{padding:13px}.zcp-tabs .zcp-tab{flex:1 1 calc(50% - 8px);min-width:0}.zcp-row label{flex:1 1 100%}.zcp-row select,.zcp-row input{flex:1 1 100%;width:100%;min-width:0}}.zcp-tab:focus-visible,.zcp-btn:focus-visible,.zcp-row select:focus-visible,.zcp-row input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.zcp-tab:active,.zcp-btn:active{transform:translateY(1px)}
+const style=`<style>
+.zcp2{margin:16px 0}.zcp2-nav{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.zcp2-nav button,.zcp2-btn{border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);padding:8px 12px;min-height:42px}.zcp2-nav button[aria-pressed=true]{border-color:var(--accent);background:var(--accent2);font-weight:800}.zcp2-card{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:13px;margin:10px 0}.zcp2-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.zcp2-q{direction:ltr;text-align:left;font-size:18px;font-weight:750;margin:7px 0}.zcp2-fa,.zcp2-muted{color:var(--muted);font-size:13px}.zcp2-input{display:block;width:100%;min-height:46px;margin-top:10px;padding:9px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);direction:ltr;text-align:left}.zcp2-input.zcp2-good{border-color:#28a36a;background:color-mix(in srgb,#28a36a 12%,var(--bg))}.zcp2-input.zcp2-bad{border-color:#d6535c;background:color-mix(in srgb,#d6535c 10%,var(--bg))}.zcp2-feedback{min-height:22px;margin-top:5px;font-size:13px}.zcp2-goodtxt{color:#28a36a}.zcp2-badtxt{color:#d6535c}.zcp2-choices{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.zcp2-choices button{border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);padding:8px 11px}.zcp2-choices button.good{border:2px solid #28a36a}.zcp2-choices button.bad{border:2px solid #d6535c}.zcp2-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.zcp2-hint{font-size:12px;color:var(--muted);margin-top:5px}
 </style>`;
-const html=`
-<div class="panel zuno-core-practice" id="zunoCorePractice">
- <div class="row between"><h2 class="section-title">تمرین‌های دسته‌بندی‌شده A1</h2><span class="chip">A1 · تمرین تکمیلی زونو</span></div>
- <p class="zcp-muted">تمرین‌های مستقل و تألیفی بر پایه مهارت‌های رایج سطح A1؛ منبع دقیق صفحه‌ای ادعا نمی‌شود.</p>
- <div class="zcp-tabs" role="group" aria-label="دسته‌بندی تمرین‌ها">
-  <button class="zcp-tab" type="button" data-zcp-tab="clock" aria-pressed="true">ساعت · رسمی و محاوره‌ای</button>
-  <button class="zcp-tab" type="button" data-zcp-tab="akk" aria-pressed="false">Nominativ و Akkusativ</button>
-  <button class="zcp-tab" type="button" data-zcp-tab="sep" aria-pressed="false">فعل‌های جداشدنی</button>
-  <button class="zcp-tab" type="button" data-zcp-tab="vocab" aria-pressed="false">واژگان و جمع اسم‌ها</button>
- </div>
- <div data-zcp-panel="clock">
-  <div class="zcp-card"><h3>۱. ساعت رسمی (formell)</h3><p class="zcp-muted">در بیان رسمی، ساعت و دقیقه را مستقیم می‌خوانیم: 07:15 = sieben Uhr fünfzehn.</p>
-   <div class="zcp-row"><label for="zcpClock1">07:15 Uhr</label><select id="zcpClock1"><option value="">پاسخ را انتخاب کن</option><option value="Viertel nach sieben">Viertel nach sieben</option><option value="sieben Uhr fünfzehn">sieben Uhr fünfzehn</option><option value="sieben Uhr fünfzig">sieben Uhr fünfzig</option></select></div>
-   <div class="zcp-row"><label for="zcpClock2">14:30 Uhr</label><select id="zcpClock2"><option value="">پاسخ را انتخاب کن</option><option value="vierzehn Uhr dreißig">vierzehn Uhr dreißig</option><option value="halb drei">halb drei</option><option value="drei Uhr vierzehn">drei Uhr vierzehn</option></select></div>
-   <div class="zcp-row"><label for="zcpClock3">18:45 Uhr</label><select id="zcpClock3"><option value="">پاسخ را انتخاب کن</option><option value="achtzehn Uhr fünfundvierzig">achtzehn Uhr fünfundvierzig</option><option value="Viertel nach sechs">Viertel nach sechs</option><option value="acht Uhr fünfundvierzig">acht Uhr fünfundvierzig</option></select></div>
-  </div>
-  <div class="zcp-card"><h3>۲. ساعت محاوره‌ای (informell)</h3><p class="zcp-muted">در گفتار روزمره از nach، vor و halb استفاده می‌کنیم. halb acht یعنی ۷:۳۰، نه ۸:۳۰.</p>
-   <div class="zcp-row"><label for="zcpClock4">07:15</label><select id="zcpClock4"><option value="">پاسخ را انتخاب کن</option><option value="Viertel nach sieben">Viertel nach sieben</option><option value="Viertel vor sieben">Viertel vor sieben</option></select></div>
-   <div class="zcp-row"><label for="zcpClock5">07:30</label><select id="zcpClock5"><option value="">پاسخ را انتخاب کن</option><option value="halb sieben">halb sieben</option><option value="halb acht">halb acht</option><option value="halb neun">halb neun</option></select></div>
-   <div class="zcp-row"><label for="zcpClock6">07:45</label><select id="zcpClock6"><option value="">پاسخ را انتخاب کن</option><option value="Viertel nach sieben">Viertel nach sieben</option><option value="Viertel vor acht">Viertel vor acht</option></select></div>
-   <div class="zcp-row"><label for="zcpClock7">08:10</label><select id="zcpClock7"><option value="">پاسخ را انتخاب کن</option><option value="zehn nach acht">zehn nach acht</option><option value="zehn vor acht">zehn vor acht</option></select></div>
-  </div>
-  <button class="zcp-btn" type="button" data-zcp-check="clock">بررسی تمرین ساعت</button><div class="zcp-feedback" id="zcpClockFeedback" aria-live="polite"></div>
- </div>
- <div data-zcp-panel="akk" hidden>
-  <div class="zcp-card"><h3>نکته گرامری: مفعول مستقیم</h3><p>فاعل در Nominativ است؛ مفعول مستقیمِ فعل در Akkusativ می‌آید.</p>
-   <p class="zcp-ltr">Der Apfel ist rot. → Ich kaufe <b>den Apfel</b>.</p><p class="zcp-ltr">Das ist <b>ein</b> Buch. → Ich kaufe <b>ein</b> Buch.</p><p class="zcp-ltr">Das ist <b>eine</b> Tasche. → Ich kaufe <b>eine</b> Tasche.</p>
-   <p class="zcp-muted">در مذکر: der → den و ein → einen. در مؤنث و خنثی، شکل آرتیکل در این الگو تغییر نمی‌کند.</p>
-  </div>
-  <div class="zcp-card"><h3>۱. آرتیکل مفعول را کامل کن</h3>
-   <div class="zcp-row"><label class="zcp-ltr">Ich kaufe ___ Apfel.</label><select id="zcpAkk1"><option value="">انتخاب</option><option>der</option><option>den</option><option>dem</option></select></div>
-   <div class="zcp-row"><label class="zcp-ltr">Ich sehe ___ Mann.</label><select id="zcpAkk2"><option value="">انتخاب</option><option>ein</option><option>einen</option><option>einem</option></select></div>
-   <div class="zcp-row"><label class="zcp-ltr">Ich habe ___ Tasche.</label><select id="zcpAkk3"><option value="">انتخاب</option><option>eine</option><option>einen</option><option>einer</option></select></div>
-   <div class="zcp-row"><label class="zcp-ltr">Er liest ___ Buch.</label><select id="zcpAkk4"><option value="">انتخاب</option><option>einen</option><option>ein</option><option>eine</option></select></div>
-  </div>
-  <div class="zcp-card"><h3>۲. سؤال مناسب را انتخاب کن</h3>
-   <div class="zcp-row"><label class="zcp-ltr">Ich sehe einen Mann. → ___ sehe ich?</label><select id="zcpAkk5"><option value="">انتخاب</option><option>Wer</option><option>Wen</option><option>Was</option></select></div>
-   <div class="zcp-row"><label class="zcp-ltr">Ich kaufe einen Apfel. → ___ kaufst du?</label><select id="zcpAkk6"><option value="">انتخاب</option><option>Wen</option><option>Was</option><option>Wo</option></select></div>
-   <p class="zcp-muted">Wer برای پرسیدن فاعل (چه کسی؟) و Wen برای مفعولِ شخص (چه کسی را؟) است؛ Was برای چیزهاست.</p>
-  </div>
-  <button class="zcp-btn" type="button" data-zcp-check="akk">بررسی Akkusativ</button><div class="zcp-feedback" id="zcpAkkFeedback" aria-live="polite"></div>
- </div>
- <div data-zcp-panel="sep" hidden>
-  <div class="zcp-card"><h3>فعل جداشدنی چگونه کار می‌کند؟</h3><p>در جمله خبری ساده، بخش صرف‌شده در جایگاه دوم و پیشوند جداشدنی معمولاً در پایان جمله می‌آید.</p>
-   <p class="zcp-ltr">aufstehen → Ich stehe um sieben Uhr <b>auf</b>.</p><p class="zcp-ltr">einkaufen → Wir kaufen heute <b>ein</b>.</p><p class="zcp-ltr">anrufen → Er ruft seine Mutter <b>an</b>.</p>
-  </div>
-  <div class="zcp-card"><h3>۱. جای خالی را کامل کن</h3>
-   <div class="zcp-row"><label class="zcp-ltr">Ich ___ um 6 Uhr auf. (aufstehen)</label><select id="zcpSep1"><option value="">انتخاب</option><option>stehe</option><option>aufstehe</option><option>steht</option></select></div>
-   <div class="zcp-row"><label class="zcp-ltr">Sie ___ am Samstag ein. (einkaufen)</label><select id="zcpSep2"><option value="">انتخاب</option><option>kauft</option><option>einkauft</option><option>kaufen</option></select></div>
-   <div class="zcp-row"><label class="zcp-ltr">Er ___ seinen Freund an. (anrufen)</label><select id="zcpSep3"><option value="">انتخاب</option><option>anruft</option><option>ruft</option><option>rufst</option></select></div>
-   <div class="zcp-row"><label class="zcp-ltr">Wir ___ am Abend fern. (fernsehen)</label><select id="zcpSep4"><option value="">انتخاب</option><option>sehen</option><option>fernsehen</option><option>sieht</option></select></div>
-  </div>
-  <div class="zcp-card"><h3>۲. پیشوند را پیدا کن</h3><p class="zcp-ltr">mitkommen · aufräumen · anfangen · zuhören</p><p>پیشوندهای جداشدنی: mit-، auf-، an- و zu-.</p><p class="zcp-muted">مثال: Ich räume mein Zimmer auf. · Ich höre dem Lehrer zu.</p></div>
-  <button class="zcp-btn" type="button" data-zcp-check="sep">بررسی فعل‌های جداشدنی</button><div class="zcp-feedback" id="zcpSepFeedback" aria-live="polite"></div>
- </div>
- <div data-zcp-panel="vocab" hidden>
-  <div class="zcp-card"><h3>واژگان کاربردی: اسم، جمع و معنی</h3><p class="zcp-muted">مرور ۲۴ اسم رایج با آرتیکل و شکل جمع. خط تیره یعنی شکل جمع معمولاً به کار نمی‌رود یا اسم غیرقابل‌شمارش است.</p><div class="zcp-vocab" id="zcpVocabList"></div></div>
- </div>
-</div>`;
-section.insertAdjacentHTML('afterbegin',styles+html);
-const root=document.getElementById('zunoCorePractice');
-root.querySelectorAll('[data-zcp-tab]').forEach(btn=>btn.addEventListener('click',()=>{
- const key=btn.dataset.zcpTab;
- root.querySelectorAll('[data-zcp-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
- root.querySelectorAll('[data-zcp-panel]').forEach(p=>p.hidden=p.dataset.zcpPanel!==key);
-}));
-document.getElementById('zcpVocabList').innerHTML=words.map(w=>'<div class="zcp-word"><b>'+esc(w[0])+'</b><small>'+esc(w[1])+' · '+esc(w[2])+'</small></div>').join('');
-const answers={
- clock:{ids:['zcpClock1','zcpClock2','zcpClock3','zcpClock4','zcpClock5','zcpClock6','zcpClock7'],values:['sieben Uhr fünfzehn','vierzehn Uhr dreißig','achtzehn Uhr fünfundvierzig','Viertel nach sieben','halb acht','Viertel vor acht','zehn nach acht'],out:'zcpClockFeedback'},
- akk:{ids:['zcpAkk1','zcpAkk2','zcpAkk3','zcpAkk4','zcpAkk5','zcpAkk6'],values:['den','einen','eine','ein','Wen','Was'],out:'zcpAkkFeedback'},
- sep:{ids:['zcpSep1','zcpSep2','zcpSep3','zcpSep4'],values:['stehe','kauft','ruft','sehen'],out:'zcpSepFeedback'}
-};
-root.querySelectorAll('[data-zcp-check]').forEach(btn=>btn.addEventListener('click',()=>{
- const data=answers[btn.dataset.zcpCheck];let score=0;
- data.ids.forEach((id,i)=>{const el=document.getElementById(id);const ok=el&&el.value===data.values[i];if(ok)score++;if(el)el.style.borderColor=ok?'#55b98a':'var(--danger)';});
- const out=document.getElementById(data.out);out.textContent='نتیجه: '+score+' از '+data.ids.length+' پاسخ درست.';out.className='zcp-feedback '+(score===data.ids.length?'zcp-correct':'zcp-wrong');
-}));
+const html=`<section class="panel zcp2" id="zunoCorePractice">
+<div class="zcp2-top"><div><h2 class="section-title">تمرین‌های درس‌به‌درس</h2><p class="zcp2-muted">Starten Wir! A1 · تا پایان درس ۷</p></div><span class="chip" id="zcp2Score">۰ پاسخ درست</span></div>
+<div class="zcp2-nav" id="zcp2Nav"></div>
+<div class="zcp2-top"><div><strong id="zcp2Title"></strong><div class="zcp2-muted" id="zcp2Sub"></div></div><button class="zcp2-btn" id="zcp2Mix" type="button">آزمون ترکیبی ۱ تا ۷</button></div>
+<div id="zcp2Tasks"></div><div class="zcp2-actions"><button class="zcp2-btn" id="zcp2Check" type="button">چک نهایی و نمایش پاسخ صحیح</button><button class="zcp2-btn" id="zcp2Reset" type="button">شروع دوباره</button></div>
+<p class="zcp2-muted">رنگ کادر هم‌زمان با تایپ تغییر می‌کند: سبز یعنی درست، قرمز یعنی اشتباه. لازم نیست برای تشخیص پاسخ غلط منتظر دکمه چک بمانی.</p>
+</section>`;
+section.insertAdjacentHTML('afterbegin',style+html);
+const root=document.getElementById('zunoCorePractice'),nav=root.querySelector('#zcp2Nav'),tasks=root.querySelector('#zcp2Tasks');
+let active=1,mixed=false,correct=new Set(),total=0;
+function currentItems(){return mixed?lessons.flatMap(l=>l.items.map((x,i)=>({x,lesson:l.n,index:i}))):lessons[active-1].items.map((x,i)=>({x,lesson:active,index:i}));}
+function status(card,kind,msg){const f=card.querySelector('.zcp2-feedback');f.className='zcp2-feedback '+(kind==='good'?'zcp2-goodtxt':kind==='bad'?'zcp2-badtxt':'zcp2-muted');f.textContent=msg;}
+function mark(id,ok){if(ok)correct.add(id);else correct.delete(id);root.querySelector('#zcp2Score').textContent=correct.size+' پاسخ درست';}
+function draw(){
+nav.innerHTML=lessons.map(l=>`<button type="button" data-l="${l.n}" aria-pressed="${!mixed&&active===l.n}">درس ${l.n}</button>`).join('');
+const list=currentItems();
+root.querySelector('#zcp2Title').textContent=mixed?'آزمون ترکیبی درس‌های ۱ تا ۷':`درس ${active}: ${lessons[active-1].title}`;
+root.querySelector('#zcp2Sub').textContent=list.length+' تمرین';
+tasks.innerHTML=list.map(({x,lesson,index},i)=>{const [type,q,fa,opts,extra]=x;const id='l'+lesson+'-'+index;return `<article class="zcp2-card" data-id="${id}" data-answer="${esc((type==='choice'?extra:opts).join('|||'))}">
+<div class="zcp2-top"><strong>تمرین ${i+1}</strong><span class="zcp2-muted">درس ${lesson} · ${type==='fill'?'جای خالی':type==='order'?'مرتب‌سازی جمله':'چهارگزینه‌ای'}</span></div>
+<div class="zcp2-q">${esc(q)}</div><div class="zcp2-fa">${esc(fa)}</div>
+${type==='choice'?'<div class="zcp2-choices">'+opts.map(o=>'<button type="button" data-choice="'+esc(o)+'">'+esc(o)+'</button>').join('')+'</div>':'<input class="zcp2-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+(type==='order'?'جمله را با ترتیب درست بنویس…':'پاسخ را تایپ کن…')+'">'}
+${type==='fill'&&extra?'<div class="zcp2-hint">راهنما: '+esc(extra)+'</div>':''}<div class="zcp2-feedback zcp2-muted">پاسخت را وارد کن.</div></article>`;}).join('');
+list.forEach(({x,lesson,index})=>{
+const [type,q,fa,opts,extra]=x,id='l'+lesson+'-'+index,card=tasks.querySelector('[data-id="'+id+'"]');
+const answers=type==='choice'?extra:opts;
+if(type==='choice'){
+card.querySelectorAll('[data-choice]').forEach(btn=>btn.addEventListener('click',()=>{const ok=answers.some(a=>norm(a)===norm(btn.dataset.choice));card.querySelectorAll('[data-choice]').forEach(b=>b.disabled=true);btn.classList.add(ok?'good':'bad');status(card,ok?'good':'bad',ok?'درست است.':'اشتباه است.');mark(id,ok);}));
+}else{
+const input=card.querySelector('input');input.addEventListener('input',()=>{
+const v=norm(input.value),fb=card.querySelector('.zcp2-feedback');input.classList.remove('zcp2-good','zcp2-bad');
+if(!v){status(card,'neutral','پاسخت را وارد کن.');mark(id,false);return;}
+const exact=answers.some(a=>norm(a)===v);
+const possible=answers.some(a=>norm(a).startsWith(v));
+if(exact){input.classList.add('zcp2-good');status(card,'good','درست است!');mark(id,true);}
+else if(possible){status(card,'neutral','ادامه بده…');mark(id,false);}
+else{input.classList.add('zcp2-bad');status(card,'bad','این پاسخ تا اینجا درست نیست.');mark(id,false);}
+});
+}
+});
+}
+nav.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;active=Number(b.dataset.l);mixed=false;draw();});
+root.querySelector('#zcp2Mix').addEventListener('click',()=>{mixed=true;draw();});
+root.querySelector('#zcp2Reset').addEventListener('click',()=>{correct.clear();draw();root.querySelector('#zcp2Score').textContent='۰ پاسخ درست';});
+root.querySelector('#zcp2Check').addEventListener('click',()=>{
+currentItems().forEach(({x,lesson,index})=>{const [type,q,fa,opts,extra]=x,id='l'+lesson+'-'+index,card=tasks.querySelector('[data-id="'+id+'"]'),answers=type==='choice'?extra:opts;
+if(type==='choice'){const selected=card.querySelector('[data-choice].good,[data-choice].bad');if(!selected)status(card,'bad','پاسخی انتخاب نشده. پاسخ صحیح: '+answers[0]);else if(!answers.some(a=>norm(a)===norm(selected.dataset.choice)))status(card,'bad','پاسخ صحیح: '+answers[0]);}
+else{const v=norm(card.querySelector('input').value),ok=answers.some(a=>norm(a)===v);if(!ok)status(card,'bad','پاسخ صحیح: '+answers[0]);}
+});
+});
+draw();
 })();
