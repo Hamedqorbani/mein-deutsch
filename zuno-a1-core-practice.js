@@ -29,6 +29,7 @@ const lessons=[
 ['fill','Ich ___ einen Bruder.','من یک برادر دارم.',['habe'],'فعل haben با ich'],
 ['order','eine Schwester / ich / habe','من یک خواهر دارم.',['Ich habe eine Schwester.'],''],
 ['choice','کدام ضمیر برای «پدر» درست است؟','او (مذکر)',['er','sie','es'],['er']],
+['choice','معنی «der Mann» چیست؟','واژهٔ پایه برای اشخاص',['مرد','زن','کودک'],['مرد']],
 ['fill','Er ___ in Berlin.','او در برلین زندگی می‌کند.',['wohnt'],'فعل wohnen با er'],
 ['verb','صرف فعل haben برای ich را بنویس.','من دارم.',['habe'],'صرف فعل برای ضمیر ich']
 ]},
