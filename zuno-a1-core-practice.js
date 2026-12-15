@@ -111,6 +111,7 @@ ${type==='fill'&&extra?'<div class="zcp2-hint">راهنما: '+esc(extra)+'</div
 </div></section>`;
 }).join('');
 tasks.querySelectorAll('[data-open-lesson]').forEach(btn=>btn.addEventListener('click',()=>{
+active=Number(btn.dataset.openLesson);mixed=false;
 const section=btn.closest('.zcp2-lesson'),body=section.querySelector('.zcp2-lesson-body'),opening=body.hidden;
 tasks.querySelectorAll('.zcp2-lesson-body').forEach(el=>{el.hidden=true;el.closest('.zcp2-lesson').querySelector('[data-open-lesson]').setAttribute('aria-expanded','false');});
 if(opening){body.hidden=false;btn.setAttribute('aria-expanded','true');}
