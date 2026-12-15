@@ -55,6 +55,14 @@ const lessons=[
 ['choice','کدام عبارت یعنی «در شهر»؟','عبارت مکانی',['in der Stadt','am Bahnhof','im Zimmer'],['in der Stadt']]
 ]},
 {n:7,title:'آب‌وهوا و گذشته (war / waren / Perfekt)',items:[
+['choice','Ich kenne Ali. Ich kenne ___.','من علی را می‌شناسم. من او را می‌شناسم.',['er','ihn','ihm'],['ihn'],'در Akkusativ، ضمیر er به ihn تبدیل می‌شود.'],
+['choice','Du kennst Hamed. Du kennst ___.','تو حامد را می‌شناسی. تو او را می‌شناسی.',['ich','mich','mir'],['ihn'],'Hamed مذکر است؛ ضمیر مفعولی او ihn است.'],
+['fill','Kennt ihr Hamed und Fariborz? – Ja, wir kennen ___.','آیا حامد و فریبرز را می‌شناسید؟ بله، ما آن‌ها را می‌شناسیم.',['sie'],'ضمیر sie برای آن‌ها در Akkusativ نیز sie است.'],
+['choice','Ich sehe meine Schwester. Ich sehe ___.','من خواهرم را می‌بینم. من او را می‌بینم.',['sie','ihr','ihn'],['sie'],'برای sie مؤنث، شکل Akkusativ همان sie است.'],
+['fill','Du kennst ___. (ich)','تو مرا می‌شناسی.',['mich'],'ich در Akkusativ به mich تبدیل می‌شود.'],
+['fill','Wir kennen ___. (du)','ما تو را می‌شناسیم.',['dich'],'du در Akkusativ به dich تبدیل می‌شود.'],
+['choice','Wir sehen den Lehrer. Wir sehen ___.','ما معلم را می‌بینیم. ما او را می‌بینیم.',['ihn','er','ihm'],['ihn'],'der Lehrer مذکر است؛ ضمیر مفعولی آن ihn است.']
+],
 ['fill','Gestern ___ es kalt.','دیروز هوا سرد بود.',['war'],'گذشته sein برای es'],
 ['fill','Wir ___ gestern in Österreich.','ما دیروز در اتریش بودیم.',['waren'],'گذشته sein برای wir'],
 ['choice','کدام جمله در Perfekt درست است؟','من آلمانی یاد گرفته‌ام.',['Ich habe Deutsch gelernt.','Ich bin Deutsch gelernt.','Ich gelernt Deutsch habe.'],['Ich habe Deutsch gelernt.']],
