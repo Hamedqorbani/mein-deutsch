@@ -472,7 +472,6 @@ const zunoExpandedVocabulary = [
 ["es","آن را","it (direct object)","اِس","—","ضمیرهای شخصی · Akkusativ","Ich sehe es.","من آن را می‌بینم.","","Pronomen"],
 ["uns","ما را","us","اونس","—","ضمیرهای شخصی · Akkusativ","Er kennt uns.","او ما را می‌شناسد.","","Pronomen"],
 ["euch","شما را (جمع دوستانه)","you (plural direct object)","اویخ","—","ضمیرهای شخصی · Akkusativ","Wir sehen euch.","ما شما را می‌بینیم.","","Pronomen"],
-["Ihnen","شما را (رسمی)","you (formal direct object)","اینِن","—","ضمیرهای شخصی · Akkusativ","Ich kenne Sie.","من شما را می‌شناسم.","","Pronomen"],
 ["Sie","آن‌ها را؛ شما را (رسمی)","them; you (formal)","زی","—","ضمیرهای شخصی · Akkusativ","Ich kenne sie. / Ich kenne Sie.","من آن‌ها را می‌شناسم. / من شما را می‌شناسم.","","Pronomen"],
 
 /* WEEKDAYS + daily routine vocabulary */
