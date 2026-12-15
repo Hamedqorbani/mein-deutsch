@@ -73,7 +73,7 @@ const lessons=[
 ]}
 ];
 const style=`<style>
-.zcp2{margin:16px 0}.zcp2-nav{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.zcp2-nav button,.zcp2-btn{border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);padding:8px 12px;min-height:42px}.zcp2-nav button[aria-pressed=true]{border-color:var(--accent);background:var(--accent2);font-weight:800}.zcp2-card{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:13px;margin:10px 0}.zcp2-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.zcp2-q{direction:ltr;text-align:left;font-size:18px;font-weight:750;margin:7px 0}.zcp2-fa,.zcp2-muted{color:var(--muted);font-size:13px}.zcp2-input{display:block;width:100%;min-height:46px;margin-top:10px;padding:9px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);direction:ltr;text-align:left}.zcp2-input.zcp2-good{border-color:#28a36a;background:color-mix(in srgb,#28a36a 12%,var(--bg))}.zcp2-input.zcp2-bad{border-color:#d6535c;background:color-mix(in srgb,#d6535c 10%,var(--bg))}.zcp2-feedback{min-height:22px;margin-top:5px;font-size:13px}.zcp2-goodtxt{color:#28a36a}.zcp2-badtxt{color:#d6535c}.zcp2-choices{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.zcp2-choices button{border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);padding:8px 11px}.zcp2-choices button.good{border:2px solid #28a36a}.zcp2-choices button.bad{border:2px solid #d6535c}.zcp2-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.zcp2-hint{font-size:12px;color:var(--muted);margin-top:5px}
+.zcp2{margin:16px 0}.zcp2-nav{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.zcp2-nav button,.zcp2-btn{border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);padding:8px 12px;min-height:42px}.zcp2-nav button[aria-pressed=true]{border-color:var(--accent);background:var(--accent2);font-weight:800}.zcp2-card{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:13px;margin:10px 0}.zcp2-lesson{border:1px solid var(--line);border-radius:13px;margin:9px 0;overflow:hidden;background:var(--panel)}.zcp2-lesson-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px;background:var(--panel2);border:0;color:var(--text);text-align:right;font:inherit;font-weight:800;min-height:50px}.zcp2-lesson-head small{display:block;color:var(--muted);font-weight:500;margin-top:3px}.zcp2-lesson-body{padding:7px 10px 10px}.zcp2-exercise{border:1px solid var(--line);border-radius:11px;margin:8px 0;overflow:hidden;background:var(--bg)}.zcp2-exercise summary{cursor:pointer;list-style:none;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;min-height:46px}.zcp2-exercise summary::-webkit-details-marker{display:none}.zcp2-exercise summary:after{content:'＋';color:var(--muted);font-size:18px}.zcp2-exercise[open] summary:after{content:'−'}.zcp2-exercise .zcp2-card{border:0;border-top:1px solid var(--line);border-radius:0;margin:0}.zcp2-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.zcp2-q{direction:ltr;text-align:left;font-size:18px;font-weight:750;margin:7px 0}.zcp2-fa,.zcp2-muted{color:var(--muted);font-size:13px}.zcp2-input{display:block;width:100%;min-height:46px;margin-top:10px;padding:9px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);direction:ltr;text-align:left}.zcp2-input.zcp2-good{border-color:#28a36a;background:color-mix(in srgb,#28a36a 12%,var(--bg))}.zcp2-input.zcp2-bad{border-color:#d6535c;background:color-mix(in srgb,#d6535c 10%,var(--bg))}.zcp2-feedback{min-height:22px;margin-top:5px;font-size:13px}.zcp2-goodtxt{color:#28a36a}.zcp2-badtxt{color:#d6535c}.zcp2-choices{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.zcp2-choices button{border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);padding:8px 11px}.zcp2-choices button.good{border:2px solid #28a36a}.zcp2-choices button.bad{border:2px solid #d6535c}.zcp2-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.zcp2-hint{font-size:12px;color:var(--muted);margin-top:5px}
 </style>`;
 const html=`<section class="panel zcp2" id="zunoCorePractice">
 <div class="zcp2-top"><div><h2 class="section-title">تمرین‌های درس‌به‌درس</h2><p class="zcp2-muted">Starten Wir! A1 · تا پایان درس ۷</p>
@@ -90,15 +90,36 @@ function currentItems(){return mixed?lessons.flatMap(l=>l.items.map((x,i)=>({x,l
 function status(card,kind,msg){const f=card.querySelector('.zcp2-feedback');f.className='zcp2-feedback '+(kind==='good'?'zcp2-goodtxt':kind==='bad'?'zcp2-badtxt':'zcp2-muted');f.textContent=msg;}
 function mark(id,ok){if(ok)correct.add(id);else correct.delete(id);root.querySelector('#zcp2Score').textContent=correct.size+' پاسخ درست';}
 function draw(){
-nav.innerHTML=lessons.map(l=>`<button type="button" data-l="${l.n}" aria-pressed="${!mixed&&active===l.n}">درس ${l.n}</button>`).join('');
-const list=currentItems();
-root.querySelector('#zcp2Title').textContent=mixed?'آزمون ترکیبی درس‌های ۱ تا ۷':`درس ${active}: ${lessons[active-1].title}`;
-root.querySelector('#zcp2Sub').textContent=list.length+' تمرین';
-tasks.innerHTML=list.map(({x,lesson,index},i)=>{const [type,q,fa,opts,extra]=x;const id='l'+lesson+'-'+index;return `<article class="zcp2-card" data-id="${id}" data-answer="${esc((type==='choice'?extra:opts).join('|||'))}">
-<div class="zcp2-top"><strong>تمرین ${i+1}</strong><span class="zcp2-muted">درس ${lesson} · ${type==='fill'?'جای خالی':type==='order'?'مرتب‌سازی جمله':type==='choice'?'چهارگزینه‌ای':type==='translate'?'ترجمه':type==='verb'?'صرف فعل':'تصحیح اشتباه'}</span></div>
+nav.innerHTML='';
+root.querySelector('#zcp2Title').textContent=mixed?'آزمون ترکیبی درس‌های ۱ تا ۷':'تمرین‌ها بر اساس درس';
+root.querySelector('#zcp2Sub').textContent='هر درس را باز کن؛ سپس فقط تمرین موردنظرت را انتخاب کن.';
+tasks.innerHTML=lessons.map(l=>{
+const items=l.items.map((x,i)=>({x,lesson:l.n,index:i}));
+return `<section class="zcp2-lesson" data-lesson="${l.n}">
+<button class="zcp2-lesson-head" type="button" aria-expanded="false" data-open-lesson="${l.n}">
+<span><span>درس ${l.n} · ${esc(l.title)}</span><small>${l.items.length} تمرین · برای مشاهده لمس کن</small></span><span aria-hidden="true">⌄</span>
+</button>
+<div class="zcp2-lesson-body" hidden>
+${items.map(({x,lesson,index},i)=>{const [type,q,fa,opts,extra]=x;const id='l'+lesson+'-'+index;const kind=type==='fill'?'جای خالی':type==='order'?'مرتب‌سازی جمله':type==='choice'?'چندگزینه‌ای':type==='translate'?'ترجمه':type==='verb'?'صرف فعل':type==='correct'?'تصحیح جمله':'تمرین';return `
+<details class="zcp2-exercise" data-exercise="${id}">
+<summary><span>تمرین ${i+1}</span><span class="zcp2-muted">${kind}</span></summary>
+<article class="zcp2-card" data-id="${id}" data-answer="${esc((type==='choice'?extra:opts).join('|||'))}">
 <div class="zcp2-q">${esc(q)}</div><div class="zcp2-fa">${esc(fa)}</div>
 ${type==='choice'?'<div class="zcp2-choices">'+opts.map(o=>'<button type="button" data-choice="'+esc(o)+'">'+esc(o)+'</button>').join('')+'</div>':'<input class="zcp2-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+(type==='order'?'جمله را با ترتیب درست بنویس…':type==='translate'?'ترجمه آلمانی را بنویس…':type==='correct'?'جمله صحیح را بنویس…':'پاسخ را تایپ کن…')+'">'}
-${type==='fill'&&extra?'<div class="zcp2-hint">راهنما: '+esc(extra)+'</div>':''}<div class="zcp2-feedback zcp2-muted">پاسخت را وارد کن.</div></article>`;}).join('');
+${type==='fill'&&extra?'<div class="zcp2-hint">راهنما: '+esc(extra)+'</div>':''}<div class="zcp2-feedback zcp2-muted">پاسخت را وارد کن.</div></article>
+</details>`;}).join('')}
+</div></section>`;
+}).join('');
+tasks.querySelectorAll('[data-open-lesson]').forEach(btn=>btn.addEventListener('click',()=>{
+const section=btn.closest('.zcp2-lesson'),body=section.querySelector('.zcp2-lesson-body'),opening=body.hidden;
+tasks.querySelectorAll('.zcp2-lesson-body').forEach(el=>{el.hidden=true;el.closest('.zcp2-lesson').querySelector('[data-open-lesson]').setAttribute('aria-expanded','false');});
+if(opening){body.hidden=false;btn.setAttribute('aria-expanded','true');}
+}));
+tasks.querySelectorAll('.zcp2-exercise').forEach(details=>details.addEventListener('toggle',()=>{
+if(!details.open)return;
+details.closest('.zcp2-lesson-body').querySelectorAll('.zcp2-exercise').forEach(other=>{if(other!==details)other.open=false;});
+}));
+const list=lessons.flatMap(l=>l.items.map((x,i)=>({x,lesson:l.n,index:i})));
 list.forEach(({x,lesson,index})=>{
 const [type,q,fa,opts,extra]=x,id='l'+lesson+'-'+index,card=tasks.querySelector('[data-id="'+id+'"]');
 const answers=type==='choice'?extra:opts;
@@ -106,7 +127,7 @@ if(type==='choice'){
 card.querySelectorAll('[data-choice]').forEach(btn=>btn.addEventListener('click',()=>{const ok=answers.some(a=>norm(a)===norm(btn.dataset.choice));card.querySelectorAll('[data-choice]').forEach(b=>b.disabled=true);btn.classList.add(ok?'good':'bad');status(card,ok?'good':'bad',ok?'درست است.':'اشتباه است.');mark(id,ok);}));
 }else{
 const input=card.querySelector('input');input.addEventListener('input',()=>{
-const v=norm(input.value),fb=card.querySelector('.zcp2-feedback');input.classList.remove('zcp2-good','zcp2-bad');
+const v=norm(input.value);input.classList.remove('zcp2-good','zcp2-bad');
 if(!v){status(card,'neutral','پاسخت را وارد کن.');mark(id,false);return;}
 const exact=answers.some(a=>norm(a)===v);
 const possible=answers.some(a=>norm(a).startsWith(v));
@@ -121,7 +142,7 @@ nav.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)retu
 root.querySelector('#zcp2Mix').addEventListener('click',()=>{mixed=true;draw();});
 root.querySelector('#zcp2Reset').addEventListener('click',()=>{correct.clear();draw();root.querySelector('#zcp2Score').textContent='۰ پاسخ درست';});
 root.querySelector('#zcp2Check').addEventListener('click',()=>{
-currentItems().forEach(({x,lesson,index})=>{const [type,q,fa,opts,extra]=x,id='l'+lesson+'-'+index,card=tasks.querySelector('[data-id="'+id+'"]'),answers=type==='choice'?extra:opts;
+currentItems().forEach(({x,lesson,index})=>{const [type,q,fa,opts,extra]=x,id='l'+lesson+'-'+index,card=tasks.querySelector('[data-id="'+id+'"]'),answers=type==='choice'?extra:opts;if(!card)return;const details=card.closest('.zcp2-exercise'),group=card.closest('.zcp2-lesson');if(details)details.open=true;if(group){group.querySelector('.zcp2-lesson-body').hidden=false;group.querySelector('[data-open-lesson]').setAttribute('aria-expanded','true');}
 if(type==='choice'){const selected=card.querySelector('[data-choice].good,[data-choice].bad');if(!selected)status(card,'bad','پاسخی انتخاب نشده. پاسخ صحیح: '+answers[0]);else if(!answers.some(a=>norm(a)===norm(selected.dataset.choice)))status(card,'bad','پاسخ صحیح: '+answers[0]);}
 else{const v=norm(card.querySelector('input').value),ok=answers.some(a=>norm(a)===v);if(!ok)status(card,'bad','پاسخ صحیح: '+answers[0]);}
 });
