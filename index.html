@@ -4072,7 +4072,13 @@ $('dictResults').addEventListener('click',e=>{
  const selected=$('dictResults')._suggestions?.[Number(suggestion.dataset.dictSuggestion)];
  if(!selected)return;
  $('dictSearch').value=selected[0];
- searchDict();
+ // Render the exact selected record directly. Re-querying the index here can
+ // lose the selected entry when Persian/English aliases normalize differently.
+ const host=$('dictResults');
+ if(host){
+  host.innerHTML='<div class="grid2">'+dictEntry(selected)+'</div>';
+  host._suggestions=[];
+ }
 });
 $('dictResults').addEventListener('click',e=>{
  const audio=e.target.closest('[data-example-say]');
@@ -4372,7 +4378,7 @@ $('alphabetLetters').innerHTML=alphabetItems.map(x=>'<div class="letter-tile"><b
 $('letterPairs').innerHTML=pairItems.map(x=>'<div class="pair-tile"><div class="row"><b>'+esc(x[0])+'</b><button class="btn small" type="button" data-pair-say="'+esc(x[2])+'">🔊 شنیدن</button></div><p>'+esc(x[1])+'</p><small dir="ltr">'+esc(x[2])+'</small></div>').join('');
 setupTranslateTabs();setupCardCategories();if(prefs.theme)setTheme(prefs.theme);else setTheme('dark');$('languageSelect').value=lang;$('settingsLanguage').value=lang;$('interfaceLanguage').value=uiLang;counts();renderCard();renderGrammar();applyInterfaceLanguage();
 window.__zunoMainHandlersReady=true;
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=183').catch(()=>{}));
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=184').catch(()=>{}));
 </script>
 <script>
 (function(){
