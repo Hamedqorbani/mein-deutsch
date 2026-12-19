@@ -78,8 +78,7 @@ const lessons=[
 ['choice','Ich sehe meine Schwester. Ich sehe ___.','من خواهرم را می‌بینم. من او را می‌بینم.',['sie','ihr','ihn'],['sie'],'برای sie مؤنث، شکل Akkusativ همان sie است.'],
 ['fill','Du kennst ___. (ich)','تو مرا می‌شناسی.',['mich'],'ich در Akkusativ به mich تبدیل می‌شود.'],
 ['fill','Wir kennen ___. (du)','ما تو را می‌شناسیم.',['dich'],'du در Akkusativ به dich تبدیل می‌شود.'],
-['choice','Wir sehen den Lehrer. Wir sehen ___.','ما معلم را می‌بینیم. ما او را می‌بینیم.',['ihn','er','ihm'],['ihn'],'der Lehrer مذکر است؛ ضمیر مفعولی آن ihn است.']
-],
+['choice','Wir sehen den Lehrer. Wir sehen ___.','ما معلم را می‌بینیم. ما او را می‌بینیم.',['ihn','er','ihm'],['ihn'],'der Lehrer مذکر است؛ ضمیر مفعولی آن ihn است.'],
 ['fill','Gestern ___ es kalt.','دیروز هوا سرد بود.',['war'],'گذشته sein برای es'],
 ['fill','Wir ___ gestern in Österreich.','ما دیروز در اتریش بودیم.',['waren'],'گذشته sein برای wir'],
 ['choice','کدام جمله در Perfekt درست است؟','من آلمانی یاد گرفته‌ام.',['Ich habe Deutsch gelernt.','Ich bin Deutsch gelernt.','Ich gelernt Deutsch habe.'],['Ich habe Deutsch gelernt.']],
