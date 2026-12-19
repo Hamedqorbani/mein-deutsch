@@ -4083,17 +4083,21 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMainMenu(false)})
 $('levelFilter').onchange=()=>{idx=0;renderCard()};$('categoryFilter').onchange=()=>{idx=0;renderCard()};$('cardSearch').oninput=()=>{idx=0;renderCard()};$('prevCard').onclick=()=>{if(!filtered.length)return;idx=(idx-1+filtered.length)%filtered.length;renderCard()};$('nextCard').onclick=()=>{if(!filtered.length)return;idx=(idx+1)%filtered.length;renderCard()};$('knownCard').onclick=()=>{if(!filtered.length)return;known.add(filtered[idx][0]);save();counts();idx=(idx+1)%filtered.length;renderCard()};$('unknownCard').onclick=()=>{if(!filtered.length)return;idx=(idx+1)%filtered.length;renderCard()};$('speakCard').onclick=()=>{if(filtered.length)say(filtered[idx][0])};
 
 const globalInput=$('globalWordSearch'),globalButton=$('globalSearchButton'),globalClear=$('globalSearchClear'),globalForm=$('globalSearchForm'),globalSuggestions=$('globalSearchSuggestions');
-function runGlobalSearchNow(value,translateExternal=false){
+function runGlobalSearchNow(value,translateExternal=false,selectedWord=null){
  const q=String(value||'').trim();if(!q){globalInput?.focus();return;}
  if(translateExternal)openGoogleTranslate(q,'auto',/[\u0600-\u06FF]/.test(q)?'de':'fa');
  const dictInput=$('dictSearch');
  if(!dictInput)return;
- // Set the selected word before navigation: page('dictionary') renders the
- // dictionary once. Running searchDict both before and after navigation caused
- // duplicate result rendering and could freeze the iOS search interaction.
  dictInput.value=q;
  if(globalSuggestions){globalSuggestions.classList.add('hidden');globalSuggestions.innerHTML='';}
- page('dictionary','full');
+ // A clicked suggestion already carries its exact dictionary record. Render
+ // that record directly instead of normalizing and searching the full index
+ // again; typed searches still use the normal dictionary search path.
+ page('dictionary');
+ if(selectedWord&&Array.isArray(selectedWord)){
+  const host=$('dictResults');
+  if(host){host.innerHTML='<div class="grid2">'+dictEntry(selectedWord)+'</div>';host._suggestions=[];}
+ }
  dictInput.blur();
 }
 function renderGlobalSuggestions(){
@@ -4108,7 +4112,7 @@ function renderGlobalSuggestions(){
 let globalSearchTimer=0;globalInput?.addEventListener('input',()=>{clearTimeout(globalSearchTimer);globalSearchTimer=setTimeout(renderGlobalSuggestions,100);});
 globalClear?.addEventListener('click',()=>{if(!globalInput)return;globalInput.value='';globalSuggestions?.classList.add('hidden');if(globalSuggestions)globalSuggestions.innerHTML='';globalInput.focus();});
 globalInput?.addEventListener('keydown',e=>{if(e.key==='Escape'){globalSuggestions?.classList.add('hidden');return;}if(e.key==='Enter'){e.preventDefault();e.stopPropagation();runGlobalSearchNow(globalInput.value,true);}});
-globalSuggestions?.addEventListener('click',e=>{const btn=e.target.closest('[data-global-index]');if(!btn)return;const w=globalSuggestions._matches?.[Number(btn.dataset.globalIndex)];if(w)runGlobalSearchNow(w[0]);});
+globalSuggestions?.addEventListener('click',e=>{const btn=e.target.closest('[data-global-index]');if(!btn)return;const w=globalSuggestions._matches?.[Number(btn.dataset.globalIndex)];if(w)runGlobalSearchNow(w[0],false,w);});
 globalButton?.addEventListener('click',()=>runGlobalSearchNow(globalInput?.value,true));
 globalForm?.addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();runGlobalSearchNow(globalInput?.value,true);});
 
@@ -4426,7 +4430,7 @@ $('alphabetLetters').innerHTML=alphabetItems.map(x=>'<div class="letter-tile"><b
 $('letterPairs').innerHTML=pairItems.map(x=>'<div class="pair-tile"><div class="row"><b>'+esc(x[0])+'</b><button class="btn small" type="button" data-pair-say="'+esc(x[2])+'">🔊 شنیدن</button></div><p>'+esc(x[1])+'</p><small dir="ltr">'+esc(x[2])+'</small></div>').join('');
 setupTranslateTabs();setupCardCategories();if(prefs.theme)setTheme(prefs.theme);else setTheme('dark');$('languageSelect').value=lang;$('settingsLanguage').value=lang;$('interfaceLanguage').value=uiLang;counts();renderCard();renderGrammar();applyInterfaceLanguage();
 window.__zunoMainHandlersReady=true;
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=191').catch(()=>{}));
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=192').catch(()=>{}));
 </script>
 <script>
 (function(){
