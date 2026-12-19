@@ -3530,13 +3530,25 @@ async function translateOnline(textValue,source,target){
  if(Number(data.responseStatus)>=400)throw new Error(data.responseDetails||'خطا در ترجمه.');
  return data.responseData.translatedText;
 }
-async function runSentenceTranslation(){
+function googleTranslateUrl(textValue,source,target){
+ const text=String(textValue||'').trim();
+ const hasPersian=/[\\u0600-\\u06FF]/.test(text);
+ const from=source==='auto'?(hasPersian?'fa':'de'):source;
+ const to=target||(from==='fa'?'de':'fa');
+ const params=new URLSearchParams({sl:from,tl:to,text,op:'translate'});
+ return 'https://translate.google.com/?'+params.toString();
+}
+function openGoogleTranslate(textValue,source,target){
+ const url=googleTranslateUrl(textValue,source,target);
+ const opened=window.open(url,'_blank','noopener,noreferrer');
+ if(!opened)window.location.assign(url);
+}
+function runSentenceTranslation(){
  const input=$('sentenceInput').value.trim(),out=$('sentenceOutput');
  if(!input){out.textContent='ابتدا جمله را وارد کن.';return}
  const source=$('sentenceSource').value,target=$('sentenceTarget').value;
- out.textContent='در حال ترجمه…';
- try{const result=await translateOnline(input,source,target);out.innerHTML='<b>ترجمه:</b><p dir="auto">'+esc(result)+'</p>'}
- catch(error){out.textContent='ترجمه انجام نشد: '+error.message+' اتصال اینترنت را بررسی کن.'}
+ openGoogleTranslate(input,source,target);
+ out.textContent='ترجمه در Google Translate باز شد.';
 }
 let imageTranslationUrl='';
 $('imageTranslateFile').addEventListener('change',e=>{
@@ -4070,8 +4082,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMainMenu(false)})
 $('levelFilter').onchange=()=>{idx=0;renderCard()};$('categoryFilter').onchange=()=>{idx=0;renderCard()};$('cardSearch').oninput=()=>{idx=0;renderCard()};$('prevCard').onclick=()=>{if(!filtered.length)return;idx=(idx-1+filtered.length)%filtered.length;renderCard()};$('nextCard').onclick=()=>{if(!filtered.length)return;idx=(idx+1)%filtered.length;renderCard()};$('knownCard').onclick=()=>{if(!filtered.length)return;known.add(filtered[idx][0]);save();counts();idx=(idx+1)%filtered.length;renderCard()};$('unknownCard').onclick=()=>{if(!filtered.length)return;idx=(idx+1)%filtered.length;renderCard()};$('speakCard').onclick=()=>{if(filtered.length)say(filtered[idx][0])};
 
 const globalInput=$('globalWordSearch'),globalButton=$('globalSearchButton'),globalClear=$('globalSearchClear'),globalForm=$('globalSearchForm'),globalSuggestions=$('globalSearchSuggestions');
-function runGlobalSearchNow(value){
+function runGlobalSearchNow(value,translateExternal=false){
  const q=String(value||'').trim();if(!q){globalInput?.focus();return;}
+ if(translateExternal)openGoogleTranslate(q,'auto',/[\\u0600-\\u06FF]/.test(q)?'de':'fa');
  const dictInput=$('dictSearch');
  if(!dictInput)return;
  // Set the selected word before navigation: page('dictionary') renders the
@@ -4093,12 +4106,12 @@ function renderGlobalSuggestions(){
 }
 let globalSearchTimer=0;globalInput?.addEventListener('input',()=>{clearTimeout(globalSearchTimer);globalSearchTimer=setTimeout(renderGlobalSuggestions,100);});
 globalClear?.addEventListener('click',()=>{if(!globalInput)return;globalInput.value='';globalSuggestions?.classList.add('hidden');if(globalSuggestions)globalSuggestions.innerHTML='';globalInput.focus();});
-globalInput?.addEventListener('keydown',e=>{if(e.key==='Escape'){globalSuggestions?.classList.add('hidden');return;}if(e.key==='Enter'){e.preventDefault();e.stopPropagation();runGlobalSearchNow(globalInput.value);}});
+globalInput?.addEventListener('keydown',e=>{if(e.key==='Escape'){globalSuggestions?.classList.add('hidden');return;}if(e.key==='Enter'){e.preventDefault();e.stopPropagation();runGlobalSearchNow(globalInput.value,true);}});
 globalSuggestions?.addEventListener('click',e=>{const btn=e.target.closest('[data-global-index]');if(!btn)return;const w=globalSuggestions._matches?.[Number(btn.dataset.globalIndex)];if(w)runGlobalSearchNow(w[0]);});
-globalButton?.addEventListener('click',()=>runGlobalSearchNow(globalInput?.value));
-globalForm?.addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();runGlobalSearchNow(globalInput?.value);});
+globalButton?.addEventListener('click',()=>runGlobalSearchNow(globalInput?.value,true));
+globalForm?.addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();runGlobalSearchNow(globalInput?.value,true);});
 
-let dictSearchTimer=0;$('dictSearch').oninput=()=>{clearTimeout(dictSearchTimer);dictSearchTimer=setTimeout(searchDict,110)};$('dictSearchClear').onclick=()=>{clearTimeout(dictSearchTimer);$('dictSearch').value='';searchDict();$('dictSearch').focus()};$('translateSentence').onclick=runSentenceTranslation;$('translateImage').onclick=runImageTranslation;$('languageSelect').onchange=e=>{lang=e.target.value;prefs.lang=lang;save();searchDict();renderCard();$('settingsLanguage').value=lang};
+let dictSearchTimer=0;$('dictSearch').oninput=()=>{clearTimeout(dictSearchTimer);dictSearchTimer=setTimeout(searchDict,110)};$('dictSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const q=$('dictSearch').value.trim();if(q)openGoogleTranslate(q,'auto',/[\\u0600-\\u06FF]/.test(q)?'de':'fa')}});$('dictSearchClear').onclick=()=>{clearTimeout(dictSearchTimer);$('dictSearch').value='';searchDict();$('dictSearch').focus()};$('translateSentence').onclick=runSentenceTranslation;$('translateImage').onclick=runImageTranslation;$('languageSelect').onchange=e=>{lang=e.target.value;prefs.lang=lang;save();searchDict();renderCard();$('settingsLanguage').value=lang};
 $('dictResults').addEventListener('click',e=>{let s=e.target.closest('[data-speak]');if(s)say(s.dataset.speak);let a=e.target.closest('[data-add]');if(a){idx=Number(a.dataset.add);page('cards');renderCard()}let v=e.target.closest('[data-open-verb-index]');if(v){const w=words[Number(v.dataset.openVerbIndex)];if(w){page('verbs');$('verbInput').value=String(w[0]||'');$('verbMeaning').value=w[1]||'';conj();}}});
 $('dictResults').addEventListener('click',e=>{
  const suggestion=e.target.closest('[data-dict-suggestion]');
