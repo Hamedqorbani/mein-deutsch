@@ -3532,7 +3532,7 @@ async function translateOnline(textValue,source,target){
 }
 function googleTranslateUrl(textValue,source,target){
  const text=String(textValue||'').trim();
- const hasPersian=/[\\u0600-\\u06FF]/.test(text);
+ const hasPersian=/[\u0600-\u06FF]/.test(text);
  const from=source==='auto'?(hasPersian?'fa':'de'):source;
  const to=target||(from==='fa'?'de':'fa');
  const params=new URLSearchParams({sl:from,tl:to,text,op:'translate'});
@@ -4084,7 +4084,7 @@ $('levelFilter').onchange=()=>{idx=0;renderCard()};$('categoryFilter').onchange=
 const globalInput=$('globalWordSearch'),globalButton=$('globalSearchButton'),globalClear=$('globalSearchClear'),globalForm=$('globalSearchForm'),globalSuggestions=$('globalSearchSuggestions');
 function runGlobalSearchNow(value,translateExternal=false){
  const q=String(value||'').trim();if(!q){globalInput?.focus();return;}
- if(translateExternal)openGoogleTranslate(q,'auto',/[\\u0600-\\u06FF]/.test(q)?'de':'fa');
+ if(translateExternal)openGoogleTranslate(q,'auto',/[\u0600-\u06FF]/.test(q)?'de':'fa');
  const dictInput=$('dictSearch');
  if(!dictInput)return;
  // Set the selected word before navigation: page('dictionary') renders the
@@ -4111,7 +4111,7 @@ globalSuggestions?.addEventListener('click',e=>{const btn=e.target.closest('[dat
 globalButton?.addEventListener('click',()=>runGlobalSearchNow(globalInput?.value,true));
 globalForm?.addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();runGlobalSearchNow(globalInput?.value,true);});
 
-let dictSearchTimer=0;$('dictSearch').oninput=()=>{clearTimeout(dictSearchTimer);dictSearchTimer=setTimeout(searchDict,110)};$('dictSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const q=$('dictSearch').value.trim();if(q)openGoogleTranslate(q,'auto',/[\\u0600-\\u06FF]/.test(q)?'de':'fa')}});$('dictSearchClear').onclick=()=>{clearTimeout(dictSearchTimer);$('dictSearch').value='';searchDict();$('dictSearch').focus()};$('translateSentence').onclick=runSentenceTranslation;$('translateImage').onclick=runImageTranslation;$('languageSelect').onchange=e=>{lang=e.target.value;prefs.lang=lang;save();searchDict();renderCard();$('settingsLanguage').value=lang};
+let dictSearchTimer=0;$('dictSearch').oninput=()=>{clearTimeout(dictSearchTimer);dictSearchTimer=setTimeout(searchDict,110)};$('dictSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const q=$('dictSearch').value.trim();if(q)openGoogleTranslate(q,'auto',/[\u0600-\u06FF]/.test(q)?'de':'fa')}});$('dictSearchClear').onclick=()=>{clearTimeout(dictSearchTimer);$('dictSearch').value='';searchDict();$('dictSearch').focus()};$('translateSentence').onclick=runSentenceTranslation;$('translateImage').onclick=runImageTranslation;$('languageSelect').onchange=e=>{lang=e.target.value;prefs.lang=lang;save();searchDict();renderCard();$('settingsLanguage').value=lang};
 $('dictResults').addEventListener('click',e=>{let s=e.target.closest('[data-speak]');if(s)say(s.dataset.speak);let a=e.target.closest('[data-add]');if(a){idx=Number(a.dataset.add);page('cards');renderCard()}let v=e.target.closest('[data-open-verb-index]');if(v){const w=words[Number(v.dataset.openVerbIndex)];if(w){page('verbs');$('verbInput').value=String(w[0]||'');$('verbMeaning').value=w[1]||'';conj();}}});
 $('dictResults').addEventListener('click',e=>{
  const suggestion=e.target.closest('[data-dict-suggestion]');
