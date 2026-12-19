@@ -111,6 +111,14 @@ const { chromium } = require('playwright');
     await page.waitForFunction(() => document.querySelector('#dictResults').textContent.includes('Wohnung'), { timeout: 8000 });
     assert.ok(await page.locator('#dictResults .result').count() > 0, 'Partial global search must render matching result cards');
 
+    step('verify selecting a global dictionary suggestion renders its exact record');
+    await page.locator('#globalWordSearch').fill('Apf');
+    await page.locator('.global-suggestion[data-global-index="0"]').waitFor({ state: 'visible', timeout: 8000 });
+    await page.locator('.global-suggestion[data-global-index="0"]').click();
+    await page.waitForFunction(() => document.querySelector('#dictResults').textContent.includes('Apfel'), { timeout: 8000 });
+    assert.ok(await page.locator('#dictResults .result').count() > 0, 'Selecting a global suggestion must render the full dictionary record');
+    assert.match(await page.locator('#dictResults').innerText(), /سیب|Apfel/i);
+
     assert.deepEqual(pageErrors, [], 'Browser runtime errors were reported: ' + pageErrors.join(' | '));
     step('PASS: startup, dictionary, conjugation, language direction, grammar navigation, and global search');
   } finally {
