@@ -3540,8 +3540,9 @@ function googleTranslateUrl(textValue,source,target){
 }
 function openGoogleTranslate(textValue,source,target){
  const url=googleTranslateUrl(textValue,source,target);
- const opened=window.open(url,'_blank','noopener,noreferrer');
- if(!opened)window.location.assign(url);
+ const opened=window.open(url,'_blank');
+ if(opened)opened.opener=null;
+ else window.location.assign(url);
 }
 function runSentenceTranslation(){
  const input=$('sentenceInput').value.trim(),out=$('sentenceOutput');
