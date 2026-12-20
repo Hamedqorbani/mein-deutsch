@@ -70,7 +70,10 @@ assert.ok(Array.isArray(expandedContext.__data) && expandedContext.__data.length
 for (const [index, word] of expandedContext.__data.entries()) assert.ok(Array.isArray(word) && word.length >= 9 && word[0], 'Expanded vocabulary row ' + index + ' is malformed');
 assert.ok(main.includes('const grammarLessons=[') && main.includes('function renderGrammar()'), 'Core grammar lessons and renderer must exist');
 assert.ok(/function searchDict\(/.test(main) && main.includes('function conj()'), 'Dictionary and conjugation engines must exist');
-assert.ok(main.includes("searchDict(searchMode==='full')") && main.includes("page('dictionary','full')"), 'Global search button must request full dictionary results');
+assert.ok(main.includes("searchDict(searchMode==='full')"), 'Dictionary full-search mode must remain available');
+assert.ok(main.includes("page('dictionary');") && main.includes("if(selectedWord&&Array.isArray(selectedWord))") && main.includes("dictEntry(selectedWord)"), 'Selected global suggestions must render their exact dictionary record without a second full-index search');
+assert.ok(main.includes("globalSuggestions._matches?.[Number(btn.dataset.globalIndex)]") && main.includes("runGlobalSearchNow(w[0],false,w)"), 'Global suggestion selection must pass the selected record to the direct renderer');
+assert.ok(main.includes("globalButton?.addEventListener('click',()=>runGlobalSearchNow(globalInput?.value,true))"), 'Typed global searches must retain their external translation and dictionary navigation path');
 assert.ok(main.includes('const dictionaryWord=words.find(w=>normalizeWord(w[0])===normalizeWord(v));'), 'Verb search must resolve dictionary meaning and pronunciation');
 assert.ok(main.includes('const examples=dictionaryWord?dictionaryExamples(dictionaryWord):['), 'Verb search must show examples');
 assert.ok(main.includes('Präteritum / گذشته ساده') && main.includes('Futur I / آینده نوع ۱'), 'Verb search must show multiple tenses');
