@@ -36,4 +36,26 @@
   });
   panel.querySelector('#zunoL9Reset').addEventListener('click',()=>{Object.keys(answers).forEach(k=>delete answers[k]);panel.querySelector('#zunoL9Result').textContent='';render();});
   render();
+
+  const outing=document.createElement('section');
+  outing.className='panel';
+  outing.id='zunoL9OutingPlanner';
+  outing.innerHTML=`
+    <div class="row between"><h2 class="section-title">Wir planen einen Ausflug · برنامه‌ریزی گردش</h2><span class="chip">Lektion 9</span></div>
+    <p class="muted tiny">جمله‌ها و عبارت‌های روی تخته کلاس، همراه با معنی فارسی.</p>
+    <h3 class="section-title">Wohin? · کجا؟</h3>
+    <div class="result"><p dir="ltr">ins Kino gehen</p><p>به سینما رفتن</p><p dir="ltr">ins Café gehen</p><p>به کافه رفتن</p><p dir="ltr">in den Park gehen</p><p>به پارک رفتن</p><p dir="ltr">auf den Flohmarkt gehen</p><p>به بازار دست‌دوم‌فروشی رفتن</p></div>
+    <h3 class="section-title">Wann? · چه زمانی؟</h3>
+    <div class="result"><p dir="ltr">am Samstagabend</p><p>شنبه‌شب</p><p dir="ltr">am Sonntag</p><p>یکشنبه</p><p dir="ltr">am Morgen</p><p>صبح</p><p dir="ltr">am Wochenende</p><p>آخر هفته</p></div>
+    <h3 class="section-title">Was machen wir? · چه کار کنیم؟</h3>
+    <div class="result"><p dir="ltr">einen Film sehen</p><p>یک فیلم دیدن</p><p dir="ltr">Kaffee trinken</p><p>قهوه نوشیدن</p><p dir="ltr">Fußball spielen</p><p>فوتبال بازی کردن</p><p dir="ltr">Fotos machen</p><p>عکس گرفتن</p></div>
+    <h3 class="section-title">جمله‌سازی</h3>
+    <div class="result"><p dir="ltr">Ich möchte ins Kino gehen.</p><p>من دوست دارم به سینما بروم.</p><p dir="ltr">Ich möchte ins Café gehen.</p><p>من دوست دارم به کافه بروم.</p><p dir="ltr">Ich möchte in den Park gehen.</p><p>من دوست دارم به پارک بروم.</p><p dir="ltr">Ich möchte auf den Flohmarkt gehen.</p><p>من دوست دارم به بازار دست‌دوم‌فروشی بروم.</p><p dir="ltr">Wir möchten einen Film sehen.</p><p>ما می‌خواهیم یک فیلم ببینیم.</p><p dir="ltr">Wir möchten Kaffee trinken.</p><p>ما می‌خواهیم قهوه بنوشیم.</p><p dir="ltr">Wir möchten Fußball spielen.</p><p>ما می‌خواهیم فوتبال بازی کنیم.</p><p dir="ltr">Wir möchten Fotos machen.</p><p>ما می‌خواهیم عکس بگیریم.</p></div>
+    <h3 class="section-title">عبارت‌های مکالمه</h3>
+    <div class="result"><p dir="ltr">Was möchtest du machen?</p><p>دوست داری چه کار کنی؟</p><p dir="ltr">Ich möchte ...</p><p>من دوست دارم ...</p><p dir="ltr">Gute Idee!</p><p>ایده خوبیه!</p></div>
+    <h3 class="section-title">مکالمه نمونه</h3>
+    <div class="result"><p dir="ltr">A: Was möchtest du machen?</p><p>دوست داری چه کار کنی؟</p><p dir="ltr">B: Ich möchte einen Film sehen.</p><p>دوست دارم یک فیلم ببینم.</p><p dir="ltr">A: Gute Idee! Wohin möchtest du gehen?</p><p>ایده خوبیه! دوست داری کجا بروی؟</p><p dir="ltr">B: Ich möchte ins Kino gehen.</p><p>دوست دارم به سینما بروم.</p><p dir="ltr">A: Wann möchtest du gehen?</p><p>چه زمانی دوست داری بروی؟</p><p dir="ltr">B: Am Samstagabend.</p><p>شنبه‌شب.</p></div>
+    <h3 class="section-title">نکته گرامری</h3>
+    <div class="result"><p><b dir="ltr">möchte</b> = دوست دارم / مایلم</p><p><b dir="ltr">möchtest</b> = دوست داری / مایلی</p><p>بعد از <b dir="ltr">möchte / möchtest</b>، فعل اصلی به آخر جمله می‌رود.</p><p dir="ltr">Ich möchte Kaffee trinken.</p><p>من دوست دارم قهوه بنوشم.</p></div>`;
+  page.appendChild(outing);
 })();
