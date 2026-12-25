@@ -117,13 +117,18 @@ function currentLanguage(){
  const value=document.body&&document.body.dataset&&document.body.dataset.uiLanguage;
  return value==='de'||value==='en'?value:'fa';
 }
-function englishMeaning(word){
+const englishMeaningIndex=new Map();
+function buildEnglishMeaningIndex(){
+ englishMeaningIndex.clear();
  const entries=window.__zunoWordsForRelations||[];
- const target=norm(word);
  for(const entry of entries){
-  if(entry&&norm(entry[0])===target&&entry[2]&&/[A-Za-z]/.test(String(entry[2])))return String(entry[2]);
+  if(!entry||!entry[0]||!entry[2]||!/[A-Za-z]/.test(String(entry[2])))continue;
+  const key=norm(entry[0]);
+  if(!englishMeaningIndex.has(key))englishMeaningIndex.set(key,String(entry[2]));
  }
- return '';
+}
+function englishMeaning(word){
+ return englishMeaningIndex.get(norm(word))||'';
 }
 function render(node){
  const index=Number(node.dataset.dictRelations),entry=window.__zunoWordsForRelations&&window.__zunoWordsForRelations[index],word=node.dataset.dictWord||(entry?entry[0]:'');
@@ -147,15 +152,11 @@ function render(node){
 }
 function init(){
  const root=document.getElementById('dictResults');if(!root)return;
- try{window.__zunoWordsForRelations=words;}catch(_){}
+ try{window.__zunoWordsForRelations=words;buildEnglishMeaningIndex();}catch(_){}
  const refresh=(force=false)=>root.querySelectorAll('[data-dict-relations]').forEach(node=>{
   if(force||node.dataset.relationsRendered!=='1'||node.dataset.relationsLanguage!==currentLanguage())render(node);
  });
  refresh(true);
- /* The dictionary replaces its result HTML on every search. Refresh after its
-    own input handler has completed, as a second reliable path beside the observer. */
- const search=document.getElementById('dictSearch');
- if(search)search.addEventListener('input',()=>window.setTimeout(()=>refresh(true),0));
  // Observe only direct result-list replacement. Watching the full subtree
  // also observes each rendered relation panel's own innerHTML updates.
  new MutationObserver(()=>refresh()).observe(root,{childList:true});
