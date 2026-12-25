@@ -4100,15 +4100,21 @@ $('levelFilter').onchange=()=>{idx=0;renderCard()};$('categoryFilter').onchange=
 const globalInput=$('globalWordSearch'),globalButton=$('globalSearchButton'),globalClear=$('globalSearchClear'),globalForm=$('globalSearchForm'),globalSuggestions=$('globalSearchSuggestions');
 function runGlobalSearchNow(value,translateExternal=false,selectedWord=null){
  const q=String(value||'').trim();if(!q){globalInput?.focus();return;}
- const dictInput=$('dictSearch');if(!dictInput)return;
+ const dictInput=$('dictSearch'),host=$('dictResults');if(!dictInput||!host)return;
  dictInput.value=q;
  if(globalSuggestions){globalSuggestions.classList.add('hidden');globalSuggestions.innerHTML='';}
- // Toolbar search stays inside Zuno. Never open an external translator here:
- // popup blocking previously redirected the entire app away from the dictionary.
- page('dictionary',selectedWord?'skip-search':'full');
+ // Route internally without invoking the heavier general dictionary renderer.
+ page('dictionary','skip-search');
  if(selectedWord&&Array.isArray(selectedWord)){
-  const host=$('dictResults');
-  if(host){host.innerHTML='<div class="grid2">'+dictEntry(selectedWord)+'</div>';host._suggestions=[];}
+  host.innerHTML='<div class="grid2">'+dictEntry(selectedWord)+'</div>';host._suggestions=[];
+ }else{
+  const n=normalizeWord(q),exact=[],partial=[];
+  for(const entry of dictionarySearchIndex){
+   if(entry.bare===n||entry.german===n||entry.fa===n||entry.en===n){exact.push(entry.w);if(exact.length===8)break;continue;}
+   if(entry.bare.includes(n)||entry.fa.includes(n)||entry.en.includes(n)||entry.pron.includes(n)||entry.example.includes(n)||entry.exampleFa.includes(n)){partial.push(entry.w);if(partial.length===8)break;}
+  }
+  const found=exact.length?exact:partial;host._suggestions=found;
+  host.innerHTML=found.length?'<div class="grid2">'+found.map(w=>'<article class="result"><strong dir="ltr">'+esc(w[0])+'</strong><div class="meaning">'+esc(lang==='de'?(w[7]||w[1]):lang==='en'?(w[2]||w[1]):w[1])+'</div><small>تلفظ: '+esc(w[3]||'—')+' · آرتیکل: '+esc(w[4]||'—')+'</small></article>').join('')+'</div>':'<div class="empty">واژه‌ای پیدا نشد. املای واژه را بررسی کن.</div>';
  }
  dictInput.blur();
 }
@@ -4442,7 +4448,7 @@ $('alphabetLetters').innerHTML=alphabetItems.map(x=>'<div class="letter-tile"><b
 $('letterPairs').innerHTML=pairItems.map(x=>'<div class="pair-tile"><div class="row"><b>'+esc(x[0])+'</b><button class="btn small" type="button" data-pair-say="'+esc(x[2])+'">🔊 شنیدن</button></div><p>'+esc(x[1])+'</p><small dir="ltr">'+esc(x[2])+'</small></div>').join('');
 setupTranslateTabs();setupCardCategories();if(prefs.theme)setTheme(prefs.theme);else setTheme('dark');$('languageSelect').value=lang;$('settingsLanguage').value=lang;$('interfaceLanguage').value=uiLang;counts();renderCard();renderGrammar();applyInterfaceLanguage();
 window.__zunoMainHandlersReady=true;
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=206').catch(()=>{}));
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=207').catch(()=>{}));
 </script>
 <script>
 (function(){
