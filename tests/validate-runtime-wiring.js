@@ -15,6 +15,8 @@ const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g
   .filter(source => source.trim());
 
 assert.ok(inlineScripts.length >= 2, 'The main app and startup script must be present');
+const printableExport = inlineScripts.find(source => source.includes('const html=\'<!doctype html>'));
+assert.ok(printableExport && printableExport.includes('<\\/script>'), 'Printable flashcard HTML must escape its closing script tag so it cannot terminate the parent inline script');
 for (const [index, source] of inlineScripts.entries()) {
   new vm.Script(source, { filename: 'index.html:inline-script-' + (index + 1) });
 }
