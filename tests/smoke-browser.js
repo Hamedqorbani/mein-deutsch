@@ -39,11 +39,6 @@ const { chromium } = require('playwright');
 
     step('verify dictionary search');
     await page.locator('.nav button[data-page="dictionary"]').click();
-    const dictionaryTab = page.locator('.translate-tab[data-translate-tab="dictionary"]');
-    // Re-select the tab even when its active marker is already set: the
-    // selected marker and the panel visibility can briefly drift during
-    // page navigation or startup hydration.
-    await dictionaryTab.click();
     try {
       await page.locator('#dictPanel').waitFor({ state: 'visible', timeout: 8000 });
       await page.locator('#dictSearch').waitFor({ state: 'visible', timeout: 8000 });
