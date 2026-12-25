@@ -30,6 +30,7 @@
   }
 
   function addGrammar() {
+    if (typeof grammar === 'undefined' || !Array.isArray(grammar)) return;
     const page = $('page-grammar');
     if (!page || $('zunoA1GrammarPlus')) return;
     const cards = grammar.map((g,i)=>'<details class="result" style="margin:8px 0"><summary><b>'+(i+1)+'. '+esc(g[0])+'</b></summary><p>'+esc(g[1])+'</p><p dir="ltr">'+esc(g[2])+'</p><p class="muted tiny">'+esc(g[3])+'</p><button type="button" class="btn small" data-grammar-say="'+i+'">🔊 شنیدن مثال</button></details>').join('');
@@ -38,6 +39,7 @@
   }
 
   function addDialogues() {
+    if (typeof dialogues === 'undefined' || !Array.isArray(dialogues)) return;
     const page = $('page-stories');
     if (!page || $('zunoA1Dialogues')) return;
     const html = '<div class="panel" id="zunoA1Dialogues"><div class="row between"><div><h3 class="section-title">مکالمه‌های کاربردی A1</h3><p class="muted tiny">۸ موقعیت واقعی؛ گوش کن، متن را بخوان و تکرار کن.</p><small class="muted tiny">مکمل تألیفی A1 · بدون تطبیق صفحه‌ای با کتاب</small></div><span class="chip">۸ مکالمه</span></div><select id="zunoDialogueSelect" style="width:100%">'+dialogues.map((d,i)=>'<option value="'+i+'">'+(i+1)+'. '+esc(d[0])+'</option>').join('')+'</select><div id="zunoDialogueText" class="result" style="margin-top:12px"></div><div class="row"><button class="btn primary" id="zunoDialoguePlay">🔊 پخش مکالمه</button><button class="btn" id="zunoDialogueSlow">🐢 آهسته</button></div></div>';
@@ -48,6 +50,7 @@
   }
 
   function addFinalExam() {
+    if (typeof exam === 'undefined' || !Array.isArray(exam)) return;
     const page = $('page-book-exercises');
     if (!page || $('zunoA1FinalExam')) return;
     const html = '<div class="panel" id="zunoA1FinalExam"><div class="row between"><div><h3 class="section-title">آزمون جامع پایان A1</h3><p class="muted tiny">۳۰ سؤال از گرامر، واژگان، فعل‌ها، جمله‌سازی و زمان گذشته</p><small class="muted tiny">مکمل تألیفی A1 · بدون تطبیق صفحه‌ای با کتاب</small></div><span class="chip">۳۰ امتیاز</span></div><div id="zunoExamQuestions"></div><div class="row" style="margin-top:12px"><button class="btn primary" id="zunoExamCheck">تصحیح آزمون</button><button class="btn" id="zunoExamReset">شروع دوباره</button></div><div id="zunoExamResult" class="exercise-feedback" aria-live="polite" style="margin-top:12px">پاسخ‌ها را انتخاب کن و آزمون را تصحیح کن.</div></div>';
