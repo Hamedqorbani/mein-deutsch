@@ -3417,6 +3417,7 @@ function applyInterfaceLanguage(){
  document.documentElement.dir=uiLang==='fa'?'rtl':'ltr';
  document.body.dataset.uiLanguage=uiLang;
  applyInterfaceLanguageToRoot(document.body,ix);
+ applyDynamicTextDirection();
  }finally{applyInterfaceLanguage._running=false;uiObserver.takeRecords();}
 }
 let uiObserverFrame=0;
