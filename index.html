@@ -3621,13 +3621,15 @@ function searchDict(fullResults=false){
  if(!host)return;
  if(!n){host.innerHTML='<div class="empty">برای دیدن معنی و مثال‌ها، یک واژه را جستجو کن.</div>';return}
  const article=n.match(/^(der|die|das)\s+/),bare=n.replace(/^(der|die|das)\s+/,'');
- const exact=dictionarySearchIndex.filter(entry=>
-  ((entry.bare===bare&&(!article||entry.w[4]===article[1]))||entry.fa===n||entry.en===n)
- ).slice(0,10).map(entry=>entry.w);
+ const exact=[];
+ for(const entry of dictionarySearchIndex){
+  if((entry.bare===bare&&(!article||entry.w[4]===article[1]))||entry.fa===n||entry.en===n){exact.push(entry.w);if(exact.length===10)break;}
+ }
  if(exact.length){host.innerHTML='<div class="grid2">'+exact.map(dictEntry).join('')+'</div>';return}
- const matched=dictionarySearchIndex.filter(entry=>
-  entry.bare.includes(bare)||entry.fa.includes(n)||entry.en.includes(n)||entry.pron.includes(n)||entry.example.includes(n)||entry.exampleFa.includes(n)
- ).slice(0,8).map(entry=>entry.w);
+ const matched=[];
+ for(const entry of dictionarySearchIndex){
+  if(entry.bare.includes(bare)||entry.fa.includes(n)||entry.en.includes(n)||entry.pron.includes(n)||entry.example.includes(n)||entry.exampleFa.includes(n)){matched.push(entry.w);if(matched.length===8)break;}
+ }
  if(fullResults){
   host._suggestions=matched;
   host.innerHTML=matched.length?'<div class="grid2">'+matched.map(w=>'<article class="result"><strong dir="ltr">'+esc(w[0])+'</strong><div class="meaning">'+esc(lang==='de'?(w[7]||w[1]):lang==='en'?(w[2]||w[1]):w[1])+'</div><small>تلفظ: '+esc(w[3]||'—')+' · آرتیکل: '+esc(w[4]||'—')+' · جمع: <span class="plural" dir="ltr">'+esc(pluralForWord(w))+'</span></small>'+articleTypesHTML(w,true)+(w[7]?'<div class="dict-examples"><b dir="ltr">'+esc(w[7])+'</b>'+(w[8]?'<div>'+esc(w[8])+'</div>':'')+'</div>':'')+'</article>').join('')+'</div>':'<div class="empty">واژه‌ای پیدا نشد. املای واژه را بررسی کن.</div>';
@@ -4114,7 +4116,7 @@ function renderGlobalSuggestions(){
  if(!globalInput||!globalSuggestions)return;
  const q=globalInput.value.trim();
  if(!q){globalSuggestions.classList.add('hidden');globalSuggestions.innerHTML='';return;}
- const nq=normalizeWord(q);const matches=dictionarySearchIndex.filter(entry=>[entry.german,entry.fa,entry.en,entry.pron,entry.example,entry.exampleFa].some(v=>v.includes(nq))).slice(0,8).map(entry=>entry.w);
+ const nq=normalizeWord(q),matches=[];for(const entry of dictionarySearchIndex){if([entry.german,entry.fa,entry.en,entry.pron,entry.example,entry.exampleFa].some(v=>v.includes(nq))){matches.push(entry.w);if(matches.length===8)break;}}
  globalSuggestions._matches=matches;
  globalSuggestions.innerHTML=matches.length?matches.map((w,i)=>'<button type="button" class="global-suggestion" role="option" data-global-index="'+i+'"><strong>'+esc(w[0])+'</strong><small>'+esc(w[1])+'</small></button>').join(''):'<div class="global-suggestion"><small>پیشنهادی پیدا نشد؛ برای جستجوی کامل Enter بزن.</small></div>';
  globalSuggestions.classList.remove('hidden');
@@ -4440,7 +4442,7 @@ $('alphabetLetters').innerHTML=alphabetItems.map(x=>'<div class="letter-tile"><b
 $('letterPairs').innerHTML=pairItems.map(x=>'<div class="pair-tile"><div class="row"><b>'+esc(x[0])+'</b><button class="btn small" type="button" data-pair-say="'+esc(x[2])+'">🔊 شنیدن</button></div><p>'+esc(x[1])+'</p><small dir="ltr">'+esc(x[2])+'</small></div>').join('');
 setupTranslateTabs();setupCardCategories();if(prefs.theme)setTheme(prefs.theme);else setTheme('dark');$('languageSelect').value=lang;$('settingsLanguage').value=lang;$('interfaceLanguage').value=uiLang;counts();renderCard();renderGrammar();applyInterfaceLanguage();
 window.__zunoMainHandlersReady=true;
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=204').catch(()=>{}));
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=205').catch(()=>{}));
 </script>
 <script>
 (function(){
