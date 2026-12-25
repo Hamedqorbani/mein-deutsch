@@ -5,6 +5,10 @@ const { chromium } = require('playwright');
 (async () => {
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage();
+  await page.addInitScript(() => {
+    localStorage.setItem('md_ui_language_chosen', '1');
+    localStorage.setItem('md_prefs', JSON.stringify({ uiLang: 'fa' }));
+  });
   page.setDefaultTimeout(8000);
   page.setDefaultNavigationTimeout(20000);
   const pageErrors = [];
@@ -17,6 +21,7 @@ const { chromium } = require('playwright');
     step('open deployed app');
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 20000 });
     await page.waitForFunction(() => window.__zunoMainHandlersReady === true, { timeout: 12000 });
+    await page.waitForFunction(() => !document.getElementById('meinSplash'), { timeout: 8000 });
 
     step('verify core startup');
     const startup = await page.evaluate(() => ({
