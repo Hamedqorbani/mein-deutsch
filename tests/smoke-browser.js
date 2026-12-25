@@ -64,6 +64,17 @@ const { chromium } = require('playwright');
     await page.waitForFunction(() => !document.querySelector('#page-grammar').classList.contains('hidden'), { timeout: 8000 });
     assert.ok(await page.locator('#grammarSelect option').count() > 10, 'Grammar selector is empty');
 
+    step('verify dictionary tab exact and partial search');
+    await page.locator('.nav button[data-page="dictionary"]').click();
+    await page.locator('#dictSearch').fill('Haus');
+    await page.waitForFunction(() => document.querySelector('#dictResults').textContent.includes('Haus'), { timeout: 8000 });
+    assert.ok(await page.locator('#dictResults .dict-examples').count() > 0, 'Dictionary exact search must render the full dictionary record');
+    await page.locator('#dictSearch').fill('Wohn');
+    await page.locator('#dictResults [data-dict-suggestion]').first().waitFor({ state: 'visible', timeout: 8000 });
+    await page.locator('#dictResults [data-dict-suggestion]').first().click();
+    await page.waitForFunction(() => document.querySelector('#dictResults').textContent.includes('Wohnung'), { timeout: 8000 });
+    assert.ok(await page.locator('#dictResults .dict-examples').count() > 0, 'Selecting a partial dictionary result must render examples and full details');
+
     step('verify global word search button and full results');
     await page.locator('#globalWordSearch').fill('Haus');
     await page.locator('#globalSearchButton').click();
