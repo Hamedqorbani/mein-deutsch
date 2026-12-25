@@ -74,7 +74,7 @@ assert.ok(main.includes('const grammarLessons=[') && main.includes('function ren
 assert.ok(/function searchDict\(/.test(main) && main.includes('function conj()'), 'Dictionary and conjugation engines must exist');
 assert.ok(main.includes("searchDict(searchMode==='full')"), 'Dictionary full-search mode must remain available');
 const selectedSearchHandler = main.slice(main.indexOf('function runGlobalSearchNow('), main.indexOf('function renderGlobalSuggestions()'));
-assert.ok(selectedSearchHandler.includes("selectedWord") && selectedSearchHandler.includes("dictEntry(selectedWord)") && selectedSearchHandler.includes("page('dictionary',selectedWord?'skip-search':'full')"), 'Selected global suggestions must render their exact dictionary record without a second full-index search');
+assert.ok(selectedSearchHandler.includes("selectedWord") && selectedSearchHandler.includes("dictEntry(selectedWord)") && selectedSearchHandler.includes("page('dictionary','skip-search')"), 'Selected global suggestions must render their exact dictionary record without a second full-index search');
 assert.ok(main.includes("globalSuggestions._matches?.[Number(btn.dataset.globalIndex)]") && main.includes("runGlobalSearchNow(w[0],false,w)"), 'Global suggestion selection must pass the selected record to the direct renderer');
 assert.ok(main.includes("globalButton?.addEventListener('click',()=>runGlobalSearchNow(globalInput?.value))"), 'Toolbar search must use the internal dictionary path');
 const globalSearchHandler = main.slice(main.indexOf('function runGlobalSearchNow('), main.indexOf('function renderGlobalSuggestions()'));
