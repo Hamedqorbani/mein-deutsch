@@ -3364,12 +3364,42 @@ function applyUiTextNode(node,ix){
  if(node.nodeValue!==rendered)node.nodeValue=rendered;
  node.__faRendered=rendered;
 }
-function applyDynamicTextDirection(){
+function applyDynamicTextDirection(root=document){
  const selector='p,span,small,b,strong,label,button,option,th,td,summary,h1,h2,h3,h4';
- document.querySelectorAll(selector).forEach(el=>{
+ const elements=[];
+ if(root.nodeType===1&&root.matches?.(selector))elements.push(root);
+ if(root.querySelectorAll)elements.push(...root.querySelectorAll(selector));
+ elements.forEach(el=>{
   if(el.hasAttribute('dir'))return;
   if(/[\u0600-\u06FF]/.test(el.textContent||''))el.setAttribute('dir','auto');
  });
+}
+function applyInterfaceLanguageToRoot(root,ix){
+ if(!root)return;
+ if(root.nodeType===3){
+  if(!root.parentElement||root.parentElement.closest('script,style,noscript,template'))return;
+  applyUiTextNode(root,ix);
+ }else if(root.nodeType===1||root.nodeType===9||root.nodeType===11){
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(node){return node.parentElement&&node.parentElement.closest('script,style,noscript,template')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}});
+  let node;while(node=walker.nextNode())applyUiTextNode(node,ix);
+ }
+ const attrs=['placeholder','title','aria-label'];
+ const selector='input,textarea,button,select,[title],[aria-label]';
+ const elements=[];
+ if(root.nodeType===1&&root.matches?.(selector))elements.push(root);
+ if(root.querySelectorAll)elements.push(...root.querySelectorAll(selector));
+ elements.forEach(el=>{
+  attrs.forEach(attr=>{
+   if(!el.hasAttribute(attr))return;
+   const key='uiOriginal'+attr.replace(/-([a-z])/g,(_,c)=>c.toUpperCase());
+   if(!el.dataset[key])el.dataset[key]=el.getAttribute(attr);
+   const original=el.dataset[key];
+   const rendered=ix<0?original:translateUiText(original,ix);
+   if(el.getAttribute(attr)!==rendered)el.setAttribute(attr,rendered);
+  });
+  if(/^(INPUT|TEXTAREA)$/.test(el.tagName)&&!el.hasAttribute('dir')&&(!el.type||el.type==='text'||el.type==='search'))el.setAttribute('dir','auto');
+ });
+ applyDynamicTextDirection(root);
 }
 function applyInterfaceLanguage(){
  if(applyInterfaceLanguage._running)return;
@@ -3379,24 +3409,25 @@ function applyInterfaceLanguage(){
  document.documentElement.lang=uiLang;
  document.documentElement.dir=uiLang==='fa'?'rtl':'ltr';
  document.body.dataset.uiLanguage=uiLang;
- const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(node){return node.parentElement&&node.parentElement.closest('script,style,noscript,template')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}});
- let node;
- while(node=walker.nextNode())applyUiTextNode(node,ix);
- const attrs=['placeholder','title','aria-label'];
- document.querySelectorAll('input,textarea,button,select,[title],[aria-label]').forEach(el=>{
-  attrs.forEach(attr=>{
-   if(!el.hasAttribute(attr))return;
-   const key='uiOriginal'+attr.replace(/-([a-z])/g,(_,c)=>c.toUpperCase());
-   if(!el.dataset[key])el.dataset[key]=el.getAttribute(attr);
-   const original=el.dataset[key];
-   el.setAttribute(attr,ix<0?original:translateUiText(original,ix));
-  });
- });
- document.querySelectorAll('input:not([dir]):not([type]),input[type="text"]:not([dir]),input[type="search"]:not([dir]),textarea:not([dir])').forEach(el=>el.setAttribute('dir','auto'));
- applyDynamicTextDirection();
+ applyInterfaceLanguageToRoot(document.body,ix);
  }finally{applyInterfaceLanguage._running=false;uiObserver.takeRecords();}
 }
-const uiObserver=new MutationObserver(()=>applyInterfaceLanguage());
+let uiObserverFrame=0;
+const uiObserver=new MutationObserver(records=>{
+ const changed=new Set();
+ records.forEach(record=>{
+  if(record.type==='characterData')changed.add(record.target);
+  else record.addedNodes.forEach(node=>{if(node.nodeType===1||node.nodeType===3)changed.add(node);});
+ });
+ if(!changed.size||uiObserverFrame)return;
+ uiObserverFrame=requestAnimationFrame(()=>{
+  uiObserverFrame=0;
+  if(applyInterfaceLanguage._running)return;
+  const ix=uiLang==='de'?0:uiLang==='en'?1:-1;
+  changed.forEach(root=>applyInterfaceLanguageToRoot(root,ix));
+  uiObserver.takeRecords();
+ });
+});
 uiObserver.observe(document.body,{childList:true,subtree:true,characterData:true});
 
 function save(){localStorage.setItem('md_known',JSON.stringify([...known]));localStorage.setItem('md_prefs',JSON.stringify(prefs));}
