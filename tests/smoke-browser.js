@@ -74,6 +74,13 @@ const { chromium } = require('playwright');
       console.error('[smoke] dictionary visibility diagnostics: ' + JSON.stringify(visibility));
       throw error;
     }
+    const dictionaryState = await page.evaluate(() => {
+      const input = document.querySelector('#dictSearch');
+      const panel = document.querySelector('#dictPanel');
+      const style = input ? getComputedStyle(input) : null;
+      return { panelClass: panel?.className, inputClass: input?.className, disabled: input?.disabled, readOnly: input?.readOnly, display: style?.display, visibility: style?.visibility, rect: input ? (() => { const r = input.getBoundingClientRect(); return { width: r.width, height: r.height }; })() : null, activePage: [...document.querySelectorAll('.page')].find(x => !x.classList.contains('hidden'))?.id };
+    });
+    console.log('[smoke] dictionary state: ' + JSON.stringify(dictionaryState));
     await page.locator('#dictSearch').fill('Apfel');
     await page.waitForFunction(() => document.querySelector('#dictResults').textContent.includes('Apfel'), { timeout: 8000 });
     assert.match(await page.locator('#dictResults').innerText(), /سیب|Apfel/i);
