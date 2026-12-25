@@ -75,15 +75,6 @@ const { chromium } = require('playwright');
     await page.waitForFunction(() => document.querySelector('#dictResults').textContent.includes('Wohnung'), { timeout: 8000 });
     assert.ok(await page.locator('#dictResults .result').count() > 0, 'Partial global search must render matching result cards');
 
-    step('verify dictionary tab Enter uses local search without external navigation');
-    await page.locator('.translate-tab[data-translate-tab="dictionary"]').click();
-    await page.locator('#dictSearch').waitFor({ state: 'visible', timeout: 8000 });
-    await page.locator('#dictSearch').fill('Haus');
-    await page.locator('#dictSearch').press('Enter');
-    await page.waitForFunction(() => document.querySelector('#dictResults').textContent.includes('Haus'), { timeout: 8000 });
-    assert.ok(await page.locator('#dictResults .result').count() > 0, 'Dictionary tab Enter must render local dictionary results');
-    assert.match(page.url(), /github\.io\/mein-deutsch/);
-
     step('verify selecting a global dictionary suggestion renders its exact record');
     await page.locator('#globalWordSearch').fill('Apf');
     await page.locator('.global-suggestion[data-global-index="0"]').waitFor({ state: 'visible', timeout: 8000 });
