@@ -3425,16 +3425,17 @@ function applyInterfaceLanguage(){
  }finally{applyInterfaceLanguage._running=false;uiObserver.takeRecords();}
 }
 let uiObserverFrame=0;
+const uiChangedRoots=new Set();
 const uiObserver=new MutationObserver(records=>{
- const changed=new Set();
  records.forEach(record=>{
-  if(record.type==='characterData')changed.add(record.target);
-  else record.addedNodes.forEach(node=>{if(node.nodeType===1||node.nodeType===3)changed.add(node);});
+  if(record.type==='characterData')uiChangedRoots.add(record.target);
+  else record.addedNodes.forEach(node=>{if(node.nodeType===1||node.nodeType===3)uiChangedRoots.add(node);});
  });
- if(!changed.size||uiObserverFrame)return;
+ if(!uiChangedRoots.size||uiObserverFrame)return;
  uiObserverFrame=requestAnimationFrame(()=>{
   uiObserverFrame=0;
-  if(applyInterfaceLanguage._running)return;
+  if(applyInterfaceLanguage._running){uiChangedRoots.clear();return;}
+  const changed=[...uiChangedRoots];uiChangedRoots.clear();
   const ix=uiLang==='de'?0:uiLang==='en'?1:-1;
   changed.forEach(root=>applyInterfaceLanguageToRoot(root,ix));
   uiObserver.takeRecords();
