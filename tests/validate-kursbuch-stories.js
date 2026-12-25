@@ -1,5 +1,6 @@
 const fs=require('node:fs');
 const assert=require('node:assert/strict');
+const {execFileSync}=require('node:child_process');
 const html=fs.readFileSync('index.html','utf8');
 const sw=fs.readFileSync('sw.js','utf8');
 const stories=fs.readFileSync('zuno-kursbuch-stories.js','utf8');
