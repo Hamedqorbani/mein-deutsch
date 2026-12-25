@@ -33,6 +33,8 @@ jobs:
         run: node tests/validate-dictionary-relations.js
       - name: Validate A1 vocabulary lesson filtering
         run: node tests/validate-a1-vocabulary-filter.js
+      - name: Validate Starten Wir coursebook reading companions
+        run: node tests/validate-kursbuch-stories.js
       - name: Validate offline app asset precache
         run: node tests/validate-pwa-precache.js
       - name: Validate runtime script syntax and core wiring
