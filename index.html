@@ -4098,24 +4098,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMainMenu(false)})
 $('levelFilter').onchange=()=>{idx=0;renderCard()};$('categoryFilter').onchange=()=>{idx=0;renderCard()};$('cardSearch').oninput=()=>{idx=0;renderCard()};$('prevCard').onclick=()=>{if(!filtered.length)return;idx=(idx-1+filtered.length)%filtered.length;renderCard()};$('nextCard').onclick=()=>{if(!filtered.length)return;idx=(idx+1)%filtered.length;renderCard()};$('knownCard').onclick=()=>{if(!filtered.length)return;known.add(filtered[idx][0]);save();counts();idx=(idx+1)%filtered.length;renderCard()};$('unknownCard').onclick=()=>{if(!filtered.length)return;idx=(idx+1)%filtered.length;renderCard()};$('speakCard').onclick=()=>{if(filtered.length)say(filtered[idx][0])};
 
 const globalInput=$('globalWordSearch'),globalButton=$('globalSearchButton'),globalClear=$('globalSearchClear'),globalForm=$('globalSearchForm'),globalSuggestions=$('globalSearchSuggestions');
-function runGlobalSearchNow(value,translateExternal=false,selectedWord=null){
+function runGlobalSearchNow(value){
  const q=String(value||'').trim();if(!q){globalInput?.focus();return;}
- const dictInput=$('dictSearch'),host=$('dictResults');if(!dictInput||!host)return;
+ const dictInput=$('dictSearch');if(!dictInput)return;
  dictInput.value=q;
  if(globalSuggestions){globalSuggestions.classList.add('hidden');globalSuggestions.innerHTML='';}
- // Route internally without invoking the heavier general dictionary renderer.
+ // Both search fields use the same local dictionary index and renderer.
  page('dictionary','skip-search');
- if(selectedWord&&Array.isArray(selectedWord)){
-  host.innerHTML='<div class="grid2">'+dictEntry(selectedWord)+'</div>';host._suggestions=[];
- }else{
-  const n=normalizeWord(q),exact=[],partial=[];
-  for(const entry of dictionarySearchIndex){
-   if(entry.bare===n||entry.german===n||entry.fa===n||entry.en===n){exact.push(entry.w);if(exact.length===8)break;continue;}
-   if(entry.bare.includes(n)||entry.fa.includes(n)||entry.en.includes(n)||entry.pron.includes(n)||entry.example.includes(n)||entry.exampleFa.includes(n)){partial.push(entry.w);if(partial.length===8)break;}
-  }
-  const found=exact.length?exact:partial;host._suggestions=found;
-  host.innerHTML=found.length?'<div class="grid2">'+found.map(w=>'<article class="result"><strong dir="ltr">'+esc(w[0])+'</strong><div class="meaning">'+esc(lang==='de'?(w[7]||w[1]):lang==='en'?(w[2]||w[1]):w[1])+'</div><small>تلفظ: '+esc(w[3]||'—')+' · آرتیکل: '+esc(w[4]||'—')+'</small></article>').join('')+'</div>':'<div class="empty">واژه‌ای پیدا نشد. املای واژه را بررسی کن.</div>';
- }
+ searchDict(true);
  dictInput.blur();
 }
 function renderGlobalSuggestions(){
@@ -4134,7 +4124,7 @@ globalSuggestions?.addEventListener('click',e=>{const btn=e.target.closest('[dat
 globalButton?.addEventListener('click',()=>runGlobalSearchNow(globalInput?.value));
 globalForm?.addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();runGlobalSearchNow(globalInput?.value);});
 
-let dictSearchTimer=0;$('dictSearch').oninput=()=>{clearTimeout(dictSearchTimer);dictSearchTimer=setTimeout(searchDict,110)};$('dictSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const q=$('dictSearch').value.trim();if(q)openGoogleTranslate(q,'auto',/[\u0600-\u06FF]/.test(q)?'de':'fa')}});$('dictSearchClear').onclick=()=>{clearTimeout(dictSearchTimer);$('dictSearch').value='';searchDict();$('dictSearch').focus()};$('translateSentence').onclick=runSentenceTranslation;$('translateImage').onclick=runImageTranslation;$('languageSelect').onchange=e=>{lang=e.target.value;prefs.lang=lang;save();searchDict();renderCard();$('settingsLanguage').value=lang};
+let dictSearchTimer=0;$('dictSearch').oninput=()=>{clearTimeout(dictSearchTimer);dictSearchTimer=setTimeout(searchDict,110)};$('dictSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchDict(true)}});$('dictSearchClear').onclick=()=>{clearTimeout(dictSearchTimer);$('dictSearch').value='';searchDict();$('dictSearch').focus()};$('translateSentence').onclick=runSentenceTranslation;$('translateImage').onclick=runImageTranslation;$('languageSelect').onchange=e=>{lang=e.target.value;prefs.lang=lang;save();searchDict();renderCard();$('settingsLanguage').value=lang};
 $('dictResults').addEventListener('click',e=>{let s=e.target.closest('[data-speak]');if(s)say(s.dataset.speak);let a=e.target.closest('[data-add]');if(a){idx=Number(a.dataset.add);page('cards');renderCard()}let v=e.target.closest('[data-open-verb-index]');if(v){const w=words[Number(v.dataset.openVerbIndex)];if(w){page('verbs');$('verbInput').value=String(w[0]||'');$('verbMeaning').value=w[1]||'';conj();}}});
 $('dictResults').addEventListener('click',e=>{
  const suggestion=e.target.closest('[data-dict-suggestion]');
