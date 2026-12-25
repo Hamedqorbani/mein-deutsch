@@ -152,7 +152,7 @@ function render(node){
 }
 function init(){
  const root=document.getElementById('dictResults');if(!root)return;
- try{window.__zunoWordsForRelations=words;buildEnglishMeaningIndex();}catch(_){}
+ try{window.__zunoWordsForRelations=words;}catch(_){}buildEnglishMeaningIndex();
  const refresh=(force=false)=>root.querySelectorAll('[data-dict-relations]').forEach(node=>{
   if(force||node.dataset.relationsRendered!=='1'||node.dataset.relationsLanguage!==currentLanguage())render(node);
  });
