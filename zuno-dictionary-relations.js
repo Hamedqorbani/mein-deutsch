@@ -18,10 +18,10 @@ const syn=(a,fa,b,fb)=>add('synonyms',a,fa,b,fb),ant=(a,fa,b,fb)=>add('antonyms'
 ['froh','خوشحال','glücklich','شاد'],['fragen','پرسیدن','sich erkundigen','پرس‌وجو کردن'],
 ['helfen','کمک کردن','unterstützen','پشتیبانی کردن'],['wohnen','ساکن بودن','leben','زندگی کردن'],
 ['bekommen','دریافت کردن','erhalten','گرفتن'],['Freund','دوست (مرد)','Kumpel','رفیق'],
-['Freundin','دوست (زن)','Bekannte','آشنای زن'],['Ende','پایان','Schluss','تمامی'],
-['Arbeit','کار','Tätigkeit','فعالیت شغلی'],['Essen','غذا','Mahlzeit','وعدهٔ غذایی'],
+['Ende','پایان','Schluss','تمامی'],
+['Arbeit','کار','Tätigkeit','فعالیت شغلی'],
 ['Auto','ماشین','Pkw','خودروی سواری'],['Wohnung','آپارتمان','Apartment','واحد مسکونی'],
-['Zimmer','اتاق','Raum','فضا / اتاق'],['Lehrer','معلم مرد','Dozent','مدرس'],
+['Zimmer','اتاق','Raum','فضا / اتاق'],
 ['Lehrerin','معلم زن','Dozentin','مدرس زن']
 ].forEach(x=>syn(...x));
 [
@@ -47,8 +47,8 @@ const syn=(a,fa,b,fb)=>add('synonyms',a,fa,b,fb),ant=(a,fa,b,fb)=>add('antonyms'
 
 /* Additional relations for the expanded everyday vocabulary */
 [
-['lernen','یاد گرفتن','studieren','درس خواندن'],
-['arbeiten','کار کردن','jobben','کار پاره‌وقت کردن'],
+
+
 ['reden','حرف زدن','sprechen','صحبت کردن'],
 ['erzählen','تعریف کردن','berichten','گزارش دادن'],
 ['kaufen','خریدن','erwerben','تهیه کردن'],
@@ -73,8 +73,8 @@ const syn=(a,fa,b,fb)=>add('synonyms',a,fa,b,fb),ant=(a,fa,b,fb)=>add('antonyms'
 ['traurig','غمگین','betrübt','اندوهگین'],
 ['beginnen','شروع کردن','anfangen','آغاز کردن'],
 ['enden','تمام شدن','aufhören','متوقف شدن'],
-['mitbringen','همراه آوردن','bringen','آوردن'],
-['anrufen','تماس گرفتن','telefonieren','تلفنی صحبت کردن'],
+
+
 ['aufräumen','مرتب کردن','ordnen','سامان دادن'],
 ['aufwachen','بیدار شدن','wach werden','از خواب بیدار شدن']
 ].forEach(x=>syn(...x));
@@ -109,6 +109,50 @@ const syn=(a,fa,b,fb)=>add('synonyms',a,fa,b,fb),ant=(a,fa,b,fb)=>add('antonyms'
 ['lachen','خندیدن','weinen','گریه کردن'],
 ['lieben','دوست داشتن','hassen','متنفر بودن'],
 ['aufwachen','بیدار شدن','einschlafen','به خواب رفتن']
+].forEach(x=>ant(...x));
+
+
+/* Curated A1 expansion: common, context-appropriate word relations. */
+[
+ ['toll','عالی','super','فوق‌العاده'],
+ ['prima','عالی','toll','عالی'],
+ ['lecker','خوشمزه','köstlich','بسیار خوشمزه'],
+ ['kaputt','خراب','defekt','معیوب'],
+ ['benutzen','استفاده کردن','verwenden','به‌کار بردن'],
+ ['brauchen','نیاز داشتن','benötigen','احتیاج داشتن'],
+ ['bekommen','دریافت کردن','kriegen','گرفتن (محاوره‌ای)'],
+ ['gucken','نگاه کردن','schauen','تماشا کردن'],
+ ['anschauen','تماشا کردن','ansehen','نگاه کردن'],
+ ['korrekt','درست','richtig','صحیح'],
+ ['unrichtig','نادرست','falsch','غلط'],
+ ['preiswert','مقرون‌به‌صرفه','günstig','مناسب از نظر قیمت'],
+ ['daheim','در خانه','zu Hause','در منزل'],
+ ['Anfang','آغاز','Beginn','شروع'],
+ ['Schluss','پایان','Ende','انتها'],
+ ['Rad','دوچرخه','Fahrrad','دوچرخه'],
+ ['Handy','موبایل','Mobiltelefon','تلفن همراه'],
+ ['Hilfe','کمک','Unterstützung','پشتیبانی'],
+ ['Ferien','تعطیلات','Urlaub','مرخصی؛ تعطیلات']
+].forEach(x=>syn(...x));
+[
+ ['günstig','ارزان؛ مناسب','teuer','گران'],
+ ['böse','بدجنس؛ عصبانی','lieb','مهربان'],
+ ['wach','بیدار','schläfrig','خواب‌آلود'],
+ ['tief','عمیق؛ گود','flach','کم‌عمق؛ صاف'],
+ ['draußen','بیرون','drinnen','داخل'],
+ ['vorne','جلو','hinten','عقب'],
+ ['vorher','قبل از آن','nachher','بعد از آن'],
+ ['abfahren','حرکت کردن (وسیله نقلیه)','ankommen','رسیدن'],
+ ['ausziehen','درآوردن لباس','anziehen','پوشیدن لباس'],
+ ['zumachen','بستن','aufmachen','باز کردن'],
+ ['einpacken','بسته‌بندی کردن','auspacken','از بسته بیرون آوردن'],
+ ['einschalten','روشن کردن','ausschalten','خاموش کردن'],
+ ['einladen','دعوت کردن','ausladen','بار را خالی کردن'],
+ ['sitzen','نشسته بودن','stehen','ایستاده بودن'],
+ ['antworten','پاسخ دادن','fragen','پرسیدن'],
+ ['vergessen','فراموش کردن','sich erinnern','به یاد آوردن'],
+ ['verlieren','گم کردن؛ باختن','finden','پیدا کردن'],
+ ['schenken','هدیه دادن','bekommen','هدیه گرفتن؛ دریافت کردن']
 ].forEach(x=>ant(...x));
 
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
