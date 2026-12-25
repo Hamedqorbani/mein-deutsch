@@ -9,7 +9,7 @@ assert.match(html,/sw\.js\?v=209/,'app must request the current service worker')
 assert.match(sw,/zuno-v209/,'service worker cache version must be refreshed');
 assert.match(sw,/\.\/zuno-kursbuch-stories\.js\?v=1/,'coursebook readings script must be precached');
 assert.match(stories,/#page-stories \.panel/,'reading companions must render inside the Stories tab');
-for(const title of ['Valentina und ihre Freunde','Frühstück international','Couchsurfing in Berlin','Rund um die Uhr','Das perfekte Wochenende in Berlin','Unter Freunden','Deutsch ist cool']){
+for(const title of ['Valentina und ihre Freunde','Frühstück international','Couchsurfing in Berlin','Rund um die Uhr','Ein Wochenende in Berlin','Unter Freunden','Deutsch ist cool']){
   assert.ok(stories.includes(title),`missing coursebook reading: ${title}`);
 }
 assert.match(stories,/بازنویسی آموزشی/,'coursebook readings must be clearly labelled as educational paraphrases');
