@@ -4098,14 +4098,23 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMainMenu(false)})
 $('levelFilter').onchange=()=>{idx=0;renderCard()};$('categoryFilter').onchange=()=>{idx=0;renderCard()};$('cardSearch').oninput=()=>{idx=0;renderCard()};$('prevCard').onclick=()=>{if(!filtered.length)return;idx=(idx-1+filtered.length)%filtered.length;renderCard()};$('nextCard').onclick=()=>{if(!filtered.length)return;idx=(idx+1)%filtered.length;renderCard()};$('knownCard').onclick=()=>{if(!filtered.length)return;known.add(filtered[idx][0]);save();counts();idx=(idx+1)%filtered.length;renderCard()};$('unknownCard').onclick=()=>{if(!filtered.length)return;idx=(idx+1)%filtered.length;renderCard()};$('speakCard').onclick=()=>{if(filtered.length)say(filtered[idx][0])};
 
 const globalInput=$('globalWordSearch'),globalButton=$('globalSearchButton'),globalClear=$('globalSearchClear'),globalForm=$('globalSearchForm'),globalSuggestions=$('globalSearchSuggestions');
-function runGlobalSearchNow(value){
+function runGlobalSearchNow(value,translateExternal=false,selectedWord=null){
  const q=String(value||'').trim();if(!q){globalInput?.focus();return;}
- const dictInput=$('dictSearch');if(!dictInput)return;
+ const dictInput=$('dictSearch'),host=$('dictResults');if(!dictInput||!host)return;
  dictInput.value=q;
  if(globalSuggestions){globalSuggestions.classList.add('hidden');globalSuggestions.innerHTML='';}
- // Both search fields use the same local dictionary index and renderer.
  page('dictionary','skip-search');
- searchDict(true);
+ if(selectedWord&&Array.isArray(selectedWord)){
+  host.innerHTML='<div class="grid2">'+dictEntry(selectedWord)+'</div>';host._suggestions=[];
+ }else{
+  const n=normalizeWord(q),exact=[],partial=[];
+  for(const entry of dictionarySearchIndex){
+   if(entry.bare===n||entry.german===n||entry.fa===n||entry.en===n){exact.push(entry.w);if(exact.length===8)break;continue;}
+   if(entry.bare.includes(n)||entry.fa.includes(n)||entry.en.includes(n)||entry.pron.includes(n)||entry.example.includes(n)||entry.exampleFa.includes(n)){partial.push(entry.w);if(partial.length===8)break;}
+  }
+  const found=exact.length?exact:partial;host._suggestions=found;
+  host.innerHTML=found.length?'<div class="grid2">'+found.map(w=>'<article class="result"><strong dir="ltr">'+esc(w[0])+'</strong><div class="meaning">'+esc(lang==='de'?(w[7]||w[1]):lang==='en'?(w[2]||w[1]):w[1])+'</div><small>تلفظ: '+esc(w[3]||'—')+' · آرتیکل: '+esc(w[4]||'—')+'</small></article>').join('')+'</div>':'<div class="empty">واژه‌ای پیدا نشد. املای واژه را بررسی کن.</div>';
+ }
  dictInput.blur();
 }
 function renderGlobalSuggestions(){
