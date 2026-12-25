@@ -3404,8 +3404,12 @@ function applyInterfaceLanguageToRoot(root,ix){
    const rendered=ix<0?original:translateUiText(original,ix);
    if(el.getAttribute(attr)!==rendered)el.setAttribute(attr,rendered);
   });
-  if(/^(INPUT|TEXTAREA)$/.test(el.tagName)&&!el.hasAttribute('dir')&&(!el.type||el.type==='text'||el.type==='search'))el.setAttribute('dir','auto');
  });
+ const textInputSelector='input:not([dir]):not([type]),input[type="text"]:not([dir]),input[type="search"]:not([dir]),textarea:not([dir])';
+ const textInputs=[];
+ if(root.nodeType===1&&root.matches?.(textInputSelector))textInputs.push(root);
+ if(root.querySelectorAll)textInputs.push(...root.querySelectorAll(textInputSelector));
+ textInputs.forEach(el=>el.setAttribute('dir','auto'));
  applyDynamicTextDirectionWithin(root);
 }
 function applyInterfaceLanguage(){
