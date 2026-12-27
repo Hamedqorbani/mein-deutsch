@@ -3492,7 +3492,7 @@ function articleFormsForWord(w){
 }
 function articleTypesHTML(w,compact){
  const data=articleFormsForWord(w);if(!data)return '';
- const labels={'معرفه':['Definite','معرفه'],'نکره':['Indefinite','نکره'],'منفی':['Negative','منفی']};
+ const labels={'معرفه':['Bestimmt','معرفه'],'نکره':['Unbestimmt','نکره'],'منفی':['Negation','منفی']};
  const meanings={
   der:['the · حرف تعریف مذکر','the · حرف تعریف مذکر در حالت مفعولی'],
   den:['the · حرف تعریف مذکر','the · حرف تعریف مذکر در حالت مفعولی'],
@@ -3506,7 +3506,7 @@ function articleTypesHTML(w,compact){
   keine:['no / not any · هیچ / ... نیست (مؤنث یا جمع)','no / not any · هیچ / ... نیست (مؤنث یا جمع)']
  };
  const rows=data.rows.map(r=>'<div class="article-type-label"><b>'+labels[r[0]][0]+'</b><small>('+labels[r[0]][1]+')</small></div>'+[1,2].map((n)=>'<div class="article-token-wrap"><b class="article-token '+data.color+'">'+r[n]+'</b><small>'+((meanings[r[n]]||[])[n-1]||'')+'</small></div>').join('')).join('');
- return '<div class="article-types'+(compact?' compact':'')+'" role="group" aria-label="Article forms: nominative and accusative"><div class="article-types-heading">Article types (انواع آرتیکل)</div><div class="article-types-grid"><div class="article-types-head"><b>Type</b><small>نوع</small></div><div class="article-types-head"><b>Nominative</b><small>(حالت فاعلی)</small></div><div class="article-types-head"><b>Accusative</b><small>(حالت مفعولی)</small></div>'+rows+'</div>'+(data.color==='plural'?'<div class="article-types-note">No indefinite article in plural (برای جمع آرتیکل نکره وجود ندارد).</div>':'')+'</div>';
+ return '<div class="article-types'+(compact?' compact':'')+'" role="group" aria-label="Article forms: nominative and accusative"><div class="article-types-heading">Artikelarten (انواع آرتیکل)</div><div class="article-types-grid"><div class="article-types-head"><b>Art</b><small>نوع</small></div><div class="article-types-head"><b>Nominativ</b><small>(حالت فاعلی)</small></div><div class="article-types-head"><b>Akkusativ</b><small>(حالت مفعولی)</small></div>'+rows+'</div>'+(data.color==='plural'?'<div class="article-types-note">Kein unbestimmter Artikel im Plural (برای جمع آرتیکل نکره وجود ندارد).</div>':'')+'</div>';
 }
 function articleTypesText(w){
  const data=articleFormsForWord(w);if(!data)return '';
