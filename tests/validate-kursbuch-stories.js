@@ -6,13 +6,14 @@ const sw=fs.readFileSync('sw.js','utf8');
 const stories=fs.readFileSync('zuno-kursbuch-stories.js','utf8');
 assert.match(html,/<div id="kursbuch-story-library"><\/div>/,'dedicated coursebook library mount must exist');
 assert.doesNotMatch(html,/Der kleine Regenschirm|Der rote Apfel|Ein neuer Freund/,'fictional sample stories must be removed');
-assert.match(html,/<script src="\.\/zuno-kursbuch-stories\.js\?v=3"><\/script>/,'updated original coursebook readings script must be loaded');
+assert.doesNotMatch(stories,/Straßenbahnen und U-Bahnen: In der Stadt: billig von A nach B/,'non-verbatim transport summary must be removed');
+assert.match(html,/<script src="\.\/zuno-kursbuch-stories\.js\?v=4"><\/script>/,'updated original coursebook readings script must be loaded');
 assert.match(html,/sw\.js\?v=212/,'app must request the current service worker');
 assert.match(sw,/zuno-v212/,'service worker cache version must be refreshed');
-assert.match(sw,/\.\/zuno-kursbuch-stories\.js\?v=3/,'updated coursebook readings script must be precached');
+assert.match(sw,/\.\/zuno-kursbuch-stories\.js\?v=4/,'updated coursebook readings script must be precached');
 assert.match(stories,/#kursbuch-story-library/,'reading texts must render inside the dedicated library mount');
 execFileSync(process.execPath,['--check','zuno-kursbuch-stories.js']);
-for(const title of ['Emma: Ich studiere Psychologie','Super! Das bin ich.','Wie geht\'s denn so?','Nur eine Frage: Wer ist dein Freund / deine Freundin?','Ein Star und seine Familie','Nur eine Frage: Was machst du so?','Freizeit? Hobbys? Für viele ein Problem','Die Cowboys von Berlin','GermanAir: Interview mit Emma','Rose: Mein Leben','Die Insel','Kempinski Hotels: Berthold Kempinski','Erkältet? Tipps aus aller Welt']){
+for(const title of ['Emma: Ich studiere Psychologie','Super! Das bin ich.','Wie geht\'s denn so?','Nur eine Frage: Wer ist dein Freund / deine Freundin?','Ein Star und seine Familie','Nur eine Frage: Was machst du so?','Freizeit? Hobbys? Für viele ein Problem','Die Cowboys von Berlin','GermanAir macht ein Telefoninterview mit Emma','Rose','Die Insel','Kempinski Hotels','Erkältet? Tipps aus aller Welt']){
   assert.ok(stories.includes(title),`missing source-based reading: ${title}`);
 }
 assert.match(stories,/متن اصلی آلمانی/,'the German source text must be displayed');
