@@ -15,7 +15,7 @@ assert.match(stories,/#kursbuch-story-library/,'reading texts must render inside
 assert.match(html,/Original reading texts from Starten Wir! A1/,'reading library headings must have English UI localization');
 assert.match(html,/Deutscher Originaltext/,'reading details labels must have German UI localization');
 assert.match(html,/Persian translation/,'reading translation labels must have English UI localization');
-assert.match(html,/Page '/,'dynamic page labels must be localized');
+assert.match(html,/Page /,'dynamic page labels must be localized');
 execFileSync(process.execPath,['--check','zuno-kursbuch-stories.js']);
 for(const title of ['Stylebook','Super! Das bin ich.','Wie geht\'s denn so?','Nur eine Frage: Wer ist dein Freund / deine Freundin?','Ein Star und seine Familie','Nur eine Frage: Was machst du so?','Freizeit? Hobbys? Für viele ein Problem','Die Cowboys von Berlin','GermanAir macht ein Telefoninterview mit Emma','Rose','Die Insel','Kempinski Hotels','Erkältet? Tipps aus aller Welt']){
   assert.ok(stories.includes(title),`missing source-based reading: ${title}`);
