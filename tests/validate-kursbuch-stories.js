@@ -9,9 +9,13 @@ assert.doesNotMatch(html,/Der kleine Regenschirm|Der rote Apfel|Ein neuer Freund
 assert.doesNotMatch(stories,/Straßenbahnen und U-Bahnen: In der Stadt: billig von A nach B/,'non-verbatim transport summary must be removed');
 assert.match(html,/<script src="\.\/zuno-kursbuch-stories\.js\?v=4"><\/script>/,'updated original coursebook readings script must be loaded');
 assert.match(html,/sw\.js\?v=212/,'app must request the current service worker');
-assert.match(sw,/zuno-v212/,'service worker cache version must be refreshed');
+assert.match(sw,/zuno-v213/,'service worker cache version must be refreshed');
 assert.match(sw,/\.\/zuno-kursbuch-stories\.js\?v=4/,'updated coursebook readings script must be precached');
 assert.match(stories,/#kursbuch-story-library/,'reading texts must render inside the dedicated library mount');
+assert.match(html,/Original reading texts from Starten Wir! A1/,'reading library headings must have English UI localization');
+assert.match(html,/Deutscher Originaltext/,'reading details labels must have German UI localization');
+assert.match(html,/Persian translation/,'reading translation labels must have English UI localization');
+assert.match(html,/Page '/,'dynamic page labels must be localized');
 execFileSync(process.execPath,['--check','zuno-kursbuch-stories.js']);
 for(const title of ['Stylebook','Super! Das bin ich.','Wie geht\'s denn so?','Nur eine Frage: Wer ist dein Freund / deine Freundin?','Ein Star und seine Familie','Nur eine Frage: Was machst du so?','Freizeit? Hobbys? Für viele ein Problem','Die Cowboys von Berlin','GermanAir macht ein Telefoninterview mit Emma','Rose','Die Insel','Kempinski Hotels','Erkältet? Tipps aus aller Welt']){
   assert.ok(stories.includes(title),`missing source-based reading: ${title}`);
