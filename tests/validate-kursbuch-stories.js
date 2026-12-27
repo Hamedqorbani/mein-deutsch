@@ -4,11 +4,13 @@ const {execFileSync}=require('node:child_process');
 const html=fs.readFileSync('index.html','utf8');
 const sw=fs.readFileSync('sw.js','utf8');
 const stories=fs.readFileSync('zuno-kursbuch-stories.js','utf8');
-assert.match(html,/<script src="\.\/zuno-kursbuch-stories\.js\?v=2"><\/script>/,'updated original coursebook readings script must be loaded');
-assert.match(html,/sw\.js\?v=210/,'app must request the current service worker');
-assert.match(sw,/zuno-v210/,'service worker cache version must be refreshed');
-assert.match(sw,/\.\/zuno-kursbuch-stories\.js\?v=2/,'updated coursebook readings script must be precached');
-assert.match(stories,/#page-stories \.panel/,'reading texts must render inside the Stories tab');
+assert.match(html,/<div id="kursbuch-story-library"><\/div>/,'dedicated coursebook library mount must exist');
+assert.doesNotMatch(html,/Der kleine Regenschirm|Der rote Apfel|Ein neuer Freund/,'fictional sample stories must be removed');
+assert.match(html,/<script src="\.\/zuno-kursbuch-stories\.js\?v=3"><\/script>/,'updated original coursebook readings script must be loaded');
+assert.match(html,/sw\.js\?v=211/,'app must request the current service worker');
+assert.match(sw,/zuno-v211/,'service worker cache version must be refreshed');
+assert.match(sw,/\.\/zuno-kursbuch-stories\.js\?v=3/,'updated coursebook readings script must be precached');
+assert.match(stories,/#kursbuch-story-library/,'reading texts must render inside the dedicated library mount');
 execFileSync(process.execPath,['--check','zuno-kursbuch-stories.js']);
 for(const title of ['Emma: Ich studiere Psychologie','Valentina Barra und ihre Freunde','Wie geht\'s denn so?','Martha und Fabio','Ein Star und seine Familie','Was machst du so? Paul erzählt von seinem Beruf','Freizeit? Hobbys? Für viele ein Problem','Die Cowboys von Berlin','GermanAir: Interview mit Emma','Rose: Mein Leben','Verkehrsmittel: von A nach B','Interview: Urlaub auf Sylt','Kempinski Hotels: Berthold Kempinski','Erkältet? Tipps aus aller Welt']){
   assert.ok(stories.includes(title),`missing source-based reading: ${title}`);
