@@ -4,14 +4,17 @@ const {execFileSync}=require('node:child_process');
 const html=fs.readFileSync('index.html','utf8');
 const sw=fs.readFileSync('sw.js','utf8');
 const stories=fs.readFileSync('zuno-kursbuch-stories.js','utf8');
-assert.match(html,/<script src="\.\/zuno-kursbuch-stories\.js\?v=1"><\/script>/,'coursebook readings script must be loaded by the app');
-assert.match(html,/sw\.js\?v=209/,'app must request the current service worker');
-assert.match(sw,/zuno-v209/,'service worker cache version must be refreshed');
-assert.match(sw,/\.\/zuno-kursbuch-stories\.js\?v=1/,'coursebook readings script must be precached');
-assert.match(stories,/#page-stories \.panel/,'reading companions must render inside the Stories tab');
+assert.match(html,/<script src="\.\/zuno-kursbuch-stories\.js\?v=2"><\/script>/,'updated original coursebook readings script must be loaded');
+assert.match(html,/sw\.js\?v=210/,'app must request the current service worker');
+assert.match(sw,/zuno-v210/,'service worker cache version must be refreshed');
+assert.match(sw,/\.\/zuno-kursbuch-stories\.js\?v=2/,'updated coursebook readings script must be precached');
+assert.match(stories,/#page-stories \.panel/,'reading texts must render inside the Stories tab');
 execFileSync(process.execPath,['--check','zuno-kursbuch-stories.js']);
-for(const title of ['Valentina und ihre Freunde','Frühstück international','Couchsurfing in Berlin','Rund um die Uhr','Ein Wochenende in Berlin','Menschen unter Freunden','Deutsch ist cool']){
-  assert.ok(stories.includes(title),`missing coursebook reading: ${title}`);
+for(const title of ['Emma: Ich studiere Psychologie','Valentina Barra und ihre Freunde','Wie geht\'s denn so?','Martha und Fabio','Ein Star und seine Familie','Was machst du so? Paul erzählt von seinem Beruf','Freizeit? Hobbys? Für viele ein Problem','Die Cowboys von Berlin','GermanAir: Interview mit Emma','Rose: Mein Leben','Verkehrsmittel: von A nach B','Interview: Urlaub auf Sylt','Kempinski Hotels: Berthold Kempinski','Erkältet? Tipps aus aller Welt']){
+  assert.ok(stories.includes(title),`missing source-based reading: ${title}`);
 }
-assert.match(stories,/بازنویسی آموزشی/,'coursebook readings must be clearly labelled as educational paraphrases');
-console.log('PASS: coursebook reading companions are loaded, precached, and linked to the Stories tab.');
+assert.match(stories,/متن اصلی آلمانی/,'the German source text must be displayed');
+assert.doesNotMatch(stories,/بازنویسی آموزشی|original paraphrases|نه رونویسی کلمه‌به‌کلمه/,'paraphrase labels and old summaries must be removed');
+assert.match(stories,/Hallo, ich heiße Emma\./,'original Emma reading must be present');
+assert.match(stories,/Berthold Kempinski, 1843 in Raschkow/,'original Kempinski reading must be present');
+console.log('PASS: original Starten Wir reading texts are loaded, precached, and syntax-checked.');
