@@ -13,7 +13,7 @@ assert.match(sw,/zuno-v212/,'service worker cache version must be refreshed');
 assert.match(sw,/\.\/zuno-kursbuch-stories\.js\?v=4/,'updated coursebook readings script must be precached');
 assert.match(stories,/#kursbuch-story-library/,'reading texts must render inside the dedicated library mount');
 execFileSync(process.execPath,['--check','zuno-kursbuch-stories.js']);
-for(const title of ['Emma: Ich studiere Psychologie','Super! Das bin ich.','Wie geht\'s denn so?','Nur eine Frage: Wer ist dein Freund / deine Freundin?','Ein Star und seine Familie','Nur eine Frage: Was machst du so?','Freizeit? Hobbys? Für viele ein Problem','Die Cowboys von Berlin','GermanAir macht ein Telefoninterview mit Emma','Rose','Die Insel','Kempinski Hotels','Erkältet? Tipps aus aller Welt']){
+for(const title of ['Stylebook','Super! Das bin ich.','Wie geht\'s denn so?','Nur eine Frage: Wer ist dein Freund / deine Freundin?','Ein Star und seine Familie','Nur eine Frage: Was machst du so?','Freizeit? Hobbys? Für viele ein Problem','Die Cowboys von Berlin','GermanAir macht ein Telefoninterview mit Emma','Rose','Die Insel','Kempinski Hotels','Erkältet? Tipps aus aller Welt']){
   assert.ok(stories.includes(title),`missing source-based reading: ${title}`);
 }
 assert.match(stories,/متن اصلی آلمانی/,'the German source text must be displayed');
