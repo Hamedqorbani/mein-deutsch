@@ -3492,8 +3492,21 @@ function articleFormsForWord(w){
 }
 function articleTypesHTML(w,compact){
  const data=articleFormsForWord(w);if(!data)return '';
- const rows=data.rows.map(r=>'<span class="article-type-label">'+r[0]+'</span><b class="article-token '+data.color+'">'+r[1]+'</b><b class="article-token '+data.color+'">'+r[2]+'</b>').join('');
- return '<div class="article-types'+(compact?' compact':'')+'" role="group" aria-label="انواع آرتیکل در حالت فاعلی و مفعولی"><div class="article-types-heading">انواع آرتیکل · فاعلی و مفعولی</div><div class="article-types-grid"><span class="article-types-head">نوع</span><span class="article-types-head">Nominativ</span><span class="article-types-head">Akkusativ</span>'+rows+'</div>'+(data.color==='plural'?'<div class="article-types-note">آرتیکل نکره برای جمع وجود ندارد.</div>':'')+'</div>';
+ const labels={'معرفه':['Definite','معرفه'],'نکره':['Indefinite','نکره'],'منفی':['Negative','منفی']};
+ const meanings={
+  der:['the · حرف تعریف مذکر','the · حرف تعریف مذکر در حالت مفعولی'],
+  den:['the · حرف تعریف مذکر','the · حرف تعریف مذکر در حالت مفعولی'],
+  die:['the · حرف تعریف مؤنث / جمع','the · حرف تعریف مؤنث / جمع'],
+  das:['the · حرف تعریف خنثی','the · حرف تعریف خنثی'],
+  ein:['a / an · یک (مذکر یا خنثی)','a / an · یک (مذکر یا خنثی)'],
+  einen:['a / an · یک (مذکر)','a / an · یک (مذکر در حالت مفعولی)'],
+  eine:['a / an · یک (مؤنث)','a / an · یک (مؤنث)'],
+  kein:['no / not a · هیچ / یک ... نیست (مذکر یا خنثی)','no / not a · هیچ / یک ... نیست'],
+  keinen:['no / not a · هیچ ... (مذکر در حالت مفعولی)','no / not a · هیچ ... (مذکر در حالت مفعولی)'],
+  keine:['no / not any · هیچ / ... نیست (مؤنث یا جمع)','no / not any · هیچ / ... نیست (مؤنث یا جمع)']
+ };
+ const rows=data.rows.map(r=>'<div class="article-type-label"><b>'+labels[r[0]][0]+'</b><small>('+labels[r[0]][1]+')</small></div>'+[1,2].map((n)=>'<div class="article-token-wrap"><b class="article-token '+data.color+'">'+r[n]+'</b><small>'+((meanings[r[n]]||[])[n-1]||'')+'</small></div>').join('')).join('');
+ return '<div class="article-types'+(compact?' compact':'')+'" role="group" aria-label="Article forms: nominative and accusative"><div class="article-types-heading">Article types (انواع آرتیکل)</div><div class="article-types-grid"><div class="article-types-head"><b>Type</b><small>نوع</small></div><div class="article-types-head"><b>Nominative</b><small>(حالت فاعلی)</small></div><div class="article-types-head"><b>Accusative</b><small>(حالت مفعولی)</small></div>'+rows+'</div>'+(data.color==='plural'?'<div class="article-types-note">No indefinite article in plural (برای جمع آرتیکل نکره وجود ندارد).</div>':'')+'</div>';
 }
 function articleTypesText(w){
  const data=articleFormsForWord(w);if(!data)return '';
