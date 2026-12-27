@@ -3253,6 +3253,12 @@ Object.assign(uiText,{
   "تمرین‌های تکمیلی": ["Zusätzliche Übungen", "Supplementary exercises"]
 });
 
+Object.assign(uiText,{
+ "متن‌های اصلی خواندنی Starten Wir! A1":["Originale Lesetexte aus Starten Wir! A1","Original reading texts from Starten Wir! A1"],
+ "متن آلمانی بر اساس صفحهٔ مشخص‌شده در Kursbuch؛ ترجمهٔ فارسی در بخش جداگانه.":["Deutscher Text gemäß der angegebenen Kursbuch-Seite; die persische Übersetzung steht separat.","German text from the indicated Kursbuch page; the Persian translation is shown separately."],
+ "متن اصلی آلمانی":["Deutscher Originaltext","Original German text"],
+ "ترجمهٔ فارسی":["Persische Übersetzung","Persian translation"]
+});
 function translateUiText(raw,ix){
  const value=String(raw||''),trim=value.trim();
  if(!trim)return value;
@@ -3260,6 +3266,10 @@ function translateUiText(raw,ix){
  if(translated===trim){
   let m=trim.match(/^([0-9۰-۹]+)\s*واژه\s*از\s*([0-9۰-۹]+)$/);
   if(m)translated=ix===0?m[1]+' Wörter von '+m[2]:m[1]+' words of '+m[2];
+  m=trim.match(/^صفحهٔ?\s*([0-9۰-۹]+)$/);
+  if(m){const page=m[1].replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));translated=(ix===0?'Seite ':'Page ')+page;}
+  m=trim.match(/^([0-9۰-۹]+)\s*متن$/);
+  if(m){const count=m[1].replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));translated=ix===0?count+' Texte':count+' texts';}
   m=trim.match(/^درس\s*([0-9۰-۹]+)\s*·\s*(.+)$/);
   if(m){const lessonNumber=m[1].replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));translated=(ix===0?'Lektion ':'Lesson ')+lessonNumber+' · '+m[2];}
   m=trim.match(/^درس\s*(\d+)\s*تا\s*(\d+)\s*·\s*مرور$/);
@@ -4484,7 +4494,7 @@ $('alphabetLetters').innerHTML=alphabetItems.map(x=>'<div class="letter-tile"><b
 $('letterPairs').innerHTML=pairItems.map(x=>'<div class="pair-tile"><div class="row"><b>'+esc(x[0])+'</b><button class="btn small" type="button" data-pair-say="'+esc(x[2])+'">🔊 شنیدن</button></div><p>'+esc(x[1])+'</p><small dir="ltr">'+esc(x[2])+'</small></div>').join('');
 setupTranslateTabs();setupCardCategories();if(prefs.theme)setTheme(prefs.theme);else setTheme('dark');$('languageSelect').value=lang;$('settingsLanguage').value=lang;$('interfaceLanguage').value=uiLang;counts();renderCard();renderGrammar();applyInterfaceLanguage();
 window.__zunoMainHandlersReady=true;
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=212').catch(()=>{}));
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=213').catch(()=>{}));
 </script>
 <script>
 (function(){
