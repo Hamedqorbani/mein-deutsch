@@ -6,6 +6,8 @@ const sw=fs.readFileSync('sw.js','utf8');
 const stories=fs.readFileSync('zuno-kursbuch-stories.js','utf8');
 assert.ok(html.includes('<div id="kursbuch-story-library"></div>'),'reading library mount must exist');
 assert.ok(html.includes('متن‌های خواندنی تألیفی A1'),'reading library must be clearly labelled as original A1 practice');
+assert.ok(html.includes('A1 · Zusatzübung')&&html.includes('A1 · Supplement'),'reading library source badge must be localized and must not imply a textbook transcription');
+assert.ok(!html.includes('<span class="chip">Kursbuch</span>'),'original reading library must not be labelled as copied Kursbuch content');
 assert.ok(html.includes('zuno-kursbuch-stories.js?v=6'),'updated reading asset must be loaded');
 assert.ok(html.includes('sw.js?v=215'),'app must request the current service worker');
 assert.ok(sw.includes("const CACHE='zuno-v215'"),'service worker cache version must be refreshed');
