@@ -412,7 +412,7 @@ html, body {
 <div class="panel"><h3 class="section-title">نکته‌های مهم تلفظ</h3><div class="result"><b>ch دو صدای رایج دارد</b><p dir="ltr">ich, nicht</p><p class="muted tiny">بعد از حروف جلویی معمولاً نرم‌تر است؛ در ach و Bach صدای خشن‌تری دارد.</p></div><div class="result" style="margin-top:8px"><b>ie و ei را جابه‌جا نکن</b><p dir="ltr">ie → Liebe · ei → mein</p><p class="muted tiny">ie صدای کشیده «ای» می‌دهد؛ ei صدای «آی» می‌دهد.</p></div><div class="result" style="margin-top:8px"><b>sp و st در ابتدای واژه</b><p dir="ltr">Sport · Straße</p><p class="muted tiny">در آغاز واژه معمولاً با صدای «شپ» و «شت» شروع می‌شوند.</p></div><div class="result" style="margin-top:8px"><b>حروف صدادار اوملات</b><p dir="ltr">ä · ö · ü</p><p class="muted tiny">این صداها دقیقاً معادل a، o و u فارسی نیستند؛ برایشان باید گوش و شکل دهان را تمرین کرد.</p></div></div>
 <div class="panel"><b>درباره صدا</b><p class="muted tiny">پخش این بخش از صدای آلمانی نصب‌شده روی دستگاه استفاده می‌کند. طبیعی‌بودن صدا به گوشی و مرورگر وابسته است و صدای ضبط‌شده گوینده انسانی محسوب نمی‌شود؛ برای نسخه نهاییِ کاملاً انسانی باید فایل‌های ضبط‌شده و دارای مجوز تهیه شوند.</p></div>
 </section>
-<section id="page-stories" class="page hidden"><div class="panel"><div class="row between"><div><h2 class="section-title">متن‌های خواندنی کتاب Starten Wir! A1</h2><p class="muted tiny">متن آلمانی کتاب به همراه ترجمهٔ فارسی؛ بدون داستان‌سازی یا خلاصه‌نویسی.</p></div><span class="chip">Kursbuch</span></div><div id="kursbuch-story-library"></div></div></section>
+<section id="page-stories" class="page hidden"><div class="panel"><div class="row between"><div><h2 class="section-title">متن‌های خواندنی تألیفی A1</h2><p class="muted tiny">متن‌های تازه‌نوشته‌شده برای تمرین خواندن؛ نه رونویسی از کتاب.</p></div><span class="chip">Kursbuch</span></div><div id="kursbuch-story-library"></div></div></section>
 
 <section id="page-time-relations" class="page hidden"><div id="zuno-time-relations-root"></div></section>
 <section id="page-settings" class="page hidden"><div class="panel"><h2 class="section-title">تنظیمات برنامه</h2><div class="field"><label>زبان کل برنامه</label><select id="interfaceLanguage"><option value="fa">فارسی</option><option value="de">Deutsch</option><option value="en">English</option></select><small class="muted tiny">زبان منوها، عنوان‌ها و دکمه‌ها را تغییر می‌دهد؛ متن آموزشی آلمانی حفظ می‌شود.</small></div><div class="field" style="margin-top:14px"><label>زبان ترجمه واژه‌ها</label><select id="settingsLanguage"><option value="fa">آلمانی به فارسی</option><option value="en">آلمانی به انگلیسی</option><option value="de">Deutsch–Deutsch (آلمانی به آلمانی)</option></select></div><div class="field" style="margin-top:14px"><label>ظاهر برنامه</label><select id="themeSelect"><option value="dark">تیره</option><option value="light">روشن</option><option value="system">مطابق دستگاه</option></select></div><div class="field" style="margin-top:14px"><label>سطح فعلی یادگیری</label><select id="settingsLevel"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></div><p class="muted tiny">تنظیمات و پیشرفت روی همین دستگاه ذخیره می‌شوند. برای انتقال به گوشی دیگر، از پشتیبان‌گیری استفاده کن.</p><div class="grid2" style="margin:12px 0"><button class="btn primary" id="exportBackup">⬇️ دریافت نسخه پشتیبان</button><button class="btn" id="importBackup">⬆️ بازیابی نسخه پشتیبان</button></div><input id="backupFile" type="file" accept="application/json,.json" class="hidden"><p id="backupStatus" class="muted tiny" aria-live="polite"></p><button class="btn" id="resetProgress">پاک کردن پیشرفت این دستگاه</button></div></section>
@@ -3257,7 +3257,11 @@ Object.assign(uiText,{
  "متن‌های اصلی خواندنی Starten Wir! A1":["Originale Lesetexte aus Starten Wir! A1","Original reading texts from Starten Wir! A1"],
  "متن آلمانی بر اساس صفحهٔ مشخص‌شده در Kursbuch؛ ترجمهٔ فارسی در بخش جداگانه.":["Deutscher Text gemäß der angegebenen Kursbuch-Seite; die persische Übersetzung steht separat.","German text from the indicated Kursbuch page; the Persian translation is shown separately."],
  "متن اصلی آلمانی":["Deutscher Originaltext","Original German text"],
- "ترجمهٔ فارسی":["Persische Übersetzung","Persian translation"]
+ "ترجمهٔ فارسی":["Persische Übersetzung","Persian translation"],
+ "متن‌های خواندنی تألیفی A1":["Selbst verfasste A1-Lesetexte","Original A1 reading practice"],
+ "متن‌های تازه‌نوشته‌شده برای تمرین خواندن؛ نه رونویسی از کتاب.":["Neu verfasste Lesetexte zum Üben; keine Abschriften aus dem Lehrbuch.","Newly written reading practice; not copied from the textbook."],
+ "دوازده متن تازه‌نوشته‌شده برای تمرین خواندن؛ این متن‌ها رونویسی یا بازنویسی صفحه‌های کتاب نیستند.":["Zwölf neu verfasste Lesetexte zum Üben; keine Abschriften oder Nacherzählungen von Buchseiten.","Twelve newly written reading texts; not transcriptions or paraphrases of textbook pages."],
+ "متن آلمانی":["Deutscher Text","German text"]
 });
 function translateUiText(raw,ix){
  const value=String(raw||''),trim=value.trim();
@@ -4507,7 +4511,7 @@ $('alphabetLetters').innerHTML=alphabetItems.map(x=>'<div class="letter-tile"><b
 $('letterPairs').innerHTML=pairItems.map(x=>'<div class="pair-tile"><div class="row"><b>'+esc(x[0])+'</b><button class="btn small" type="button" data-pair-say="'+esc(x[2])+'">🔊 شنیدن</button></div><p>'+esc(x[1])+'</p><small dir="ltr">'+esc(x[2])+'</small></div>').join('');
 setupTranslateTabs();setupCardCategories();if(prefs.theme)setTheme(prefs.theme);else setTheme('dark');$('languageSelect').value=lang;$('settingsLanguage').value=lang;$('interfaceLanguage').value=uiLang;counts();renderCard();renderGrammar();applyInterfaceLanguage();
 window.__zunoMainHandlersReady=true;
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=214').catch(()=>{}));
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=215').catch(()=>{}));
 </script>
 <script>
 (function(){
@@ -4592,6 +4596,6 @@ try{localStorage.removeItem('zuno_section_notes_v1');}catch(_){}
 
 </script>
 
-<script src="./zuno-kursbuch-stories.js?v=5"></script>
+<script src="./zuno-kursbuch-stories.js?v=6"></script>
 <script src="./zuno-search-accessibility.js"></script>
 </body></html>
