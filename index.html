@@ -1679,7 +1679,7 @@ try{if(Array.isArray(zunoExpandedVocabulary))base.push(...zunoExpandedVocabulary
 let words=uniqueCards([...base,...extra]);
 let known=new Set(safeLocalJSON('md_known',[]));let idx=0,filtered=[];
 const $=id=>document.getElementById(id),fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
-let prefs=safeLocalJSON('md_prefs',{});let lang=prefs.lang||'fa';const detectedUiLanguage=(()=>{const n=(navigator.language||'').toLowerCase();return n.startsWith('fa')?'fa':n.startsWith('de')?'de':n.startsWith('en')?'en':'de'})();let uiLang=prefs.uiLang||(localStorage.getItem('md_ui_language_chosen')?'fa':detectedUiLanguage);
+let prefs=safeLocalJSON('md_prefs',{});let lang=prefs.lang||'fa';const detectedUiLanguage=(()=>{const n=(navigator.language||'').toLowerCase();return n.startsWith('fa')?'fa':n.startsWith('de')?'de':n.startsWith('en')?'en':'de'})();let uiLang=['fa','de','en'].includes(prefs.uiLang)?prefs.uiLang:(localStorage.getItem('md_ui_language_chosen')?'fa':detectedUiLanguage);
 const uiText={
   "آلمانی من · یادگیری ساده و پیوسته": [
     "Mein Deutsch · einfach und kontinuierlich lernen",
