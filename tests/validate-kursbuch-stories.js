@@ -9,8 +9,8 @@ assert.ok(html.includes('متن‌های خواندنی تألیفی A1'),'readi
 assert.ok(html.includes('A1 · Zusatzübung')&&html.includes('A1 · Supplement'),'reading library source badge must be localized and must not imply a textbook transcription');
 assert.ok(!html.includes('<span class="chip">Kursbuch</span>'),'original reading library must not be labelled as copied Kursbuch content');
 assert.ok(html.includes('zuno-kursbuch-stories.js?v=6'),'updated reading asset must be loaded');
-assert.ok(html.includes('sw.js?v=215'),'app must request the current service worker');
-assert.ok(sw.includes("const CACHE='zuno-v215'"),'service worker cache version must be refreshed');
+assert.ok(html.includes('sw.js?v=217'),'app must request the current service worker');
+assert.ok(sw.includes("const CACHE='zuno-v217'"),'service worker cache version must be refreshed');
 assert.ok(sw.includes('./zuno-kursbuch-stories.js?v=6'),'updated reading asset must be precached');
 assert.ok(stories.includes('Original A1 reading practice'),'reading asset must state its original authorship');
 for(const phrase of ['Hallo, ich heiße Emma.','Berthold Kempinski, 1843 in Raschkow','Mercedes-Pilot Andi S.']) assert.ok(!stories.includes(phrase),'verbatim coursebook passage or named source character remains: '+phrase);
