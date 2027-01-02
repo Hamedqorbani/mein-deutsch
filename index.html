@@ -276,7 +276,7 @@ html, body {
   </section>
 </div>
 
-<header><button type="button" class="iconbtn" id="menuBtn" aria-label="باز کردن منو" aria-controls="sidebar" aria-expanded="false">☰</button><button type="button" class="iconbtn top-back hidden" id="topBackBtn" aria-label="بازگشت" title="بازگشت">←</button><div class="brand"><img class="brand-logo" src="./assets/zuno-logo.png" alt="لوگوی گربه عینکی Zuno"></div><form id="globalSearchForm" class="global-search" role="search" onsubmit="return false"><input id="globalWordSearch" type="search" placeholder="جستجوی واژه یا معنی…" aria-label="جستجوی واژه یا معنی" autocomplete="off"><button class="iconbtn" type="button" id="globalSearchButton" aria-label="جستجو">⌕</button><button class="iconbtn clear-search" type="button" id="globalSearchClear" aria-label="پاک کردن جستجو" title="پاک کردن جستجو">×</button><div id="globalSearchSuggestions" class="global-suggestions hidden" role="listbox" aria-label="پیشنهادهای جستجو"></div></form><div class="top-language-wrap" id="topLanguageWrap"><button class="top-language-trigger" id="topLanguageTrigger" type="button" aria-label="تغییر زبان" aria-controls="topLanguageMenu" aria-expanded="false"><svg class="language-globe-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path class="globe-land" d="M5.1 5.2 7.4 4l2.1.5 1.1 1.6-.8 1.2-2 .3-.7 1.6-1.7-.2-.8-1.5-1.2-.5zM2.2 10.2l2.1-.8 1.8.7.7 1.8-.8 1.4.7 1.8-1.1 2.1-1.3-1.4-.3-2-1.4-1.7zM9.3 8.2l2-1.1 2.4.2 1.1 1.1 2-.2 1.2 1.3 2.2.4-.5 1.6-2.2.6-1.1 1.7-1.9.3-.8 2-1.4 1.2-1.2-1.8-1.8-.8-.4-2-1.7-.9.5-1.9zM12.1 17.1l1.7-.6 1.4 1.1-.3 2-1.5 1.1-1.2-1.5zM18.3 16.1l1.7.4.8 1.3-1.1 1.1-1.7-.7z"/></svg><span class="language-code" id="topLanguageCode">FA</span></button><div class="top-language-menu hidden" id="topLanguageMenu" role="group" aria-label="انتخاب زبان"><button type="button" class="language-flag" data-ui-lang="fa" aria-label="فارسی" title="فارسی">🇮🇷</button><button type="button" class="language-flag" data-ui-lang="en" aria-label="English" title="English">🇬🇧</button><button type="button" class="language-flag" data-ui-lang="de" aria-label="Deutsch" title="Deutsch">🇩🇪</button></div><select id="topInterfaceLanguage" class="top-language-select" aria-hidden="true" tabindex="-1"><option value="fa">فارسی</option><option value="en">English</option><option value="de">Deutsch</option></select></div><button class="iconbtn" id="themeBtn" title="تغییر تم">◐</button></header>
+<header><button type="button" class="iconbtn" id="menuBtn" aria-label="باز کردن منو" aria-controls="sidebar" aria-expanded="false">☰</button><button type="button" class="iconbtn top-back hidden" id="topBackBtn" aria-label="بازگشت" title="بازگشت">←</button><div class="brand"><img class="brand-logo" src="./assets/zuno-logo.png" alt="لوگوی گربه عینکی Zuno"></div><form id="globalSearchForm" class="global-search" role="search" onsubmit="return false"><input id="globalWordSearch" type="search" placeholder="جستجوی واژه یا معنی…" aria-label="جستجوی واژه یا معنی" aria-controls="globalSearchSuggestions" aria-autocomplete="list" aria-expanded="false" autocomplete="off"><button class="iconbtn" type="button" id="globalSearchButton" aria-label="جستجو">⌕</button><button class="iconbtn clear-search" type="button" id="globalSearchClear" aria-label="پاک کردن جستجو" title="پاک کردن جستجو">×</button><div id="globalSearchSuggestions" class="global-suggestions hidden" role="listbox" aria-label="پیشنهادهای جستجو"></div></form><div class="top-language-wrap" id="topLanguageWrap"><button class="top-language-trigger" id="topLanguageTrigger" type="button" aria-label="تغییر زبان" aria-controls="topLanguageMenu" aria-expanded="false"><svg class="language-globe-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path class="globe-land" d="M5.1 5.2 7.4 4l2.1.5 1.1 1.6-.8 1.2-2 .3-.7 1.6-1.7-.2-.8-1.5-1.2-.5zM2.2 10.2l2.1-.8 1.8.7.7 1.8-.8 1.4.7 1.8-1.1 2.1-1.3-1.4-.3-2-1.4-1.7zM9.3 8.2l2-1.1 2.4.2 1.1 1.1 2-.2 1.2 1.3 2.2.4-.5 1.6-2.2.6-1.1 1.7-1.9.3-.8 2-1.4 1.2-1.2-1.8-1.8-.8-.4-2-1.7-.9.5-1.9zM12.1 17.1l1.7-.6 1.4 1.1-.3 2-1.5 1.1-1.2-1.5zM18.3 16.1l1.7.4.8 1.3-1.1 1.1-1.7-.7z"/></svg><span class="language-code" id="topLanguageCode">FA</span></button><div class="top-language-menu hidden" id="topLanguageMenu" role="group" aria-label="انتخاب زبان"><button type="button" class="language-flag" data-ui-lang="fa" aria-label="فارسی" title="فارسی">🇮🇷</button><button type="button" class="language-flag" data-ui-lang="en" aria-label="English" title="English">🇬🇧</button><button type="button" class="language-flag" data-ui-lang="de" aria-label="Deutsch" title="Deutsch">🇩🇪</button></div><select id="topInterfaceLanguage" class="top-language-select" aria-hidden="true" tabindex="-1"><option value="fa">فارسی</option><option value="en">English</option><option value="de">Deutsch</option></select></div><button class="iconbtn" id="themeBtn" title="تغییر تم">◐</button></header>
 <div class="shell">
 <aside class="sidebar" id="sidebar" aria-label="منوی اصلی"><div class="sidebar-head"><img class="sidebar-brand-mark" src="./assets/zuno-logo.png" alt="لوگوی Zuno"><div class="sidebar-brand-copy"><span class="sidebar-kicker">ZUNO</span><span class="sidebar-caption">مسیر یادگیری آلمانی</span></div></div><nav class="nav" id="nav">
 <div class="nav-group"><div class="nav-heading"><span>شروع</span><span class="nav-heading-line"></span></div>
@@ -4182,19 +4182,48 @@ function runGlobalSearchNow(value,translateExternal=false,selectedWord=null){
  }
  dictInput.blur();
 }
+let globalActiveSuggestion=-1;
+function setGlobalSuggestionActive(index){
+ const options=globalSuggestions?.querySelectorAll('[data-global-index]')||[];
+ if(!options.length){globalActiveSuggestion=-1;globalInput?.removeAttribute('aria-activedescendant');return;}
+ globalActiveSuggestion=Math.max(0,Math.min(index,options.length-1));
+ options.forEach((option,i)=>option.setAttribute('aria-selected',String(i===globalActiveSuggestion)));
+ const active=options[globalActiveSuggestion];
+ if(active){globalInput?.setAttribute('aria-activedescendant',active.id);active.scrollIntoView({block:'nearest'});}
+}
+function chooseGlobalSuggestion(index){
+ const w=globalSuggestions?._matches?.[Number(index)];
+ if(w)runGlobalSearchNow(w[0],false,w);
+ globalActiveSuggestion=-1;globalInput?.setAttribute('aria-expanded','false');globalInput?.removeAttribute('aria-activedescendant');
+}
 function renderGlobalSuggestions(){
  if(!globalInput||!globalSuggestions)return;
  const q=globalInput.value.trim();
- if(!q){globalSuggestions.classList.add('hidden');globalSuggestions.innerHTML='';return;}
+ if(!q){globalSuggestions.classList.add('hidden');globalSuggestions.innerHTML='';globalInput.setAttribute('aria-expanded','false');globalInput.removeAttribute('aria-activedescendant');globalActiveSuggestion=-1;return;}
  const nq=normalizeWord(q),matches=[];for(const entry of dictionarySearchIndex){if([entry.german,entry.fa,entry.en,entry.pron,entry.example,entry.exampleFa].some(v=>v.includes(nq))){matches.push(entry.w);if(matches.length===8)break;}}
- globalSuggestions._matches=matches;
- globalSuggestions.innerHTML=matches.length?matches.map((w,i)=>'<button type="button" class="global-suggestion" role="option" data-global-index="'+i+'"><strong>'+esc(w[0])+'</strong><small>'+esc(w[1])+'</small></button>').join(''):'<div class="global-suggestion"><small>پیشنهادی پیدا نشد؛ برای جستجوی کامل Enter بزن.</small></div>';
- globalSuggestions.classList.remove('hidden');
+ globalSuggestions._matches=matches;globalActiveSuggestion=-1;globalInput.removeAttribute('aria-activedescendant');
+ globalSuggestions.innerHTML=matches.length?matches.map((w,i)=>'<button type="button" class="global-suggestion" role="option" id="globalSearchOption'+i+'" aria-selected="false" data-global-index="'+i+'"><strong>'+esc(w[0])+'</strong><small>'+esc(w[1])+'</small></button>').join(''):'<div class="global-suggestion"><small>پیشنهادی پیدا نشد؛ برای جستجوی کامل Enter بزن.</small></div>';
+ globalSuggestions.classList.remove('hidden');globalInput.setAttribute('aria-expanded','true');
 }
-let globalSearchTimer=0;globalInput?.addEventListener('input',()=>{clearTimeout(globalSearchTimer);globalSearchTimer=setTimeout(renderGlobalSuggestions,100);});
-globalClear?.addEventListener('click',()=>{if(!globalInput)return;globalInput.value='';globalSuggestions?.classList.add('hidden');if(globalSuggestions)globalSuggestions.innerHTML='';globalInput.focus();});
-globalInput?.addEventListener('keydown',e=>{if(e.key==='Escape'){globalSuggestions?.classList.add('hidden');return;}if(e.key==='Enter'){e.preventDefault();e.stopPropagation();runGlobalSearchNow(globalInput.value);}});
-globalSuggestions?.addEventListener('click',e=>{const btn=e.target.closest('[data-global-index]');if(!btn)return;const w=globalSuggestions._matches?.[Number(btn.dataset.globalIndex)];if(w)runGlobalSearchNow(w[0],false,w);});
+let globalSearchTimer=0;globalInput?.addEventListener('input',()=>{clearTimeout(globalSearchTimer);globalSearchTimer=setTimeout(renderGlobalSuggestions,100)});
+globalClear?.addEventListener('click',()=>{if(!globalInput)return;globalInput.value='';globalSuggestions?.classList.add('hidden');if(globalSuggestions)globalSuggestions.innerHTML='';globalInput.setAttribute('aria-expanded','false');globalInput.removeAttribute('aria-activedescendant');globalActiveSuggestion=-1;globalInput.focus();});
+globalInput?.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){globalSuggestions?.classList.add('hidden');globalInput.setAttribute('aria-expanded','false');globalInput.removeAttribute('aria-activedescendant');globalActiveSuggestion=-1;return;}
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+  if(globalSuggestions?.classList.contains('hidden'))renderGlobalSuggestions();
+  const count=globalSuggestions?._matches?.length||0;if(!count)return;
+  e.preventDefault();setGlobalSuggestionActive(globalActiveSuggestion<0?(e.key==='ArrowDown'?0:count-1):globalActiveSuggestion+(e.key==='ArrowDown'?1:-1));return;
+ }
+ if(e.key==='Home'||e.key==='End'){
+  const count=globalSuggestions?._matches?.length||0;if(!count||globalSuggestions?.classList.contains('hidden'))return;
+  e.preventDefault();setGlobalSuggestionActive(e.key==='Home'?0:count-1);return;
+ }
+ if(e.key==='Enter'){
+  e.preventDefault();e.stopPropagation();
+  if(globalActiveSuggestion>=0)chooseGlobalSuggestion(globalActiveSuggestion);else runGlobalSearchNow(globalInput.value);
+ }
+});
+globalSuggestions?.addEventListener('click',e=>{const btn=e.target.closest('[data-global-index]');if(btn)chooseGlobalSuggestion(btn.dataset.globalIndex);});
 globalButton?.addEventListener('click',()=>runGlobalSearchNow(globalInput?.value));
 globalForm?.addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();runGlobalSearchNow(globalInput?.value);});
 
@@ -4512,7 +4541,7 @@ $('alphabetLetters').innerHTML=alphabetItems.map(x=>'<div class="letter-tile"><b
 $('letterPairs').innerHTML=pairItems.map(x=>'<div class="pair-tile"><div class="row"><b>'+esc(x[0])+'</b><button class="btn small" type="button" data-pair-say="'+esc(x[2])+'">🔊 شنیدن</button></div><p>'+esc(x[1])+'</p><small dir="ltr">'+esc(x[2])+'</small></div>').join('');
 setupTranslateTabs();setupCardCategories();if(prefs.theme)setTheme(prefs.theme);else setTheme('dark');$('languageSelect').value=lang;$('settingsLanguage').value=lang;$('interfaceLanguage').value=uiLang;counts();renderCard();renderGrammar();applyInterfaceLanguage();
 window.__zunoMainHandlersReady=true;
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=217').catch(()=>{}));
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=218').catch(()=>{}));
 </script>
 <script>
 (function(){
